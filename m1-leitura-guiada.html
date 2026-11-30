@@ -198,7 +198,9 @@ var BLOCOS=[{"voo": "LANCE 01", "cap": "c1", "porto": "Cap. 23 · p. 152-154", "
 var rndF=mulberry32(14);
 BLOCOS.forEach(function(b){ b.fix.forEach(function(f){ f.ordem=embaralhar(f.alts.map(function(t,k){return {id:k,t:t};}),rndF); }); });
 var CHAVE=KIT+'_leitura_v1';
-var estado=lerJSON(CHAVE)||{blocos:{}};
+var estado=lerJSON(CHAVE)||{blocos:{},migrado10:true};
+/* migração 30/11: o lance 06 'Só a figura' foi inserido; respostas antigas dos lances 06-09 passam para 07-10 */
+if(!estado.migrado10){ var nb={}; Object.keys(estado.blocos||{}).forEach(function(k){ var i=+k; nb[i<5?i:i+1]=estado.blocos[k]; }); var b4=nb[4]; nb[5]={aberto:!!(b4&&b4.fix&&b4.fix.aprovado),conferido:false,perguntas:{},fix:{resp:{},tentativas:0,aprovado:false,melhor:0}}; estado.blocos=nb; estado.migrado10=true; gravarJSON(CHAVE,estado); }
 function estBloco(i){ if(!estado.blocos[i]) estado.blocos[i]={aberto:i===0,conferido:false,perguntas:{},fix:{resp:{},tentativas:0,aprovado:false,melhor:0}}; if(!estado.blocos[i].fix) estado.blocos[i].fix={resp:{},tentativas:0,aprovado:false,melhor:0}; return estado.blocos[i]; }
 function estPerg(i,j){ var b=estBloco(i); if(!b.perguntas[j]) b.perguntas[j]={resp:'',warned:false,red:false,tentou:'',chk:{}}; return b.perguntas[j]; }
 function vooOk(i){ var b=estBloco(i); return b.conferido && b.fix.aprovado; }

@@ -153,7 +153,7 @@ var rnd=mulberry32(21);
 Q.forEach(function(q){ if(q.alts){ q.alts.forEach(function(a,k){ a.id=k; }); q.ordem=embaralhar(q.alts,rnd); } if(q.tipo==='som'){ q.soma=q.itens.filter(function(x){return x.ok;}).reduce(function(s,x){return s+x.v;},0); } });
 var OBJ=Q.filter(function(q){return q.tipo!=='dis';}).length;
 var CHAVE=KIT+'_'+ETAPA+'_v1';
-var estado=lerJSON(CHAVE)||{resp:{},enviado:false};
+var estado=lerJSON(CHAVE)||{resp:{},enviado:false,migrado10:true}; if(!estado.migrado10){ if(!estado.enviado){ [0,2,4,14].forEach(function(i){ delete estado.resp[i]; }); } estado.migrado10=true; gravarJSON(CHAVE,estado); }
 function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
 function respondida(i){ var q=Q[i], r=estado.resp[i]; if(r===undefined||r===null||r==='') return false; if(q.tipo==='dis') return String(r).trim().length>=3; return true; }
 function acertou(i){ var q=Q[i], r=estado.resp[i]; if(q.tipo==='som') return parseInt(r,10)===q.soma; if(q.tipo==='dis') return null; return r===0; }
