@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · M6 Ângulos · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+header{background:linear-gradient(120deg,#4a2410,#6b3414 40%,#0d1a2e 85%);border-bottom:4px solid var(--amarelo)}
+body{font-size:18px}
+.instr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.instr a{display:block;text-align:center;text-decoration:none;color:var(--texto);background:#0b1520;border:2px solid var(--borda2);border-radius:50%/40%;padding:14px 8px;font-size:.88rem}
+.instr a b{display:block;font-size:1.6rem}
+.instr a:hover{border-color:var(--amarelo)}
+.sec{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:16px 18px;margin:20px 0}
+.sec h2{font-size:1.3rem;margin-bottom:4px}
+.sec .pp{font-size:.8rem;color:var(--cinza);margin-bottom:10px;font-family:Consolas,monospace}
+.sec.c15{border-left:6px solid #ffd76a}.sec.c15 h2{color:#ffd76a}
+.sec.c16{border-left:6px solid #7fd6ff}.sec.c16 h2{color:#7fd6ff}
+.sec.c17{border-left:6px solid #8ff0b8}.sec.c17 h2{color:#8ff0b8}
+.sec.c18{border-left:6px solid #ffab94}.sec.c18 h2{color:#ffab94}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.card{background:#101b28;border:1px solid var(--borda2);border-radius:12px;padding:12px}
+.card h3{font-size:1rem;color:var(--amarelo);margin-bottom:6px}
+.card p,.card li{font-size:.95rem}
+.card ul{margin-left:18px}
+.formula{display:block;text-align:center;background:#0b2a1d;border:1px solid var(--verde);color:#b9f5d4;border-radius:10px;padding:8px;margin:8px 0;font-weight:bold;font-family:Consolas,monospace}
+.passo{font-family:Consolas,monospace;background:#0b1520;border-radius:8px;padding:8px 10px;font-size:.8rem;margin:6px 0;white-space:pre-wrap;line-height:1.5}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.flip{perspective:800px;height:118px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.virada .in{transform:rotateY(180deg)}
+.flip .f,.flip .v{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.92rem}
+.flip .f{background:#132a40;border:2px solid var(--ceu);font-weight:bold;font-size:1.05rem}
+.flip .v{background:#0f3a24;border:2px solid var(--verde);transform:rotateY(180deg)}
+.dica-flip{font-size:.82rem;color:var(--cinza)}
+.tabela td,.tabela th{font-size:.9rem}
+.glossario dt{font-weight:bold;color:var(--amarelo);margin-top:8px}
+.glossario dd{margin-left:14px;font-size:.95rem}
+.fim-resumo{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:18px;margin:24px 0;text-align:center}
+.fim-resumo button{background:var(--verde);color:#032414;border:none;border-radius:12px;padding:13px 20px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.fim-resumo button:disabled{background:#2b3846;color:#7f8fa1;cursor:not-allowed}
+.fim-resumo .btn2{display:inline-block;margin-top:12px;background:#d62828;color:#fff;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:bold}
+.fim-resumo .btn2.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+.rolagem{position:fixed;right:10px;bottom:10px;background:#0b1520;border:1px solid var(--borda2);border-radius:20px;padding:4px 10px;font-size:.78rem;color:var(--cinza);z-index:30}
+.sec.r1{border-left:6px solid #ffb27a}.sec.r1 h2{color:#ffb27a}.sec.r2{border-left:6px solid #7cc8ff}.sec.r2 h2{color:#7cc8ff}.sec.r3{border-left:6px solid #8ff0b8}.sec.r3 h2{color:#8ff0b8}.sec.r4{border-left:6px solid #e3b3ff}.sec.r4 h2{color:#e3b3ff}.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:8px 0}.quad span{background:#0b1520;border:1px solid var(--borda2);border-radius:8px;padding:5px;text-align:center;font-family:Consolas,monospace;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div><h1>🗺️ Resumo — Caderno de Rota</h1><p>Acampamento 6 · Ângulos · Callis Matemática 7 – Livro 1 · Cap. 15 (pp. 316-351)</p></header><div class="pista"></div>
+<div class="wrap">
+<nav class="barra-nav" id="nav"><a href="m6-leitura-guiada.html">📖 Leitura Guiada</a><a href="m6-quiz.html" data-etapa="quiz" data-txt="🎯 Quiz">🎯 Quiz</a><a class="on" href="m6-resumo.html">🗺️ Resumo</a><a href="m6-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+<div class="intro"><h2>📓 Caderno de Rota do Acampamento 6</h2><p>Use este caderno para fechar as dúvidas que o Quiz mostrou. Vire as cartas (toque nelas), leia os post-its amarelos e os alertas de pegadinha. Leia <b>até o fim</b> e clique em <b>“✅ Li o resumo até o fim”</b> para destravar o <b>📝 Simulado</b>.</p></div>
+<div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+<div class="instr"><a href="#s1"><b>📐</b>Ângulo e tipos</a><a href="#s2"><b>🤝</b>Pares de ângulos</a><a href="#s3"><b>➕</b>Somar ou igualar</a><a href="#s4"><b>🧭</b>Graus, min, seg</a><a href="#s5"><b>🛤️</b>Paralelas</a><a href="#glo"><b>📚</b>Glossário</a></div>
+<div class="sec r1" id="s1"><h2>📐 Ângulo: o que é, medida e tipos</h2><div class="pp">Livro 1 · pp. 318-320 e Síntese p. 350</div>
+<div class="cards"><div class="card"><h3>Definição</h3><p><b>Ângulo</b> é a região do plano limitada por duas semirretas que têm a <b>mesma origem</b>. As semirretas são os <b>lados</b>; a origem é o <b>vértice</b>.</p><span class="formula">AÔB → vértice O</span><p style="font-size:.9rem">A letra do vértice fica no meio do nome.</p></div><div class="card"><h3>Medida</h3><p><b>1 grau (1°)</b> = 1 das 360 partes de uma circunferência. Volta completa = <b>360°</b>; meia-volta = <b>180°</b>. Instrumento: <b>transferidor</b>.</p></div><div class="card"><h3>Classificação</h3><table class="tabela"><tr><th>Tipo</th><th>Medida</th></tr><tr><td>Agudo</td><td>entre 0° e 90°</td></tr><tr><td><b>Reto</b></td><td><b>90°</b> (quadradinho com ponto)</td></tr><tr><td>Obtuso</td><td>entre 90° e 180°</td></tr><tr><td><b>Raso</b></td><td><b>180°</b> (meia-volta, forma uma reta)</td></tr></table></div></div><div class="postit">📌 <b>Dica de prova:</b> reto = 90° = canto do caderno. Raso = 180° = reta. Escreva isso no canto da prova antes de começar!</div><div class="alerta">⚠️ <b>Pegadinha:</b> trocar reto (90°) com raso (180°) estraga toda a equação: “ângulo reto dividido em dois” → soma <b>90°</b>; “ângulo raso dividido em dois” → soma <b>180°</b>.</div>
+</div>
+<div class="sec r3" id="s2"><h2>🤝 Pares de ângulos</h2><div class="pp">Livro 1 · pp. 320-323, 332-333 e Síntese p. 350</div>
+<div class="cards"><div class="card"><h3>Consecutivos</h3><p><b>Mesmo vértice</b> e <b>um lado comum</b>.</p><p style="font-size:.9rem">AÔB e AÔC (lado comum OA).</p></div><div class="card"><h3>Adjacentes</h3><p>Consecutivos <b>sem pontos internos em comum</b> (um ao lado do outro).</p><p style="font-size:.9rem">Todo adjacente é consecutivo; nem todo consecutivo é adjacente.</p></div><div class="card"><h3>Complementares</h3><span class="formula">a + b = 90°</span><p>Complemento = 90° − ângulo. Ex.: complemento de 57° = 33°.</p></div><div class="card"><h3>Suplementares</h3><span class="formula">a + b = 180°</span><p>Suplemento = 180° − ângulo. Ex.: suplemento de 66° = 114°.</p></div><div class="card"><h3>Opostos pelo vértice</h3><p>Duas retas que se cruzam: os ângulos <b>de frente</b> têm a <b>mesma medida</b>; os <b>vizinhos</b> somam <b>180°</b>.</p></div><div class="card"><h3>Bissetriz</h3><p>Semirreta com origem no vértice que divide o ângulo em <b>duas partes iguais</b> (Atividade 5, p. 343).</p></div></div><div class="postit">📌 <b>Cadeias:</b> resolva de dentro para fora. Complemento do suplemento de 120°: suplemento = 60° → complemento de 60° = <b>30°</b>.</div>
+<p class="dica-flip">👆 Toque nas cartas para virar.</p><div class="flips"><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Ângulo reto mede…</div><div class="v"><b>90°</b> (quadradinho com ponto)</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Ângulo raso mede…</div><div class="v"><b>180°</b> (meia-volta)</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Consecutivos são…</div><div class="v">ângulos com o <b>mesmo vértice</b> e <b>um lado comum</b></div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Complementares: somar ou igualar?</div><div class="v"><b>SOMAR = 90°</b></div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Suplementares: somar ou igualar?</div><div class="v"><b>SOMAR = 180°</b></div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Opostos pelo vértice: somar ou igualar?</div><div class="v"><b>IGUALAR</b> (mesma medida)</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Achei x. E agora?</div><div class="v">Substituir em CADA expressão e <b>conferir</b> a soma ou a igualdade</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">1° = ? minutos · 1' = ? segundos</div><div class="v"><b>1° = 60'</b> e <b>1' = 60''</b></div></div></div></div>
+</div>
+<div class="sec r3" id="s3"><h2>➕ Somar ou igualar? E o cálculo que confere</h2><div class="pp">Livro 1 · pp. 321-323, 333 e 337-338</div>
+<table class="tabela"><tr><th>Situação</th><th>O que fazer</th><th>Exemplo</th></tr><tr><td>Complementares / ângulo reto dividido</td><td><b>SOMA = 90°</b></td><td>(3x + 24°) + (4x − 18°) = 90° → x = 12° → 60° e 30°</td></tr><tr><td>Suplementares / ângulo raso dividido / vizinhos em retas que se cruzam / colaterais</td><td><b>SOMA = 180°</b></td><td>(4x + 5°) + (17x + 7°) = 180° → x = 8° → 37° e 143°</td></tr><tr><td>Opostos pelo vértice / correspondentes / alternos</td><td><b>IGUALA</b></td><td>4x − 20° = 2x + 30° → x = 25° → 80° e 80°</td></tr></table><p><b>Leia o desenho:</b> quadradinho → soma 90°; sobre uma reta → soma 180°; de frente → iguais.</p><svg viewBox='0 0 300 113' width='300' height='113' role='img' aria-label='quadradinho: soma 90°; reta: soma 180°; de frente: iguais' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='20' y1='74' x2='76' y2='74' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='74' x2='20' y2='18' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='74' x2='65.9' y2='41.9' stroke='#ff8c42' stroke-width='2.5' stroke-linecap='round'/><polyline points='30,74 30,64 20,64' fill='none' stroke='#eef4fb' stroke-width='1.6'/><circle cx='25' cy='69' r='1.9' fill='#eef4fb'/><path d='M20,74 L46,74 A26,26 0 0 0 41.3,59.1 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M46,74 A26,26 0 0 0 41.3,59.1' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='65.1' y='64.7' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>b</text><path d='M20,74 L36.4,62.5 A20,20 0 0 0 20,54 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M36.4,62.5 A20,20 0 0 0 20,54' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='35.3' y='49.4' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>a</text><text x='48' y='107' fill='#eef4fb' font-size='13' text-anchor='middle' font-family='Arial,sans-serif'>a + b = 90°</text><line x1='108' y1='64.2' x2='192' y2='64.2' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><line x1='150' y1='64.2' x2='172.9' y2='31.5' stroke='#ff8c42' stroke-width='2.5' stroke-linecap='round'/><circle cx='150' cy='64.2' r='3' fill='#eef4fb'/><path d='M150,64.2 L170,64.2 A20,20 0 0 0 161.5,47.8 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M170,64.2 A20,20 0 0 0 161.5,47.8' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='178.5' y='54.2' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>b</text><path d='M150,64.2 L161.5,47.8 A20,20 0 0 0 130,64.2 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M161.5,47.8 A20,20 0 0 0 130,64.2' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='134.7' y='39.6' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>a</text><text x='150' y='107' fill='#eef4fb' font-size='13' text-anchor='middle' font-family='Arial,sans-serif'>a + b = 180°</text><line x1='219' y1='68.6' x2='284.5' y2='22.8' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><line x1='284.5' y1='68.6' x2='219' y2='22.8' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><circle cx='251.8' cy='45.7' r='3' fill='#eef4fb'/><path d='M251.8,45.7 L268.1,34.2 A20,20 0 0 0 235.4,34.2 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M268.1,34.2 A20,20 0 0 0 235.4,34.2' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='251.8' y='18.6' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>a</text><path d='M251.8,45.7 L235.4,57.2 A20,20 0 0 0 268.1,57.2 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M235.4,57.2 A20,20 0 0 0 268.1,57.2' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='251.8' y='82.6' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>a</text><text x='252' y='107' fill='#eef4fb' font-size='13' text-anchor='middle' font-family='Arial,sans-serif'>iguais</text></svg><div class="cards"><div class="card"><h3>✅ O cálculo que confere</h3><div class="passo">1) soma 90°, soma 180° ou igualdade?
+2) equação com parênteses
+3) resolva: ache x
+4) substitua x em CADA expressão
+5) confira a soma (ou a igualdade)
+6) responda o que foi pedido</div></div><div class="card"><h3>Exemplo conferido</h3><div class="passo">2x + 30° e 6x − 2° suplementares
+8x + 28° = 180° → 8x = 152° → x = 19°
+2·19° + 30° = 68°
+6·19° − 2° = 112°
+68° + 112° = 180° ✔</div></div></div><div class="postit">📌 <b>Dica de prova:</b> a conta precisa CHEGAR na letra. Depois de achar x, substitua e confira: se seus complementares não somam 90°, a letra que você marcou está errada — mesmo que pareça certa.</div><div class="alerta">⚠️ <b>Pegadinha:</b> igualar complementares ou suplementares fabrica dois ângulos IGUAIS. Com 3x + 24° e 4x − 18°, igualar dá 150° e 150° — impossível! E <b>x não é o ângulo</b>.</div>
+</div>
+<div class="sec r2" id="s4"><h2>🧭 Graus, minutos e segundos</h2><div class="pp">Livro 1 · pp. 324-331</div>
+<div class="cards"><div class="card"><h3>Unidades</h3><span class="formula">1° = 60' · 1' = 60''</span><p>1° = 3 600''. De maior para menor: <b>× 60</b>. De menor para maior: <b>÷ 60</b>.</p><div class="passo">10° 32' = 600' + 32' = 632'
+7 387'' = 123' 7'' = 2° 3' 7''</div></div><div class="card"><h3>Adição</h3><div class="passo">56° 45' 58'' + 12° 59' 47''
+= 68° 104' 105''
+= 68° 105' 45''
+= 69° 45' 45''</div></div><div class="card"><h3>Subtração</h3><div class="passo">4° 5' − 2° 25'
+= 3° 65' − 2° 25'
+= 1° 40'</div><p>Complemento: use 90° = 89° 59' 60''.</p></div><div class="card"><h3>Multiplicação e divisão</h3><div class="passo">(5° 12' 22'') · 5 = 25° 60' 110''
+= 26° 1' 50''
+(15° 9' 28'') : 2 = 7° 34' 44''</div><p>Na divisão, o que sobra desce × 60.</p></div></div><div class="postit">📌 <b>Confira:</b> subtração se confere somando; divisão se confere multiplicando.</div><div class="alerta">⚠️ <b>Pegadinha:</b> não é base 100! 0,5° = 30' (não 50'). E na p. 325 o livro escreve “123''”, mas o certo é 123' (minutos).</div>
+</div>
+<div class="sec r4" id="s5"><h2>🛤️ Paralelas cortadas por uma transversal</h2><div class="pp">Livro 1 · pp. 335-340 e Síntese p. 350</div>
+<svg viewBox='0 0 206 199' width='206' height='199' role='img' aria-label='retas paralelas r e s cortadas pela transversal t, com os oito ângulos de a até h' data-chk='k=par;phi=62;L=a~118~r:ae|b~62~r:ad|d~62~r:be|c~118~r:bd|e~118~s:ae|f~62~s:ad|h~62~s:be|g~118~s:bd' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='6' y1='60.8' x2='190.9' y2='60.8' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><text x='194.9' y='53' fill='#eef4fb' font-size='15' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>r</text><line x1='6' y1='156.8' x2='190.9' y2='156.8' stroke='#eef4fb' stroke-width='2.5' stroke-linecap='round'/><text x='194.9' y='149.1' fill='#eef4fb' font-size='15' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>s</text><line x1='141.3' y1='28.2' x2='55.7' y2='189.3' stroke='#ff8c42' stroke-width='2.5' stroke-linecap='round'/><path d='M124,60.8 L133.4,43.1 A20,20 0 0 0 104,60.8 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M133.4,43.1 A20,20 0 0 0 104,60.8' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='106.9' y='37.2' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>a</text><path d='M124,60.8 L144,60.8 A20,20 0 0 0 133.4,43.1 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M144,60.8 A20,20 0 0 0 133.4,43.1' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='151.7' y='49' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>b</text><path d='M124,60.8 L104,60.8 A20,20 0 0 0 114.6,78.4 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M104,60.8 A20,20 0 0 0 114.6,78.4' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='96.3' y='82.3' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>d</text><path d='M124,60.8 L114.6,78.4 A20,20 0 0 0 144,60.8 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M114.6,78.4 A20,20 0 0 0 144,60.8' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='141.1' y='94.1' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>c</text><path d='M72.9,156.8 L82.3,139.1 A20,20 0 0 0 52.9,156.8 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M82.3,139.1 A20,20 0 0 0 52.9,156.8' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='55.8' y='133.2' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>e</text><path d='M72.9,156.8 L92.9,156.8 A20,20 0 0 0 82.3,139.1 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M92.9,156.8 A20,20 0 0 0 82.3,139.1' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='100.6' y='145' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>f</text><path d='M72.9,156.8 L52.9,156.8 A20,20 0 0 0 63.6,174.4 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M52.9,156.8 A20,20 0 0 0 63.6,174.4' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='45.2' y='178.3' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>h</text><path d='M72.9,156.8 L63.6,174.4 A20,20 0 0 0 92.9,156.8 Z' fill='rgba(124,200,255,.18)' stroke='none'/><path d='M63.6,174.4 A20,20 0 0 0 92.9,156.8' fill='none' stroke='#ff8c42' stroke-width='2'/><text x='90.1' y='190.1' fill='#ff8c42' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>g</text><text x='136.3' y='19.4' fill='#ff8c42' font-size='15' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>t</text></svg><div class="cards"><div class="card"><h3>Correspondentes</h3><p>Mesma posição: a-e, b-f, c-g, d-h.</p><span class="formula">iguais → IGUALA</span></div><div class="card"><h3>Alternos</h3><p>Lados opostos da transversal. Internos: d-f, c-e. Externos: a-g, b-h.</p><span class="formula">iguais → IGUALA</span></div><div class="card"><h3>Colaterais</h3><p>Mesmo lado da transversal. Internos: c-f, d-e. Externos: a-h, b-g.</p><span class="formula">somam 180° → SOMA</span></div></div><div class="postit">📌 <b>Exemplos do livro:</b> alternos externos 3x − 20° = 2x + 20° → x = 40° → 100°. Colaterais internos (4x + 30°) + (x + 20°) = 180° → x = 26° → 134° e 46°.</div><div class="alerta">⚠️ <b>Pegadinha:</b> colaterais NÃO são iguais — somam 180°. Internos ficam entre as paralelas; externos, fora delas.</div>
+</div>
+<div class="sec" id="glo"><h2>📚 Glossário</h2><dl class="glossario"><dt>Ângulo</dt><dd>Região do plano limitada por duas semirretas que têm a mesma origem.</dd><dt>Vértice</dt><dd>Ponto em que os lados (semirretas) de um ângulo se encontram.</dd><dt>Grau (°)</dt><dd>Unidade de medida de ângulo: 1/360 de uma circunferência.</dd><dt>Minuto e segundo (' e '')</dt><dd>Submúltiplos do grau: 1° = 60' e 1' = 60''.</dd><dt>Transferidor</dt><dd>Instrumento para medir ângulos (meia-volta ou volta inteira).</dd><dt>Consecutivos</dt><dd>Ângulos com o mesmo vértice e um lado comum.</dd><dt>Adjacentes</dt><dd>Ângulos consecutivos sem pontos internos em comum.</dd><dt>Complementares</dt><dd>Dois ângulos cuja soma é 90°.</dd><dt>Suplementares</dt><dd>Dois ângulos cuja soma é 180°.</dd><dt>Opostos pelo vértice (o.p.v.)</dt><dd>Ângulos cujos lados são semirretas opostas aos lados do outro; têm a mesma medida.</dd><dt>Transversal</dt><dd>Reta que corta duas ou mais retas em pontos distintos.</dd><dt>Bissetriz</dt><dd>Semirreta com origem no vértice que divide um ângulo em dois de mesma medida.</dd></dl></div>
+<div class="fim-resumo" id="fim-resumo"><h3 style="margin-bottom:8px">🏁 Chegou ao fim do caderno?</h3><p id="fim-txt" style="margin-bottom:10px">Role até o fim da página para liberar o botão.</p><button id="btn-li" disabled onclick="liAteOFim()">✅ Li o resumo até o fim</button><br><a class="btn2 off" id="btn-sim" href="m6-simulado.html">📝 Pronto para o Simulado!</a></div>
+<div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div>
+<div class="rolagem" id="rolagem">📜 0%</div>
+<div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m6';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m6-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m6-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m6-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m6-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var CHAVE=KIT+'_resumo_v1';
+var estado=lerJSON(CHAVE)||{rolagemMax:0};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function pctRolagem(){ var d=document.documentElement; var tot=d.scrollHeight-window.innerHeight; if(tot<=0) return 100; return Math.min(100,Math.round(window.scrollY/tot*100)); }
+function atualizar(){ var p=pctRolagem(); if(p>(estado.rolagemMax||0)){ estado.rolagemMax=p; salvar(); } document.getElementById('rolagem').textContent='📜 '+(estado.rolagemMax||0)+'%';
+  var b=document.getElementById('btn-li'), t=document.getElementById('fim-txt'), s=document.getElementById('btn-sim');
+  if(estado.concluido){ b.disabled=true; b.textContent='✅ Resumo lido em '+new Date(estado.concluidoEm).toLocaleString('pt-BR'); t.textContent='Simulado destravado! Boa subida até o acampamento.'; s.classList.remove('off'); }
+  else if((estado.rolagemMax||0)>=90){ b.disabled=false; t.textContent='Você chegou ao fim. Clique para confirmar a leitura.'; s.classList.add('off'); }
+  else { b.disabled=true; t.textContent='Role até o fim da página para liberar o botão (agora: '+(estado.rolagemMax||0)+'%).'; s.classList.add('off'); }
+  if(trilhaLiberada()) s.classList.remove('off');
+}
+function liAteOFim(){ if((estado.rolagemMax||0)<90) return; estado.concluido=true; estado.concluidoEm=new Date().toISOString(); salvar(); atualizar(); marcarNav(); }
+function exportar(){ baixarJSON(estado,'m6-resumo_escalada-ao-cume.json'); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var n=JSON.parse(r.result); if(typeof n!=='object') throw 1; estado=n; salvar(); atualizar(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ mostrarModal('Zerar a contagem de rolagem deste Resumo? (Se ele já foi concluído, o Simulado continua destravado.)',true,function(){ var c=estado.concluido, ce=estado.concluidoEm; estado={rolagemMax:0}; if(c){estado.concluido=true; estado.concluidoEm=ce;} salvar(); atualizar(); }); }
+marcarNav();
+if(checarTrava('resumo')){ window.addEventListener('scroll',atualizar,{passive:true}); window.addEventListener('resize',atualizar); atualizar(); }
+</script>
+</body>
+</html>

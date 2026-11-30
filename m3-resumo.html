@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo · M3 Operações com números racionais · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+header{background:linear-gradient(120deg,#4a2410,#6b3414 40%,#0d1a2e 85%);border-bottom:4px solid var(--amarelo)}
+body{font-size:18px}
+.instr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.instr a{display:block;text-align:center;text-decoration:none;color:var(--texto);background:#0b1520;border:2px solid var(--borda2);border-radius:50%/40%;padding:14px 8px;font-size:.88rem}
+.instr a b{display:block;font-size:1.6rem}
+.instr a:hover{border-color:var(--amarelo)}
+.sec{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:16px 18px;margin:20px 0}
+.sec h2{font-size:1.3rem;margin-bottom:4px}
+.sec .pp{font-size:.8rem;color:var(--cinza);margin-bottom:10px;font-family:Consolas,monospace}
+.sec.c15{border-left:6px solid #ffd76a}.sec.c15 h2{color:#ffd76a}
+.sec.c16{border-left:6px solid #7fd6ff}.sec.c16 h2{color:#7fd6ff}
+.sec.c17{border-left:6px solid #8ff0b8}.sec.c17 h2{color:#8ff0b8}
+.sec.c18{border-left:6px solid #ffab94}.sec.c18 h2{color:#ffab94}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.card{background:#101b28;border:1px solid var(--borda2);border-radius:12px;padding:12px}
+.card h3{font-size:1rem;color:var(--amarelo);margin-bottom:6px}
+.card p,.card li{font-size:.95rem}
+.card ul{margin-left:18px}
+.formula{display:block;text-align:center;background:#0b2a1d;border:1px solid var(--verde);color:#b9f5d4;border-radius:10px;padding:8px;margin:8px 0;font-weight:bold;font-family:Consolas,monospace}
+.passo{font-family:Consolas,monospace;background:#0b1520;border-radius:8px;padding:8px 10px;font-size:.8rem;margin:6px 0;white-space:pre-wrap;line-height:1.5}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.flip{perspective:800px;height:118px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.virada .in{transform:rotateY(180deg)}
+.flip .f,.flip .v{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.92rem}
+.flip .f{background:#132a40;border:2px solid var(--ceu);font-weight:bold;font-size:1.05rem}
+.flip .v{background:#0f3a24;border:2px solid var(--verde);transform:rotateY(180deg)}
+.dica-flip{font-size:.82rem;color:var(--cinza)}
+.tabela td,.tabela th{font-size:.9rem}
+.glossario dt{font-weight:bold;color:var(--amarelo);margin-top:8px}
+.glossario dd{margin-left:14px;font-size:.95rem}
+.fim-resumo{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:18px;margin:24px 0;text-align:center}
+.fim-resumo button{background:var(--verde);color:#032414;border:none;border-radius:12px;padding:13px 20px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.fim-resumo button:disabled{background:#2b3846;color:#7f8fa1;cursor:not-allowed}
+.fim-resumo .btn2{display:inline-block;margin-top:12px;background:#d62828;color:#fff;text-decoration:none;border-radius:12px;padding:11px 18px;font-weight:bold}
+.fim-resumo .btn2.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+.rolagem{position:fixed;right:10px;bottom:10px;background:#0b1520;border:1px solid var(--borda2);border-radius:20px;padding:4px 10px;font-size:.78rem;color:var(--cinza);z-index:30}
+.sec.r1{border-left:6px solid #ffb27a}.sec.r1 h2{color:#ffb27a}.sec.r2{border-left:6px solid #7cc8ff}.sec.r2 h2{color:#7cc8ff}.sec.r3{border-left:6px solid #8ff0b8}.sec.r3 h2{color:#8ff0b8}.sec.r4{border-left:6px solid #e3b3ff}.sec.r4 h2{color:#e3b3ff}.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:8px 0}.quad span{background:#0b1520;border:1px solid var(--borda2);border-radius:8px;padding:5px;text-align:center;font-family:Consolas,monospace;font-size:.85rem}
+</style>
+</head>
+<body>
+<header><div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div><h1>🗺️ Resumo — Caderno de Rota</h1><p>Acampamento 3 · Operações com números racionais · Callis Matemática 7 – Livro 1 · Caps. 6 e 7 (pp. 108-161)</p></header><div class="pista"></div>
+<div class="wrap">
+<nav class="barra-nav" id="nav"><a href="m3-leitura-guiada.html">📖 Leitura Guiada</a><a href="m3-quiz.html" data-etapa="quiz" data-txt="🎯 Quiz">🎯 Quiz</a><a class="on" href="m3-resumo.html">🗺️ Resumo</a><a href="m3-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+<div class="intro"><h2>📓 Caderno de Rota do Acampamento 3</h2><p>Use este caderno para fechar as dúvidas que o Quiz mostrou. Vire as cartas (toque nelas), leia os post-its amarelos e os alertas de pegadinha. Leia <b>até o fim</b> e clique em <b>“✅ Li o resumo até o fim”</b> para destravar o <b>📝 Simulado</b>.</p></div>
+<div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+<div class="instr"><a href="#s1"><b>🔢</b>Racionais</a><a href="#s2"><b>➕</b>Soma e subtração</a><a href="#s3"><b>✖️</b>Vezes e dividir</a><a href="#s4"><b>⚡</b>Potência e raiz</a><a href="#glo"><b>📚</b>Glossário</a></div>
+<div class="sec r1" id="s1"><h2>🔢 Números racionais (Q)</h2><div class="pp">Livro 1 · Cap. 6 · pp. 110-127</div>
+<div class="cards"><div class="card"><h3>O que é racional</h3><p>Todo número que pode ser escrito como <b>a/b</b>, com a e b inteiros e b ≠ 0. Inclui frações e decimais.</p><span class="formula">N ⊂ Z ⊂ Q</span><div class="passo">−5 = −5/1
+0,8 = 8/10 = 4/5
+−22,37 = −2237/100</div></div><div class="card"><h3>Fração → decimal</h3><p>Divida o numerador pelo denominador. Numerador menor: comece com <b>0,</b> no quociente.</p><div class="passo">82/5 = 16,4 (decimal exato)
+3/4 = 0,75 (decimal exato)
+9/11 = 0,8181... (dízima, período 81)</div></div><div class="card"><h3>Decimal exato → fração</h3><p>Leia o número: nº de zeros = nº de casas depois da vírgula. Simplifique até a irredutível.</p><div class="passo">0,12 = 12/100 = 3/25
+1,5 = 15/10 = 3/2
+2,25 = 225/100 = 9/4</div></div><div class="card"><h3>Comparar</h3><p>Denominadores diferentes: use o <b>mmc</b>. Decimal × fração: transforme os dois para o mesmo tipo.</p><div class="passo">3/5 e 4/6 → 18/30 &lt; 20/30
+0,5 &lt; 5/8 = 0,625</div></div><div class="card"><h3>Módulo e oposto</h3><p><b>Módulo</b> = distância até o zero (nunca negativo). <b>Opostos</b> = mesma distância, lados contrários.</p><div class="passo">|−5/2| = 5/2
+oposto de −5/2 é +5/2</div></div></div><div class="alerta">⚠️ <b>Pegadinha:</b> 0,05 = 5/100 (duas casas, dois zeros), e não 5/10. E entre negativos, o de maior módulo é o MENOR: −1,5 &lt; −1,2.</div>
+<p class="dica-flip">👆 Toque nas cartas para virar.</p><div class="flips"><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">O que é um número racional?</div><div class="v">Todo número que pode ser escrito como a/b, com a e b inteiros e b ≠ 0.</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Como transformar 3/4 em decimal?</div><div class="v">Divida 3 por 4: 0,75.</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Decimal exato × dízima periódica</div><div class="v">Exato: casas limitadas (0,75). Dízima: um período se repete sem fim (0,8181...).</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">0,12 em fração irredutível</div><div class="v">12/100 = 3/25.</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Somar frações com denominadores diferentes</div><div class="v">Use o mmc e some só os numeradores: 1/3 + 2/5 = 5/15 + 6/15 = 11/15.</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">Dividir frações</div><div class="v">Multiplique a 1ª pelo inverso da 2ª: a/b : c/d = a/b · d/c.</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">(1,5)² = ?</div><div class="v">1,5 · 1,5 = 2,25 (e não 3!).</div></div></div><div class="flip" onclick="this.classList.toggle('virada')"><div class="in"><div class="f">(7/8)⁻² = ?</div><div class="v">Inverte a base: (8/7)² = 64/49.</div></div></div></div>
+</div>
+<div class="sec r2" id="s2"><h2>➕ Adição e subtração</h2><div class="pp">Livro 1 · Cap. 7 · pp. 130-133</div>
+<div class="cards"><div class="card"><h3>Frações: mmc</h3><p>Iguale os denominadores: divida o mmc pelo denominador e multiplique pelo numerador. Some só os numeradores.</p><div class="passo">−1/3 + 2/5 − 1/2   (mmc = 30)
+= −10/30 + 12/30 − 15/30
+= −13/30</div></div><div class="card"><h3>Decimais: vírgula embaixo de vírgula</h3><p>Sinais iguais: soma e conserva. Sinais diferentes: subtrai e fica o sinal do maior módulo.</p><div class="passo">(−15,30) + (−20,30) = −35,60
+−0,5 + 0,4 = −0,1</div></div><div class="card"><h3>Dois caminhos, um resultado</h3><p>Em decimais deu −1,4; em frações deu −7/5. Os dois estão certos!</p><span class="formula">−1,4 = −14/10 = −7/5</span></div></div><div class="postit">📌 <b>Dica de prova — o cálculo que confere:</b> resolveu em frações? Refaça em decimais (ou ao contrário). Na divisão, multiplique o resultado pelo divisor; na raiz, eleve ao quadrado. Só marque a letra quando a SUA conta chegar exatamente nela — e deixe a conta escrita!</div><div class="alerta">⚠️ <b>Pegadinha:</b> 1/3 + 2/5 ≠ 3/8. Nunca some numerador com numerador e denominador com denominador: 5/15 + 6/15 = 11/15.</div>
+</div>
+<div class="sec r3" id="s3"><h2>✖️ Multiplicação e divisão</h2><div class="pp">Livro 1 · Cap. 7 · pp. 134-143</div>
+<div class="cards"><div class="card"><h3>Multiplicar frações</h3><p>Numerador × numerador, denominador × denominador. <b>Sem mmc.</b> “de” = vezes. Simplifique.</p><div class="passo">(−5/8) · (+3/7) = −15/56
+2/3 de 1/4 = 2/12 = 1/6</div></div><div class="card"><h3>Multiplicar decimais</h3><p>Multiplique sem vírgula e conte as casas dos fatores.</p><div class="passo">(+1,4) · (−3,2) = −4,48
+0,8 × 19,50 = 15,600 = 15,60</div></div><div class="card"><h3>Dividir</h3><p>Mantenha a primeira e multiplique pelo <b>inverso da segunda</b>.</p><span class="formula">a/b : c/d = a/b · d/c</span><div class="passo">(−1/5) : (+3/2) = (−1/5) · (+2/3) = −2/15
+6,88 : 3,2 = 688/100 · 10/32 = 43/20 = 2,15</div></div><div class="card"><h3>Sinais (vezes e dividir)</h3><table class="tabela"><tr><th>Sinais</th><th>Resultado</th></tr><tr><td>iguais (+ e + / − e −)</td><td>positivo</td></tr><tr><td>diferentes (+ e −)</td><td>negativo</td></tr></table></div></div><div class="alerta">⚠️ <b>Pegadinha:</b> na divisão, inverta SÓ a segunda fração. Inverter a primeira, inverter as duas ou não inverter dá resultados que aparecem nas alternativas erradas!</div>
+</div>
+<div class="sec r4" id="s4"><h2>⚡ Potência e raiz quadrada</h2><div class="pp">Livro 1 · Cap. 7 · pp. 143-158</div>
+<div class="cards"><div class="card"><h3>Potência de decimal</h3><p>Multiplicação repetida; conte as casas.</p><div class="passo">(0,4)² = 0,16
+(0,2)³ = 0,008
+(1,5)⁴ = 5,0625</div></div><div class="card"><h3>Potência de fração</h3><p>Eleve numerador e denominador. Expoente 0 dá 1.</p><div class="passo">(3/4)² = 9/16
+(3/4)³ = 27/64
+(2/3)⁰ = 1</div></div><div class="card"><h3>Expoente negativo</h3><p>Inverta a base; o expoente fica positivo.</p><div class="passo">(7/8)⁻² = (8/7)² = 64/49
+2⁻⁵ = (1/2)⁵ = 1/32
+10⁻³ = 0,001</div></div><div class="card"><h3>Raiz quadrada</h3><p>Fração: raiz em cima e embaixo. Decimal: vire fração antes.</p><div class="passo">√(16/25) = 4/5
+√0,25 = √(25/100) = 5/10 = 0,5
+√1,44 = 12/10 = 1,2</div></div></div><table class="tabela"><tr><th>ERRADO</th><th>CERTO</th></tr><tr><td>(1,5)² = 3</td><td>(1,5)² = 2,25</td></tr><tr><td>(0,3)² = 0,9</td><td>(0,3)² = 0,09</td></tr><tr><td>(3/4)² = 9/4</td><td>(3/4)² = 9/16</td></tr><tr><td>(2/5)⁻² = −4/25</td><td>(2/5)⁻² = 25/4</td></tr><tr><td>√0,04 = 0,02</td><td>√0,04 = 0,2</td></tr></table><div class="postit">📌 <b>Dica de prova:</b> raiz e potência se conferem uma pela outra: √1,44 = 1,2 porque 1,2 · 1,2 = 1,44. Num quadrado, lado = raiz da área.</div>
+</div>
+<div class="sec" id="glo"><h2>📚 Glossário</h2><dl class="glossario"><dt>Número racional</dt><dd>Número que pode ser escrito na forma de fração a/b, com a e b inteiros e b ≠ 0. O conjunto é indicado por Q (de quociente).</dd><dt>Decimal exato</dt><dd>Número com quantidade limitada de algarismos depois da vírgula (ex.: 0,75).</dd><dt>Dízima periódica</dt><dd>Decimal em que, depois da vírgula, um algarismo ou sequência de algarismos se repete infinitamente (ex.: 0,8181...).</dd><dt>Período</dt><dd>A sequência de algarismos que se repete na dízima periódica (em 0,8181..., o período é 81).</dd><dt>Fração irredutível</dt><dd>Fração que não pode mais ser simplificada (ex.: 3/25).</dd><dt>Fração decimal</dt><dd>Fração cujo denominador é 10, 100, 1000... (ex.: 12/100).</dd><dt>mmc</dt><dd>Mínimo múltiplo comum: usado para igualar os denominadores ao comparar, somar ou subtrair frações.</dd><dt>Módulo (valor absoluto)</dt><dd>Distância do ponto que representa o número até a origem da reta. Nunca é negativo: |−5/2| = 5/2.</dd><dt>Opostos (simétricos)</dt><dd>Números representados por pontos à mesma distância da origem, em lados contrários: −5/2 e +5/2.</dd><dt>Inverso de uma fração</dt><dd>A fração com numerador e denominador trocados (o inverso de 3/2 é 2/3). Usado na divisão e no expoente negativo.</dd><dt>Raiz quadrada</dt><dd>Número que, multiplicado por ele mesmo, dá o radicando: √(16/25) = 4/5, porque 4/5 · 4/5 = 16/25.</dd></dl></div>
+<div class="fim-resumo" id="fim-resumo"><h3 style="margin-bottom:8px">🏁 Chegou ao fim do caderno?</h3><p id="fim-txt" style="margin-bottom:10px">Role até o fim da página para liberar o botão.</p><button id="btn-li" disabled onclick="liAteOFim()">✅ Li o resumo até o fim</button><br><a class="btn2 off" id="btn-sim" href="m3-simulado.html">📝 Pronto para o Simulado!</a></div>
+<div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div>
+<div class="rolagem" id="rolagem">📜 0%</div>
+<div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m3';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m3-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m3-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m3-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m3-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var CHAVE=KIT+'_resumo_v1';
+var estado=lerJSON(CHAVE)||{rolagemMax:0};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function pctRolagem(){ var d=document.documentElement; var tot=d.scrollHeight-window.innerHeight; if(tot<=0) return 100; return Math.min(100,Math.round(window.scrollY/tot*100)); }
+function atualizar(){ var p=pctRolagem(); if(p>(estado.rolagemMax||0)){ estado.rolagemMax=p; salvar(); } document.getElementById('rolagem').textContent='📜 '+(estado.rolagemMax||0)+'%';
+  var b=document.getElementById('btn-li'), t=document.getElementById('fim-txt'), s=document.getElementById('btn-sim');
+  if(estado.concluido){ b.disabled=true; b.textContent='✅ Resumo lido em '+new Date(estado.concluidoEm).toLocaleString('pt-BR'); t.textContent='Simulado destravado! Boa subida até o acampamento.'; s.classList.remove('off'); }
+  else if((estado.rolagemMax||0)>=90){ b.disabled=false; t.textContent='Você chegou ao fim. Clique para confirmar a leitura.'; s.classList.add('off'); }
+  else { b.disabled=true; t.textContent='Role até o fim da página para liberar o botão (agora: '+(estado.rolagemMax||0)+'%).'; s.classList.add('off'); }
+  if(trilhaLiberada()) s.classList.remove('off');
+}
+function liAteOFim(){ if((estado.rolagemMax||0)<90) return; estado.concluido=true; estado.concluidoEm=new Date().toISOString(); salvar(); atualizar(); marcarNav(); }
+function exportar(){ baixarJSON(estado,'m3-resumo_escalada-ao-cume.json'); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var n=JSON.parse(r.result); if(typeof n!=='object') throw 1; estado=n; salvar(); atualizar(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ mostrarModal('Zerar a contagem de rolagem deste Resumo? (Se ele já foi concluído, o Simulado continua destravado.)',true,function(){ var c=estado.concluido, ce=estado.concluidoEm; estado={rolagemMax:0}; if(c){estado.concluido=true; estado.concluidoEm=ce;} salvar(); atualizar(); }); }
+marcarNav();
+if(checarTrava('resumo')){ window.addEventListener('scroll',atualizar,{passive:true}); window.addEventListener('resize',atualizar); atualizar(); }
+</script>
+</body>
+</html>

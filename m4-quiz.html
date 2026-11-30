@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz · M4 Unidades de medida e volume · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+.codigo{display:none;position:sticky;top:0;z-index:20;text-align:center;border-radius:0 0 14px 14px;padding:10px;margin:-16px 0 12px;font-weight:bold}
+.codigo.show{display:block}
+.codigo .cod{font-family:Consolas,monospace;font-size:1.6rem;letter-spacing:3px}
+.progresso{background:#101b28;border:1px solid var(--borda);border-radius:10px;height:14px;overflow:hidden;margin:8px 0 2px}
+.progresso div{height:100%;width:0;transition:width .3s}
+#cont{font-size:.85rem;color:var(--cinza)}
+.q{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .num{font-size:.78rem;color:var(--cinza);margin-top:4px}
+.q h3{font-size:1.04rem;margin:4px 0 10px;font-family:'Segoe UI',sans-serif;font-weight:600;line-height:1.5}
+.tipo{font-size:.7rem;border-radius:20px;padding:2px 9px;font-weight:bold;text-transform:uppercase}
+.tipo.mc{background:#1e4f8a;color:#d7e9ff}.tipo.som{background:#7a5a00;color:#ffe9a6}.tipo.rom{background:#5a2a8a;color:#ecdcff}.tipo.dis{background:#1f6b45;color:#c9f7df}
+.capq{font-size:.72rem;color:var(--cinza);border:1px solid var(--borda2);border-radius:20px;padding:1px 8px}
+.alt{display:block;border:1px solid var(--borda2);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;background:#101b28}
+.alt.sel{border-color:var(--amarelo);background:#1e2a1a}
+.alt.certa{background:#0f3a24;border:2px solid var(--verde)}
+.alt.errada{background:#1d242d;color:#aeb8c4;border-color:#3a4552}
+.alt.marcada{background:#2b2f36;color:#c7ced6;border:2px dashed #8a95a3}
+.alt .exp{font-size:.86rem;margin-top:5px;color:#b8c4cf}
+.alt.certa .exp{color:#b9f5d4}
+.afirm{border-left:3px solid var(--borda2);padding:6px 10px;margin:6px 0;background:#101b28;border-radius:0 8px 8px 0}
+.afirm.ok{border-left-color:var(--verde)}.afirm.no{border-left-color:#7a8592}
+.afirm .exp{font-size:.86rem;color:#b8c4cf;margin-top:4px}
+.soma{margin-top:10px}
+.soma input{width:90px;padding:7px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem}
+.ok-t{color:var(--verde);font-weight:bold}.no-t{color:#c7ced6}
+textarea{width:100%;min-height:120px;background:#0b1520;color:var(--texto);border:1px solid var(--borda2);border-radius:10px;padding:10px;font-family:inherit;font-size:1rem}
+.modelo-d{margin-top:10px;background:#0f2a1e;border:1px solid #2c7a52;border-radius:10px;padding:10px;font-size:.93rem}
+.enviar{display:block;width:100%;margin:18px 0;border:none;border-radius:12px;padding:14px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.enviar:disabled{background:#2b3846!important;color:#7f8fa1!important;cursor:not-allowed}
+.gab{display:none;background:var(--bg2);border:2px dashed var(--amarelo);border-radius:14px;padding:14px;margin:14px 0}
+.gab.show{display:block}
+.gab input{padding:9px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem;width:170px;text-transform:uppercase;margin:8px 6px 0 0}
+.gab button{background:var(--amarelo);color:#2a1d00;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.gab .msg{margin-top:8px}
+.fim{background:#0f2a1e;border:1px solid var(--verde);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.fim a{color:var(--amarelo);font-weight:bold}
+
+header{background:linear-gradient(120deg,#0b3a5a,#155e86 50%,#0e2a3d);border-bottom:4px solid var(--ceu)}
+.codigo{background:var(--ceu);color:#06223a}
+.progresso div{background:linear-gradient(90deg,var(--ceu),var(--amarelo))}
+.enviar{background:var(--ceu);color:#06223a}
+</style>
+</head>
+<body>
+<header><div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div><h1>🎯 Quiz — Checagem do Equipamento</h1><p>Acampamento 4 · Unidades de medida e volume · 15 questões objetivas · Código MED · Gabarito comentado</p></header><div class="pista"></div><div class="wrap"><nav class="barra-nav" id="nav"><a href="m4-leitura-guiada.html">📖 Leitura Guiada</a><a class="on" href="m4-quiz.html">🎯 Quiz</a><a href="m4-resumo.html" data-etapa="resumo" data-txt="🗺️ Resumo">🗺️ Resumo</a><a href="m4-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+  <div class="codigo" id="codigo"><div>🔑 Seu código de liberação (anote e mostre aos pais)</div><div class="cod" id="cod"></div></div>
+  <div class="intro"><h2>🎒 Antes de subir, confira o equipamento!</h2><p>Teste agora o que você aprendeu na Leitura Guiada, enquanto está fresco. São <b>15 questões</b>, todas obrigatórias. <b>Faça as contas no caderno</b> e confira se o seu resultado bate com a alternativa. Depois de enviar, as respostas <b>travam</b> e aparece o código <b>MED</b> no topo. Enviar o Quiz destrava o <b>🗺️ Resumo</b>.</p></div><div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+  <div class="progresso"><div id="barra"></div></div><div id="cont"></div>
+  <div id="questoes"></div>
+  <button class="enviar" id="btn-enviar" onclick="enviar()" disabled>📨 Enviar (responda todas)</button>
+  <div class="gab" id="gab"><b>🔑 Gabarito comentado:</b> digite o código que apareceu no topo (ou o código da família).<br><input id="gab-in" placeholder='MED-XX-YY'><button onclick="abrirGab()">Ver gabarito</button><div class="msg" id="gab-msg"></div></div>
+  <div class="fim" id="fim" style="display:none">✅ Equipamento conferido! O <a href="m4-resumo.html">🗺️ Resumo (Caderno de Rota)</a> foi destravado. Use-o para fechar as dúvidas que o Quiz mostrou.</div>
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div><div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m4';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m4-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m4-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m4-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m4-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var ETAPA='quiz', PREF='MED', NOME_ARQ='m4-quiz_escalada-ao-cume.json';
+var Q=[{"tipo": "mc", "cap": "Comprimento", "p": "Uma ciclovia tem 4,25 km. Quantos metros ela tem?", "alts": [{"t": "4 250 m", "e": "km → m: 3 casas para a direita, × 1 000: 4,25 · 1 000 = 4 250 m."}, {"t": "425 m", "e": "Multiplicou por 100 (contou só 2 casas)."}, {"t": "42 500 m", "e": "Multiplicou por 10 000 (contou 4 casas)."}, {"t": "0,00425 m", "e": "Dividiu por 1 000 em vez de multiplicar: de km para m o número cresce."}]}, {"tipo": "mc", "cap": "Capacidade", "p": "Um aquário mede 60 cm × 30 cm × 40 cm. Quantos litros cabem nele?", "alts": [{"t": "72 L", "e": "Em dm: 6 · 3 · 4 = 72 dm³ = 72 L."}, {"t": "72 000 L", "e": "72 000 é o volume em cm³; faltou transformar em litros (1 L = 1 dm³ = 1 000 cm³)."}, {"t": "7,2 L", "e": "Dividiu 72 000 por 10 000: fator errado."}, {"t": "720 L", "e": "Dividiu 72 000 por 100: fator errado."}]}, {"tipo": "mc", "cap": "Unidades inglesas", "p": "Um cano tem 3 polegadas de diâmetro. Em centímetros, isso dá aproximadamente:", "alts": [{"t": "7,62 cm", "e": "1 polegada = 2,54 cm: 3 · 2,54 = 7,62 cm."}, {"t": "91,44 cm", "e": "Usou o pé (30,48 cm): 3 · 30,48 = 91,44."}, {"t": "2,54 cm", "e": "É só 1 polegada; faltou multiplicar por 3."}, {"t": "274,32 cm", "e": "Usou a jarda (91,44 cm): 3 · 91,44."}]}, {"tipo": "mc", "cap": "Área", "p": "Uma folha de papel retangular mede 30 cm por 20 cm (figura). Qual é a área dela em m²?<svg viewBox='0 0 260 140' width='260' height='140' role='img' aria-label='folha retangular com as medidas' data-chk='k=area;cima=;dir=20 cm;baixo=30 cm;esq=;alvo=m2' style='display:block;max-width:100%;height:auto;margin:8px auto'><rect x='29.5' y='8.0' width='159.0' height='106.0' rx='0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2'/><text x='109.0' y='133.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>30 cm</text><text x='196.5' y='66.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>20 cm</text></svg>", "alts": [{"t": "0,06 m²", "e": "Área: 30 · 20 = 600 cm². cm² → m²: 2 casas para a esquerda, : 10 000: 600 : 10 000 = 0,06 m²."}, {"t": "6 m²", "e": "Dividiu por 100 (regra de uma casa só)."}, {"t": "0,6 m²", "e": "Dividiu por 1 000: fator do comprimento, não da área."}, {"t": "60 000 m²", "e": "Multiplicou por 100 em vez de dividir."}]}, {"tipo": "mc", "cap": "Volume (só a figura)", "p": "Observe o sólido da figura, formado por dois blocos retangulares. Qual é o volume dele?<svg viewBox='0 0 260 170' width='260' height='170' role='img' aria-label='sólido em forma de L com as medidas' data-chk='k=solidoL;base=6 cm;alt=5 cm;baixo=2 cm;coluna=2 cm;prof=3 cm;alvo=cm3' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='52.7' y1='142.0' x2='87.9' y2='116.5' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><polygon points='52.7,104.2 128.3,104.2 163.5,78.7 87.9,78.7' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='52.7,142.0 166.1,142.0 166.1,47.5 128.3,47.5 128.3,104.2 52.7,104.2' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='128.3,47.5 166.1,47.5 201.3,22.0 163.5,22.0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='166.1,142.0 201.3,116.5 201.3,22.0 166.1,47.5' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><text x='109.4' y='161.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>6 cm</text><text x='208.3' y='74.2' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>5 cm</text><text x='45.7' y='128.1' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='end' font-family='Arial,sans-serif'>2 cm</text><text x='164.8' y='14.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>2 cm</text><text x='64.3' y='85.4' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='end' font-family='Arial,sans-serif'>3 cm</text></svg>", "alts": [{"t": "54 cm³", "e": "Divida em dois blocos: a parte de baixo, 6 · 3 · 2 = 36 cm³, e a coluna de cima, com 2 de largura, 3 de profundidade e 5 − 2 = 3 de altura: 2 · 3 · 3 = 18 cm³. Total: 36 + 18 = 54 cm³."}, {"t": "90 cm³", "e": "Fez 6 · 5 · 3, como se fosse um bloco inteiro: esqueceu o espaço vazio em cima da parte baixa."}, {"t": "66 cm³", "e": "Contou a coluna com a altura toda (2 · 5 · 3 = 30) e somou com a base (36): o pedaço de baixo da coluna foi contado duas vezes."}, {"t": "36 cm³", "e": "Calculou só a parte de baixo e esqueceu a coluna."}]}, {"tipo": "mc", "cap": "Hectare", "p": "Uma fazenda tem 5 km² de área. Quantos hectares ela tem?", "alts": [{"t": "500 ha", "e": "5 km² = 5 000 000 m²; 5 000 000 : 10 000 = 500 ha."}, {"t": "50 ha", "e": "Dividiu por 100 000: fator errado."}, {"t": "5 000 ha", "e": "Usou 1 ha = 1 000 m²."}, {"t": "5 000 000 ha", "e": "Esse número é a área em m²; faltou dividir por 10 000."}]}, {"tipo": "mc", "cap": "Área", "p": "Uma sala de 6 m × 5 m será coberta com piso quadrado de 50 cm de lado (figura). Quantas peças são necessárias?<svg viewBox='0 0 300 150' width='300' height='150' role='img' aria-label='sala retangular e a peça de piso com as medidas' data-chk='k=piso;sala=6 m|5 m;peca=50 cm|50 cm' style='display:block;max-width:100%;height:auto;margin:8px auto'><rect x='10.0' y='11.0' width='132.0' height='110.0' rx='0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2'/><text x='76.0' y='140.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>6 m</text><text x='149.0' y='71.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>5 m</text><text x='76.0' y='71.0' fill='#eef4fb' font-size='13' text-anchor='middle' font-family='Arial,sans-serif'>sala</text><rect x='188.2' y='87.0' width='34.0' height='34.0' rx='0' fill='rgba(124,200,255,.18)' stroke='#ff8c42' stroke-width='2'/><text x='205.2' y='140.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>50 cm</text><text x='229.2' y='109.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>50 cm</text><text x='205.2' y='79.0' fill='#eef4fb' font-size='13' text-anchor='middle' font-family='Arial,sans-serif'>peça</text></svg>", "alts": [{"t": "120", "e": "Sala: 30 m². Peça: 0,5 · 0,5 = 0,25 m². 30 : 0,25 = 120. Confira: 120 · 0,25 = 30 ✔."}, {"t": "60", "e": "Dividiu 30 pelo lado (0,5), e não pela área da peça."}, {"t": "12", "e": "Calculou a área da peça como 2,5 m²."}, {"t": "1 200", "e": "Errou a vírgula da peça (0,025 m²)."}]}, {"tipo": "mc", "cap": "Tempo", "p": "Uma prova de corrida de montanha durou 9 000 segundos. Em horas e minutos, isso é:", "alts": [{"t": "2h30min", "e": "9 000 : 3 600 = 2 h, sobram 1 800 s; 1 800 : 60 = 30 min."}, {"t": "90 min", "e": "Dividiu por 100: tempo é de 60 em 60."}, {"t": "150 h", "e": "9 000 : 60 = 150 são minutos, não horas."}, {"t": "2h50min", "e": "9 000 : 3 600 = 2,5 h, mas leu o 0,5 como 50 minutos."}]}, {"tipo": "mc", "cap": "Tempo", "p": "2,6 h correspondem a:", "alts": [{"t": "2h36min", "e": "0,6 · 60 = 36 min → 2h36min."}, {"t": "2h60min", "e": "Leu o decimal como minutos (e 60 min já seria 1 h)."}, {"t": "2h06min", "e": "Leu o 6 como 6 minutos."}, {"t": "260 min", "e": "Multiplicou por 100; o certo é 2,6 · 60 = 156 min."}]}, {"tipo": "mc", "cap": "Tempo", "p": "Uma subida durou 1h48min40s e a descida, 2h25min30s. O tempo total, na forma mais simples, é:", "alts": [{"t": "4h14min10s", "e": "3h73min70s → 70 s = 1 min 10 s → 3h74min10s → 74 min = 1 h 14 min → 4h14min10s."}, {"t": "3h73min70s", "e": "Somou, mas não acertou os 60 s e os 60 min."}, {"t": "3h74min10s", "e": "Acertou só os segundos; faltou transformar 74 min."}, {"t": "4h13min10s", "e": "Esqueceu o minuto que veio dos 70 s."}]}, {"tipo": "mc", "cap": "Minutos e horas", "p": "Um trajeto leva 45 minutos. Em horas, com vírgula, isso é:", "alts": [{"t": "0,75 h", "e": "min → h: : 60. 45 : 60 = 0,75 h. Confira: 0,75 · 60 = 45 ✔."}, {"t": "0,45 h", "e": "Escreveu os minutos depois da vírgula; 0,45 h = 27 min."}, {"t": "4,5 h", "e": "Dividiu 45 por 10."}, {"t": "2 700 h", "e": "Multiplicou por 60 em vez de dividir."}]}, {"tipo": "mc", "cap": "Cubo", "p": "A caixa cúbica da figura tem 7 cm de aresta. O volume dela é:<svg viewBox='0 0 170 150' width='170' height='150' role='img' aria-label='cubo com a medida da aresta' data-chk='k=cubo;a=7 cm;alvo=cm3' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='17.2' y1='122.0' x2='66.8' y2='86.0' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='66.8' y1='86.0' x2='146.8' y2='86.0' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='66.8' y1='86.0' x2='66.8' y2='6.0' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><polygon points='17.2,122.0 97.2,122.0 97.2,42.0 17.2,42.0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='17.2,42.0 97.2,42.0 146.8,6.0 66.8,6.0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='97.2,122.0 146.8,86.0 146.8,6.0 97.2,42.0' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><text x='57.2' y='141.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>7 cm</text></svg>", "alts": [{"t": "343 cm³", "e": "7 · 7 · 7 = 343 cm³."}, {"t": "21 cm³", "e": "Fez 3 · 7: a³ não é 3 · a."}, {"t": "49 cm³", "e": "7 · 7 é a área de uma face."}, {"t": "294 cm³", "e": "6 · 49 é a área das 6 faces, não o volume."}]}, {"tipo": "mc", "cap": "Paralelepípedo", "p": "Um tijolo mede 20 cm × 10 cm × 5 cm (figura). O volume dele é:<svg viewBox='0 0 250 160' width='250' height='160' role='img' aria-label='paralelepípedo com as medidas das arestas' data-chk='k=vol;c=20 cm;l=10 cm;h=5 cm;alvo=cm3' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='8.0' y1='105.1' x2='50.6' y2='74.2' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='50.6' y1='74.2' x2='188.0' y2='74.2' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='50.6' y1='74.2' x2='50.6' y2='32.9' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><polygon points='8.0,105.1 145.4,105.1 145.4,63.8 8.0,63.8' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='8.0,63.8 145.4,63.8 188.0,32.9 50.6,32.9' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='145.4,105.1 188.0,74.2 188.0,32.9 145.4,63.8' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><text x='76.7' y='124.1' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>20 cm</text><text x='173.7' y='104.6' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>10 cm</text><text x='195.0' y='58.5' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>5 cm</text></svg>", "alts": [{"t": "1 000 cm³", "e": "20 · 10 · 5 = 1 000 cm³."}, {"t": "35 cm³", "e": "Somou as medidas."}, {"t": "200 cm³", "e": "20 · 10 é só a área de uma face."}, {"t": "700 cm³", "e": "É a área de todas as faces (2 · (200 + 50 + 100)), não o volume."}]}, {"tipo": "mc", "cap": "Litros e m³", "p": "Um galão de água tem 20 L. Quantos m³ ele tem?", "alts": [{"t": "0,02 m³", "e": "L → m³: : 1 000. 20 : 1 000 = 0,02 m³. Confira: 0,02 · 1 000 = 20 ✔."}, {"t": "0,2 m³", "e": "Dividiu por 100; 0,2 m³ seriam 200 L."}, {"t": "0,002 m³", "e": "Dividiu por 10 000; 0,002 m³ seriam 2 L."}, {"t": "20 000 m³", "e": "Multiplicou em vez de dividir."}]}, {"tipo": "mc", "cap": "Litros e m³", "p": "Uma caixa-d'água mede 1,5 m × 1 m × 0,8 m (figura). Qual é a capacidade dela em litros?<svg viewBox='0 0 250 160' width='250' height='160' role='img' aria-label='caixa-d’água em forma de paralelepípedo' data-chk='k=vol;c=1,5 m;l=1 m;h=0,8 m;alvo=L' style='display:block;max-width:100%;height:auto;margin:8px auto'><line x1='8.0' y1='122.1' x2='60.6' y2='83.9' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='60.6' y1='83.9' x2='188.0' y2='83.9' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><line x1='60.6' y1='83.9' x2='60.6' y2='15.9' stroke='#eef4fb' stroke-width='1.3' stroke-dasharray='5 4' stroke-linecap='round'/><polygon points='8.0,122.1 135.4,122.1 135.4,54.1 8.0,54.1' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='8.0,54.1 135.4,54.1 188.0,15.9 60.6,15.9' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><polygon points='135.4,122.1 188.0,83.9 188.0,15.9 135.4,54.1' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='2' stroke-linejoin='round'/><text x='71.7' y='141.1' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='middle' font-family='Arial,sans-serif'>1,5 m</text><text x='168.7' y='118.0' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>1 m</text><text x='195.0' y='54.9' fill='#eef4fb' font-size='14' font-weight='bold' text-anchor='start' font-family='Arial,sans-serif'>0,8 m</text></svg>", "alts": [{"t": "1 200 L", "e": "1,5 · 1 · 0,8 = 1,2 m³; 1,2 · 1 000 = 1 200 L."}, {"t": "120 L", "e": "Usou 1 m³ = 100 L."}, {"t": "1,2 L", "e": "Esqueceu de transformar m³ em litros."}, {"t": "12 000 L", "e": "Usou 1 m³ = 10 000 L."}]}];
+var rnd=mulberry32(21);
+Q.forEach(function(q){ if(q.alts){ q.alts.forEach(function(a,k){ a.id=k; }); q.ordem=embaralhar(q.alts,rnd); } if(q.tipo==='som'){ q.soma=q.itens.filter(function(x){return x.ok;}).reduce(function(s,x){return s+x.v;},0); } });
+var OBJ=Q.filter(function(q){return q.tipo!=='dis';}).length;
+var CHAVE=KIT+'_'+ETAPA+'_v1';
+var estado=lerJSON(CHAVE)||{resp:{},enviado:false};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function respondida(i){ var q=Q[i], r=estado.resp[i]; if(r===undefined||r===null||r==='') return false; if(q.tipo==='dis') return String(r).trim().length>=3; return true; }
+function acertou(i){ var q=Q[i], r=estado.resp[i]; if(q.tipo==='som') return parseInt(r,10)===q.soma; if(q.tipo==='dis') return null; return r===0; }
+function render(){
+  var c=document.getElementById('questoes'); var h=''; var G=!!estado.gabarito;
+  Q.forEach(function(q,i){
+    var tipoTxt={mc:'Múltipla escolha',som:'Somatório',rom:'Números romanos',dis:'Discursiva'}[q.tipo||'mc'];
+    h+='<div class="q" id="q'+i+'"><span class="tipo '+(q.tipo||'mc')+'">'+tipoTxt+'</span> <span class="capq">'+q.cap+'</span><div class="num">Questão '+(i+1)+' de '+Q.length+'</div><h3>'+q.p+'</h3>';
+    if(q.tipo==='som'||q.tipo==='rom'){
+      q.itens.forEach(function(it){ var lab=q.tipo==='som'?('('+(it.v<10?'0':'')+it.v+') '):(it.n+'. '); h+='<div class="afirm'+(G?(it.ok?' ok':' no'):'')+'">'+lab+it.t+(G?'<div class="exp show">'+(it.ok?'✅ Verdadeira: ':'❌ Falsa: ')+it.e+'</div>':'')+'</div>'; });
+    }
+    if(q.tipo==='som'){
+      var r=estado.resp[i];
+      h+='<div class="soma">Soma das corretas: <input type="number" min="0" max="31" id="som'+i+'" value="'+(r!==undefined?esc(r):'')+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)"> '+(G?(acertou(i)?'<span class="ok-t">✅ Correto: '+q.soma+'</span>':'<span class="no-t">❌ Você respondeu '+esc(r)+'; o certo é '+q.soma+'</span>'):'')+'</div>';
+    } else if(q.tipo==='dis'){
+      h+='<textarea id="dis'+i+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)" placeholder="Escreva aqui a resolução, com as contas e a explicação...">'+esc(estado.resp[i]||'')+'</textarea>';
+      if(G) h+='<div class="modelo-d">'+q.modelo+'</div>';
+    } else {
+      q.ordem.forEach(function(a,k){ var sel=estado.resp[i]===a.id; var cls='alt'+(sel?' sel':'');
+        if(G){ if(a.id===0) cls+=' certa'; else if(sel) cls+=' marcada'; else cls+=' errada'; }
+        h+='<label class="'+cls+'"><input type="radio" name="q'+i+'" '+(sel?'checked':'')+' '+(estado.enviado?'disabled':'')+' onchange="marcar('+i+','+a.id+')"> <b>'+'abcd'[k]+')</b> '+a.t+(G?'<div class="exp">'+(a.id===0?'✅ Correta: ':(sel?'❌ Você marcou: ':'✖ '))+a.e+'</div>':'')+'</label>'; });
+    }
+    h+='</div>';
+  });
+  c.innerHTML=h; atualizarBarra(); if(estado.enviado) mostrarEnviado();
+}
+function marcar(i,v){ if(estado.enviado) return; estado.resp[i]=v; salvar(); if(Q[i].tipo==='mc'||Q[i].tipo==='rom'||!Q[i].tipo){ var labs=document.querySelectorAll('#q'+i+' .alt'); var ord=Q[i].ordem; for(var k=0;k<labs.length;k++) labs[k].classList.toggle('sel', ord[k].id===v); } atualizarBarra(); }
+function atualizarBarra(){ var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); document.getElementById('barra').style.width=(n/Q.length*100)+'%'; document.getElementById('cont').textContent=n+' de '+Q.length+' respondidas'; var b=document.getElementById('btn-enviar'); if(!estado.enviado){ b.disabled=n<Q.length; b.textContent=n<Q.length?'📨 Enviar ('+n+' de '+Q.length+' respondidas — responda todas)':'📨 Enviar respostas (não dá para voltar atrás)'; } }
+function enviar(){ if(estado.enviado) return; var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); if(n<Q.length) return;
+  mostrarModal('Enviar agora? Depois de enviar, as respostas ficam <b>travadas</b> e não dá para mudar.',true,function(){
+    var ac=0; Q.forEach(function(q,i){ if(acertou(i)===true) ac++; });
+    estado.acertos=ac; estado.objetivas=OBJ; estado.codigo=gerarCodigo(PREF,ac); estado.enviado=true; estado.enviadoEm=new Date().toISOString(); estado.concluido=true; estado.concluidoEm=estado.enviadoEm;
+    salvar(); render(); window.scrollTo({top:0,behavior:'smooth'}); marcarNav(); });
+  document.getElementById('modal-ok').textContent='Sim, enviar';
+}
+function mostrarEnviado(){
+  var b=document.getElementById('btn-enviar'); b.disabled=true; b.textContent='✅ Enviado — respostas travadas';
+  document.getElementById('codigo').classList.add('show'); document.getElementById('cod').textContent=estado.codigo;
+  document.getElementById('gab').classList.add('show'); var f=document.getElementById('fim'); if(f) f.style.display='block';
+  if(estado.gabarito) document.getElementById('gab-msg').innerHTML='<span style="color:var(--verde)">Gabarito aberto: '+estado.acertos+' acertos de '+OBJ+(OBJ<Q.length?' objetivas (+ discursiva para os pais corrigirem)':'')+'.</span>';
+}
+function abrirGab(){ var v=document.getElementById('gab-in').value.trim().toUpperCase(); var m=document.getElementById('gab-msg'); if(v===estado.codigo||v==='PAIS-77'){ estado.gabarito=true; salvar(); render(); } else { m.innerHTML='<span style="color:#ffb3b3">Código incorreto. Digite o código que apareceu no topo.</span>'; } }
+function exportar(){ baixarJSON(estado,NOME_ARQ); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var novo=JSON.parse(r.result); if(!novo.resp) throw 1; estado=novo; salvar(); render(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ if(estado.enviado){ mostrarModal('Já foi enviado: as respostas ficam travadas (regra da prova). Para refazer do zero, os pais usam “Zerar o kit inteiro” no Início.',false); return; } mostrarModal('Apagar as respostas marcadas até agora?',true,function(){ estado={resp:{},enviado:false}; salvar(); render(); }); }
+marcarNav();
+if(checarTrava(ETAPA)){ render(); }
+</script>
+</body>
+</html>

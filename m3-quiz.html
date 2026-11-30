@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz · M3 Operações com números racionais · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+.codigo{display:none;position:sticky;top:0;z-index:20;text-align:center;border-radius:0 0 14px 14px;padding:10px;margin:-16px 0 12px;font-weight:bold}
+.codigo.show{display:block}
+.codigo .cod{font-family:Consolas,monospace;font-size:1.6rem;letter-spacing:3px}
+.progresso{background:#101b28;border:1px solid var(--borda);border-radius:10px;height:14px;overflow:hidden;margin:8px 0 2px}
+.progresso div{height:100%;width:0;transition:width .3s}
+#cont{font-size:.85rem;color:var(--cinza)}
+.q{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .num{font-size:.78rem;color:var(--cinza);margin-top:4px}
+.q h3{font-size:1.04rem;margin:4px 0 10px;font-family:'Segoe UI',sans-serif;font-weight:600;line-height:1.5}
+.tipo{font-size:.7rem;border-radius:20px;padding:2px 9px;font-weight:bold;text-transform:uppercase}
+.tipo.mc{background:#1e4f8a;color:#d7e9ff}.tipo.som{background:#7a5a00;color:#ffe9a6}.tipo.rom{background:#5a2a8a;color:#ecdcff}.tipo.dis{background:#1f6b45;color:#c9f7df}
+.capq{font-size:.72rem;color:var(--cinza);border:1px solid var(--borda2);border-radius:20px;padding:1px 8px}
+.alt{display:block;border:1px solid var(--borda2);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;background:#101b28}
+.alt.sel{border-color:var(--amarelo);background:#1e2a1a}
+.alt.certa{background:#0f3a24;border:2px solid var(--verde)}
+.alt.errada{background:#1d242d;color:#aeb8c4;border-color:#3a4552}
+.alt.marcada{background:#2b2f36;color:#c7ced6;border:2px dashed #8a95a3}
+.alt .exp{font-size:.86rem;margin-top:5px;color:#b8c4cf}
+.alt.certa .exp{color:#b9f5d4}
+.afirm{border-left:3px solid var(--borda2);padding:6px 10px;margin:6px 0;background:#101b28;border-radius:0 8px 8px 0}
+.afirm.ok{border-left-color:var(--verde)}.afirm.no{border-left-color:#7a8592}
+.afirm .exp{font-size:.86rem;color:#b8c4cf;margin-top:4px}
+.soma{margin-top:10px}
+.soma input{width:90px;padding:7px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem}
+.ok-t{color:var(--verde);font-weight:bold}.no-t{color:#c7ced6}
+textarea{width:100%;min-height:120px;background:#0b1520;color:var(--texto);border:1px solid var(--borda2);border-radius:10px;padding:10px;font-family:inherit;font-size:1rem}
+.modelo-d{margin-top:10px;background:#0f2a1e;border:1px solid #2c7a52;border-radius:10px;padding:10px;font-size:.93rem}
+.enviar{display:block;width:100%;margin:18px 0;border:none;border-radius:12px;padding:14px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.enviar:disabled{background:#2b3846!important;color:#7f8fa1!important;cursor:not-allowed}
+.gab{display:none;background:var(--bg2);border:2px dashed var(--amarelo);border-radius:14px;padding:14px;margin:14px 0}
+.gab.show{display:block}
+.gab input{padding:9px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem;width:170px;text-transform:uppercase;margin:8px 6px 0 0}
+.gab button{background:var(--amarelo);color:#2a1d00;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.gab .msg{margin-top:8px}
+.fim{background:#0f2a1e;border:1px solid var(--verde);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.fim a{color:var(--amarelo);font-weight:bold}
+
+header{background:linear-gradient(120deg,#0b3a5a,#155e86 50%,#0e2a3d);border-bottom:4px solid var(--ceu)}
+.codigo{background:var(--ceu);color:#06223a}
+.progresso div{background:linear-gradient(90deg,var(--ceu),var(--amarelo))}
+.enviar{background:var(--ceu);color:#06223a}
+</style>
+</head>
+<body>
+<header><div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div><h1>🎯 Quiz — Checagem do Equipamento</h1><p>Acampamento 3 · Operações com números racionais · 15 questões objetivas · Código MED · Gabarito comentado</p></header><div class="pista"></div><div class="wrap"><nav class="barra-nav" id="nav"><a href="m3-leitura-guiada.html">📖 Leitura Guiada</a><a class="on" href="m3-quiz.html">🎯 Quiz</a><a href="m3-resumo.html" data-etapa="resumo" data-txt="🗺️ Resumo">🗺️ Resumo</a><a href="m3-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+  <div class="codigo" id="codigo"><div>🔑 Seu código de liberação (anote e mostre aos pais)</div><div class="cod" id="cod"></div></div>
+  <div class="intro"><h2>🎒 Antes de subir, confira o equipamento!</h2><p>Teste agora o que você aprendeu na Leitura Guiada, enquanto está fresco. São <b>15 questões</b>, todas obrigatórias. <b>Faça as contas no caderno</b> e confira se o seu resultado bate com a alternativa. Depois de enviar, as respostas <b>travam</b> e aparece o código <b>MED</b> no topo. Enviar o Quiz destrava o <b>🗺️ Resumo</b>.</p></div><div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+  <div class="progresso"><div id="barra"></div></div><div id="cont"></div>
+  <div id="questoes"></div>
+  <button class="enviar" id="btn-enviar" onclick="enviar()" disabled>📨 Enviar (responda todas)</button>
+  <div class="gab" id="gab"><b>🔑 Gabarito comentado:</b> digite o código que apareceu no topo (ou o código da família).<br><input id="gab-in" placeholder='MED-XX-YY'><button onclick="abrirGab()">Ver gabarito</button><div class="msg" id="gab-msg"></div></div>
+  <div class="fim" id="fim" style="display:none">✅ Equipamento conferido! O <a href="m3-resumo.html">🗺️ Resumo (Caderno de Rota)</a> foi destravado. Use-o para fechar as dúvidas que o Quiz mostrou.</div>
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div><div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m3';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m3-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m3-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m3-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m3-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var ETAPA='quiz', PREF='MED', NOME_ARQ='m3-quiz_escalada-ao-cume.json';
+var Q=[{"tipo": "mc", "cap": "Conjuntos", "p": "Qual afirmação sobre os números racionais é verdadeira?", "alts": [{"t": "Todo número natural é racional.", "e": "N ⊂ Z ⊂ Q: todo natural pode ser escrito como fração (ex.: 5 = 5/1)."}, {"t": "Todo número racional é inteiro.", "e": "Falso: 1/2 é racional e não é inteiro."}, {"t": "−4 não é racional, pois é negativo.", "e": "Falso: −4 = −4/1 é racional."}, {"t": "0,7 não é racional, pois tem vírgula.", "e": "Falso: 0,7 = 7/10 é racional."}]}, {"tipo": "mc", "cap": "Só a figura", "p": "Cada círculo representa um inteiro. Que número decimal representa a parte pintada?<svg viewBox='0 0 214 96' width='214' height='96' role='img' aria-label='círculos divididos em partes iguais, algumas pintadas' style='display:block;max-width:100%;height:auto;margin:8px auto'><path class='pc' data-b='0' d='M 48.0 48.0 L 48.0 4.0 A 44 44 0 0 1 79.1 16.9 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 79.1 16.9 A 44 44 0 0 1 92.0 48.0 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 92.0 48.0 A 44 44 0 0 1 79.1 79.1 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 79.1 79.1 A 44 44 0 0 1 48.0 92.0 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 48.0 92.0 A 44 44 0 0 1 16.9 79.1 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 16.9 79.1 A 44 44 0 0 1 4.0 48.0 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 4.0 48.0 A 44 44 0 0 1 16.9 16.9 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='0' d='M 48.0 48.0 L 16.9 16.9 A 44 44 0 0 1 48.0 4.0 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='1' d='M 166.0 48.0 L 166.0 4.0 A 44 44 0 0 1 197.1 16.9 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='1' d='M 166.0 48.0 L 197.1 16.9 A 44 44 0 0 1 210.0 48.0 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='pc' data-b='1' d='M 166.0 48.0 L 210.0 48.0 A 44 44 0 0 1 197.1 79.1 Z' fill='#ff8c42' stroke='#eef4fb' stroke-width='1.6'/><path class='vc' data-b='1' d='M 166.0 48.0 L 197.1 79.1 A 44 44 0 0 1 166.0 92.0 Z' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='1.6'/><path class='vc' data-b='1' d='M 166.0 48.0 L 166.0 92.0 A 44 44 0 0 1 134.9 79.1 Z' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='1.6'/><path class='vc' data-b='1' d='M 166.0 48.0 L 134.9 79.1 A 44 44 0 0 1 122.0 48.0 Z' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='1.6'/><path class='vc' data-b='1' d='M 166.0 48.0 L 122.0 48.0 A 44 44 0 0 1 134.9 16.9 Z' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='1.6'/><path class='vc' data-b='1' d='M 166.0 48.0 L 134.9 16.9 A 44 44 0 0 1 166.0 4.0 Z' fill='rgba(124,200,255,.18)' stroke='#eef4fb' stroke-width='1.6'/></svg>", "alts": [{"t": "1,375", "e": "A parte pintada é 8/8 + 3/8 = 11/8. Dividindo: 11 : 8 = 1 (sobra 3); 30 : 8 = 3 (sobra 6); 60 : 8 = 7 (sobra 4); 40 : 8 = 5. Confere: 1,375 × 8 = 11."}, {"t": "11,8", "e": "Juntou o numerador (11) e o denominador (8) com uma vírgula — fração é divisão!"}, {"t": "0,7272...", "e": "Dividiu 8 por 11 (inverteu a fração 11/8)."}, {"t": "1,3", "e": "Leu “1 inteiro e 3 pedaços” como 1,3; os 3 pedaços são 3/8 = 0,375."}]}, {"tipo": "mc", "cap": "Decimal → fração", "p": "O decimal 0,35 escrito como fração irredutível é:", "alts": [{"t": "7/20", "e": "0,35 = trinta e cinco centésimos = 35/100 = 7/20."}, {"t": "35/10", "e": "Um zero só: 35/10 = 3,5. Duas casas pedem dois zeros."}, {"t": "35/1000", "e": "Zeros demais: 35/1000 = 0,035."}, {"t": "20/7", "e": "Inverteu a fração certa."}]}, {"tipo": "mc", "cap": "Comparação", "p": "Qual destes números é o MAIOR: 5/6; 0,8; 7/9; 3/4?", "alts": [{"t": "5/6", "e": "5/6 = 0,833...; 7/9 = 0,777...; 3/4 = 0,75. O maior é 5/6."}, {"t": "0,8", "e": "0,8 é menor que 5/6 = 0,833..."}, {"t": "7/9", "e": "7/9 = 0,777..., menor que 0,8."}, {"t": "3/4", "e": "3/4 = 0,75 é o menor de todos."}]}, {"tipo": "mc", "cap": "Módulo e oposto", "p": "O oposto de −2/7 e o módulo de −2/7 são, nessa ordem:", "alts": [{"t": "2/7 e 2/7", "e": "O oposto fica do outro lado do zero (+2/7) e o módulo é a distância até o zero (2/7)."}, {"t": "−2/7 e 2/7", "e": "−2/7 é o próprio número, não o oposto."}, {"t": "7/2 e 2/7", "e": "7/2 é o INVERSO, não o oposto."}, {"t": "2/7 e −2/7", "e": "Módulo nunca é negativo."}]}, {"tipo": "mc", "cap": "Soma de frações", "p": "O valor de 3/5 + 1/4 − 1/2 é:", "alts": [{"t": "7/20", "e": "mmc = 20: 12/20 + 5/20 − 10/20 = 7/20."}, {"t": "3/7", "e": "Somou numeradores (3 + 1 − 1) e denominadores (5 + 4 − 2) — erro clássico."}, {"t": "27/20", "e": "Trocou o sinal do 1/2: 12 + 5 + 10 = 27."}, {"t": "3/20", "e": "Usou o mmc mas esqueceu de converter os numeradores (3 + 1 − 1)."}]}, {"tipo": "mc", "cap": "Soma de frações", "p": "O valor de −2/3 + 1/4 é:", "alts": [{"t": "−5/12", "e": "−8/12 + 3/12 = −5/12 (fica o sinal do maior módulo)."}, {"t": "5/12", "e": "Errou o sinal: −8 + 3 = −5."}, {"t": "−11/12", "e": "Somou os módulos (8 + 3) em vez de subtrair."}, {"t": "−1/7", "e": "Somou em cima e embaixo: (−2 + 1)/(3 + 4)."}]}, {"tipo": "mc", "cap": "Decimais com sinal", "p": "O valor de −4,5 + 2,75 − 0,6 é:", "alts": [{"t": "−2,35", "e": "−4,50 + 2,75 = −1,75; −1,75 − 0,60 = −2,35."}, {"t": "−1,15", "e": "Errou o sinal do 0,6: fez −1,75 + 0,6."}, {"t": "2,35", "e": "Errou o sinal do resultado."}, {"t": "−7,85", "e": "Tratou todas as parcelas como negativas."}]}, {"tipo": "mc", "cap": "Multiplicação", "p": "O valor de (−3/8) · (+4/9) é:", "alts": [{"t": "−1/6", "e": "Sinais diferentes → negativo; 12/72 = 1/6."}, {"t": "1/6", "e": "Esqueceu o sinal: sinais diferentes dão negativo."}, {"t": "−7/17", "e": "Somou em cima e embaixo em vez de multiplicar."}, {"t": "−27/32", "e": "Inverteu a segunda fração (isso é para a divisão)."}]}, {"tipo": "mc", "cap": "Multiplicação de decimais", "p": "O valor de (−0,4) · (−1,25) é:", "alts": [{"t": "0,5", "e": "4 × 125 = 500, com 1 + 2 = 3 casas: 0,500 = 0,5. Sinais iguais: positivo."}, {"t": "−0,5", "e": "Errou o sinal: dois negativos dão positivo."}, {"t": "5", "e": "Contou casas de menos."}, {"t": "0,05", "e": "Contou casas demais (são 3 casas: 0,500)."}]}, {"tipo": "mc", "cap": "Divisão", "p": "O valor de 5/6 : (−10/9) é:", "alts": [{"t": "−3/4", "e": "5/6 · (−9/10) = −45/60 = −3/4. Confere: (−3/4) · (−10/9) = 30/36 = 5/6."}, {"t": "−25/27", "e": "Multiplicou sem inverter: 5/6 · 10/9 = 50/54."}, {"t": "−4/3", "e": "Inverteu a primeira fração em vez da segunda."}, {"t": "3/4", "e": "Errou o sinal: sinais diferentes dão negativo."}]}, {"tipo": "mc", "cap": "Divisão de decimais", "p": "Um rolo de fita de 12,6 m será cortado em pedaços de 0,35 m. Quantos pedaços saem?", "alts": [{"t": "36", "e": "12,6 : 0,35 = 1260 : 35 = 36. Confere: 36 × 0,35 = 12,6."}, {"t": "3,6", "e": "Errou a vírgula: multiplicou só o 12,6 por 10 (126 : 35)."}, {"t": "360", "e": "Errou a vírgula para o outro lado."}, {"t": "4,41", "e": "Multiplicou 12,6 × 0,35 em vez de dividir."}]}, {"tipo": "mc", "cap": "Potência de decimal", "p": "O valor de (0,3)³ é:", "alts": [{"t": "0,027", "e": "0,3 · 0,3 · 0,3: 3 × 3 × 3 = 27, com 3 casas: 0,027."}, {"t": "0,9", "e": "Multiplicou 0,3 por 3 — potência não é isso."}, {"t": "0,27", "e": "Contou só 2 casas."}, {"t": "0,0027", "e": "Contou 4 casas."}]}, {"tipo": "mc", "cap": "Expoente negativo", "p": "O valor de (2/5)⁻² é:", "alts": [{"t": "25/4", "e": "Inverte a base: (5/2)² = 25/4."}, {"t": "4/25", "e": "Esqueceu de inverter a base."}, {"t": "−4/25", "e": "Expoente negativo não deixa o resultado negativo — inverte a base."}, {"t": "−25/4", "e": "Inverteu certo, mas colocou um sinal negativo que não existe."}]}, {"tipo": "mc", "cap": "Raiz quadrada", "p": "O valor de √2,89 é:", "alts": [{"t": "1,7", "e": "√(289/100) = 17/10 = 1,7. Confere: 1,7 · 1,7 = 2,89."}, {"t": "0,17", "e": "0,17 · 0,17 = 0,0289."}, {"t": "17", "e": "17 · 17 = 289, não 2,89."}, {"t": "1,445", "e": "Dividiu por 2 — raiz não é metade."}]}];
+var rnd=mulberry32(21);
+Q.forEach(function(q){ if(q.alts){ q.alts.forEach(function(a,k){ a.id=k; }); q.ordem=embaralhar(q.alts,rnd); } if(q.tipo==='som'){ q.soma=q.itens.filter(function(x){return x.ok;}).reduce(function(s,x){return s+x.v;},0); } });
+var OBJ=Q.filter(function(q){return q.tipo!=='dis';}).length;
+var CHAVE=KIT+'_'+ETAPA+'_v1';
+var estado=lerJSON(CHAVE)||{resp:{},enviado:false};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function respondida(i){ var q=Q[i], r=estado.resp[i]; if(r===undefined||r===null||r==='') return false; if(q.tipo==='dis') return String(r).trim().length>=3; return true; }
+function acertou(i){ var q=Q[i], r=estado.resp[i]; if(q.tipo==='som') return parseInt(r,10)===q.soma; if(q.tipo==='dis') return null; return r===0; }
+function render(){
+  var c=document.getElementById('questoes'); var h=''; var G=!!estado.gabarito;
+  Q.forEach(function(q,i){
+    var tipoTxt={mc:'Múltipla escolha',som:'Somatório',rom:'Números romanos',dis:'Discursiva'}[q.tipo||'mc'];
+    h+='<div class="q" id="q'+i+'"><span class="tipo '+(q.tipo||'mc')+'">'+tipoTxt+'</span> <span class="capq">'+q.cap+'</span><div class="num">Questão '+(i+1)+' de '+Q.length+'</div><h3>'+q.p+'</h3>';
+    if(q.tipo==='som'||q.tipo==='rom'){
+      q.itens.forEach(function(it){ var lab=q.tipo==='som'?('('+(it.v<10?'0':'')+it.v+') '):(it.n+'. '); h+='<div class="afirm'+(G?(it.ok?' ok':' no'):'')+'">'+lab+it.t+(G?'<div class="exp show">'+(it.ok?'✅ Verdadeira: ':'❌ Falsa: ')+it.e+'</div>':'')+'</div>'; });
+    }
+    if(q.tipo==='som'){
+      var r=estado.resp[i];
+      h+='<div class="soma">Soma das corretas: <input type="number" min="0" max="31" id="som'+i+'" value="'+(r!==undefined?esc(r):'')+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)"> '+(G?(acertou(i)?'<span class="ok-t">✅ Correto: '+q.soma+'</span>':'<span class="no-t">❌ Você respondeu '+esc(r)+'; o certo é '+q.soma+'</span>'):'')+'</div>';
+    } else if(q.tipo==='dis'){
+      h+='<textarea id="dis'+i+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)" placeholder="Escreva aqui a resolução, com as contas e a explicação...">'+esc(estado.resp[i]||'')+'</textarea>';
+      if(G) h+='<div class="modelo-d">'+q.modelo+'</div>';
+    } else {
+      q.ordem.forEach(function(a,k){ var sel=estado.resp[i]===a.id; var cls='alt'+(sel?' sel':'');
+        if(G){ if(a.id===0) cls+=' certa'; else if(sel) cls+=' marcada'; else cls+=' errada'; }
+        h+='<label class="'+cls+'"><input type="radio" name="q'+i+'" '+(sel?'checked':'')+' '+(estado.enviado?'disabled':'')+' onchange="marcar('+i+','+a.id+')"> <b>'+'abcd'[k]+')</b> '+a.t+(G?'<div class="exp">'+(a.id===0?'✅ Correta: ':(sel?'❌ Você marcou: ':'✖ '))+a.e+'</div>':'')+'</label>'; });
+    }
+    h+='</div>';
+  });
+  c.innerHTML=h; atualizarBarra(); if(estado.enviado) mostrarEnviado();
+}
+function marcar(i,v){ if(estado.enviado) return; estado.resp[i]=v; salvar(); if(Q[i].tipo==='mc'||Q[i].tipo==='rom'||!Q[i].tipo){ var labs=document.querySelectorAll('#q'+i+' .alt'); var ord=Q[i].ordem; for(var k=0;k<labs.length;k++) labs[k].classList.toggle('sel', ord[k].id===v); } atualizarBarra(); }
+function atualizarBarra(){ var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); document.getElementById('barra').style.width=(n/Q.length*100)+'%'; document.getElementById('cont').textContent=n+' de '+Q.length+' respondidas'; var b=document.getElementById('btn-enviar'); if(!estado.enviado){ b.disabled=n<Q.length; b.textContent=n<Q.length?'📨 Enviar ('+n+' de '+Q.length+' respondidas — responda todas)':'📨 Enviar respostas (não dá para voltar atrás)'; } }
+function enviar(){ if(estado.enviado) return; var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); if(n<Q.length) return;
+  mostrarModal('Enviar agora? Depois de enviar, as respostas ficam <b>travadas</b> e não dá para mudar.',true,function(){
+    var ac=0; Q.forEach(function(q,i){ if(acertou(i)===true) ac++; });
+    estado.acertos=ac; estado.objetivas=OBJ; estado.codigo=gerarCodigo(PREF,ac); estado.enviado=true; estado.enviadoEm=new Date().toISOString(); estado.concluido=true; estado.concluidoEm=estado.enviadoEm;
+    salvar(); render(); window.scrollTo({top:0,behavior:'smooth'}); marcarNav(); });
+  document.getElementById('modal-ok').textContent='Sim, enviar';
+}
+function mostrarEnviado(){
+  var b=document.getElementById('btn-enviar'); b.disabled=true; b.textContent='✅ Enviado — respostas travadas';
+  document.getElementById('codigo').classList.add('show'); document.getElementById('cod').textContent=estado.codigo;
+  document.getElementById('gab').classList.add('show'); var f=document.getElementById('fim'); if(f) f.style.display='block';
+  if(estado.gabarito) document.getElementById('gab-msg').innerHTML='<span style="color:var(--verde)">Gabarito aberto: '+estado.acertos+' acertos de '+OBJ+(OBJ<Q.length?' objetivas (+ discursiva para os pais corrigirem)':'')+'.</span>';
+}
+function abrirGab(){ var v=document.getElementById('gab-in').value.trim().toUpperCase(); var m=document.getElementById('gab-msg'); if(v===estado.codigo||v==='PAIS-77'){ estado.gabarito=true; salvar(); render(); } else { m.innerHTML='<span style="color:#ffb3b3">Código incorreto. Digite o código que apareceu no topo.</span>'; } }
+function exportar(){ baixarJSON(estado,NOME_ARQ); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var novo=JSON.parse(r.result); if(!novo.resp) throw 1; estado=novo; salvar(); render(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ if(estado.enviado){ mostrarModal('Já foi enviado: as respostas ficam travadas (regra da prova). Para refazer do zero, os pais usam “Zerar o kit inteiro” no Início.',false); return; } mostrarModal('Apagar as respostas marcadas até agora?',true,function(){ estado={resp:{},enviado:false}; salvar(); render(); }); }
+marcarNav();
+if(checarTrava(ETAPA)){ render(); }
+</script>
+</body>
+</html>
