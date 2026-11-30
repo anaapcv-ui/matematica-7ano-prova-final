@@ -130,19 +130,54 @@ header p{color:#d6e2ef;font-size:.95rem}
 var PREF='cume_pf7';
 var ETAPAS=[{id:'leitura',nome:'Leitura Guiada',emoji:'📖'},{id:'quiz',nome:'Quiz',emoji:'🎯'},{id:'resumo',nome:'Resumo',emoji:'🗺️'},{id:'simulado',nome:'Simulado',emoji:'📝'}];
 var MODULOS=[
- {id:'m1',num:1,nome:'Teorema de Pitágoras',caps:'Cap. 23',acamp:'Paredão de Pitágoras',emoji:'📐',ativo:true,lances:9,quizN:15,simN:25,
+ {id:'m1',num:1,nome:'Teorema de Pitágoras',caps:'Cap. 23',acamp:'Paredão de Pitágoras',emoji:'📐',ativo:true,lances:10,quizN:15,simN:25,
   arq:{leitura:'m1-leitura-guiada.html',quiz:'m1-quiz.html',resumo:'m1-resumo.html',simulado:'m1-simulado.html',folha:'m1-folha-de-problemas.html',regras:'m1-folha-de-regras.pdf'},
-  desc:{leitura:'9 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+  desc:{leitura:'10 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
         quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
         resumo:'Caderno de Rota: fórmula, cartas para virar, tabela de quadrados, ternos pitagóricos, post-its e pegadinhas.',
         simulado:'Subida ao Acampamento: 25 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
- {id:'m2',num:2,nome:'Operações com números inteiros',caps:'Caps. 1 a 4',emoji:'➖',ativo:false},
- {id:'m3',num:3,nome:'Operações com números racionais',caps:'Caps. 6 e 7',emoji:'🍕',ativo:false},
- {id:'m4',num:4,nome:'Unidades de medida + Volume do cubo e do paralelepípedo',caps:'Caps. 5 e 9',emoji:'📦',ativo:false},
- {id:'m5',num:5,nome:'Expressões algébricas + Equações e inequações do 1º grau',caps:'Caps. 10, 12, 13 e 14',emoji:'⚖️',ativo:false},
- {id:'m6',num:6,nome:'Ângulos',caps:'Cap. 15',emoji:'📏',ativo:false},
- {id:'m7',num:7,nome:'Razão + Proporção direta e inversa',caps:'Caps. 16, 17 e 18',emoji:'🔁',ativo:false},
- {id:'m8',num:8,nome:'Gráficos',caps:'Cap. 22',emoji:'📊',ativo:false}
+ {id:'m2',num:2,nome:'Operações com números inteiros',caps:'Caps. 1 a 4',acamp:'Desfiladeiro dos Inteiros',emoji:'➖',ativo:false,lances:12,quizN:15,simN:28,
+  arq:{leitura:'m2-leitura-guiada.html',quiz:'m2-quiz.html',resumo:'m2-resumo.html',simulado:'m2-simulado.html',folha:'m2-folha-de-problemas.html',regras:'m2-folha-de-regras.pdf'},
+  desc:{leitura:'12 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 28 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m3',num:3,nome:'Operações com números racionais',caps:'Caps. 6 e 7',acamp:'Ponte das Frações',emoji:'🍕',ativo:false,lances:11,quizN:15,simN:28,
+  arq:{leitura:'m3-leitura-guiada.html',quiz:'m3-quiz.html',resumo:'m3-resumo.html',simulado:'m3-simulado.html',folha:'m3-folha-de-problemas.html',regras:'m3-folha-de-regras.pdf'},
+  desc:{leitura:'11 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 28 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m4',num:4,nome:'Unidades de medida + Volume do cubo e do paralelepípedo',caps:'Caps. 5 e 9',acamp:'Refúgio das Medidas',emoji:'📦',ativo:false,lances:11,quizN:15,simN:28,
+  arq:{leitura:'m4-leitura-guiada.html',quiz:'m4-quiz.html',resumo:'m4-resumo.html',simulado:'m4-simulado.html',folha:'m4-folha-de-problemas.html',regras:'m4-folha-de-regras.pdf'},
+  desc:{leitura:'11 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 28 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m5',num:5,nome:'Expressões algébricas + Equações e inequações do 1º grau',caps:'Caps. 10, 12, 13 e 14',acamp:'Passo da Balança',emoji:'⚖️',ativo:false,lances:12,quizN:15,simN:30,
+  arq:{leitura:'m5-leitura-guiada.html',quiz:'m5-quiz.html',resumo:'m5-resumo.html',simulado:'m5-simulado.html',folha:'m5-folha-de-problemas.html',regras:'m5-folha-de-regras.pdf'},
+  desc:{leitura:'12 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 30 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m6',num:6,nome:'Ângulos',caps:'Cap. 15',acamp:'Crista dos Ângulos',emoji:'📏',ativo:false,lances:10,quizN:15,simN:28,
+  arq:{leitura:'m6-leitura-guiada.html',quiz:'m6-quiz.html',resumo:'m6-resumo.html',simulado:'m6-simulado.html',folha:'m6-folha-de-problemas.html',regras:'m6-folha-de-regras.pdf'},
+  desc:{leitura:'10 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 28 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m7',num:7,nome:'Razão + Proporção direta e inversa',caps:'Caps. 16, 17 e 18',acamp:'Mirante das Proporções',emoji:'🔁',ativo:false,lances:12,quizN:15,simN:30,
+  arq:{leitura:'m7-leitura-guiada.html',quiz:'m7-quiz.html',resumo:'m7-resumo.html',simulado:'m7-simulado.html',folha:'m7-folha-de-problemas.html',regras:'m7-folha-de-regras.pdf'},
+  desc:{leitura:'12 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 30 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m8',num:8,nome:'Gráficos',caps:'Cap. 22',acamp:'Estação do Tempo',emoji:'📊',ativo:false,lances:9,quizN:15,simN:25,
+  arq:{leitura:'m8-leitura-guiada.html',quiz:'m8-quiz.html',resumo:'m8-resumo.html',simulado:'m8-simulado.html',folha:'m8-folha-de-problemas.html',regras:'m8-folha-de-regras.pdf'},
+  desc:{leitura:'10 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: regras em cards, cartas para virar, post-its, pegadinhas e glossário.',
+        simulado:'Subida ao Acampamento: 25 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}}
 ];
 var GERAL={ativo:false,nome:'Simulado Geral',arq:'simulado-geral.html',chave:PREF+'_geral_simulado_v1'};
 var CAMPS=[[60,272],[160,246],[255,222],[345,196],[430,166],[510,136],[590,108],[665,78]];
@@ -191,7 +226,7 @@ function renderModulos(){
     var st=statusModulo(m);
     var stTxt=st==='feito'?'✅ Montado':(st==='aberto'?'▶️ Aberto':'⏳ Em breve');
     h+='<div class="mod '+(st==='breve'?'breve':'')+'" id="mod-'+m.id+'"><div class="mod-cab"><div class="n">ACAMP. '+m.num+'</div><div><h3>'+m.emoji+' '+m.nome+'</h3><div class="sub">'+m.caps+(m.acamp?' · '+m.acamp:'')+'</div></div><span class="st '+st+'">'+stTxt+'</span></div>';
-    if(!m.ativo){ h+='<div class="mod-corpo" style="font-size:.9rem;color:var(--cinza)">Este acampamento abre depois da aula deste conteúdo. Os materiais aparecem aqui, no mesmo endereço.</div></div>'; return; }
+    if(!m.ativo){ h+='<div class="mod-corpo" style="font-size:.9rem;color:var(--cinza)">Este acampamento abre em breve. Os materiais aparecem aqui, no mesmo endereço.</div></div>'; return; }
     h+='<div class="mod-corpo"><div class="trilha">';
     ETAPAS.forEach(function(t,i){ var feito=concluida(m,t.id), aberto=podeAbrir(m,i); var cls='card', estado='', cad='';
       if(feito){ cls+=' feito'; estado='✅ Concluído · '+fmt(dados(m,t.id).concluidoEm); }
@@ -207,7 +242,7 @@ function renderModulos(){
   var lib=ativos().some(function(m){return trilhaLiberada(m);});
   document.getElementById('selo-pais').classList.toggle('show',lib);
   var c=document.getElementById('cume-txt');
-  c.innerHTML=GERAL.ativo?'<a href="'+GERAL.arq+'" style="color:var(--roxo);font-weight:bold">🚩 Abrir o Simulado Geral</a>':'⏳ Em breve: chega depois do Acampamento 8 e junta todos os conteúdos da prova final.';
+  c.innerHTML=GERAL.ativo?'30 questões com todos os conteúdos da prova final, no estilo da professora (MOSTRE OS CÁLCULOS, somatório, V/F com afirmativas e discursiva). Faça depois dos 8 acampamentos.<br><a href="'+GERAL.arq+'" style="display:inline-block;margin-top:8px;background:#e3b3ff;color:#2a1036;border-radius:10px;padding:9px 16px;font-weight:bold;text-decoration:none">🚩 Abrir o Simulado Geral</a>':'⏳ Em breve.';
 }
 function render(){ renderMontanha(); renderModulos(); }
 
@@ -231,6 +266,7 @@ function verRelatorio(){
     if(tudo) h+='<div class="bloco"><b>🗺️ Resumo</b><br>'+relResumo(m)+'</div>';
     if(tudo||okS) h+='<div class="bloco"><b>📝 Simulado</b><br>'+relSim(m)+'</div>';
     if(tudo) h+='<div class="bloco"><b>✏️ Folha de Problemas</b><br>'+relFolha(m)+'</div><div class="bloco"><b>🛤️ Trilha</b>'+relTrilha(m)+'</div>'; });
+  var g=lerJSON(GERAL.chave)||{}; if(tudo||(g.codigo&&v===g.codigo)){ achou=true; h+='<h4>🚩 Simulado Geral</h4><div class="bloco">'+(!g.resp?'Ainda não há registro do Simulado Geral.':(!g.enviado?'Iniciado ('+Object.keys(g.resp).length+' de 30 respondidas), ainda não enviado.':'<b>Enviado</b> em '+fmt(g.enviadoEm)+'. Acertos: <b>'+g.acertos+' de '+g.objetivas+'</b> objetivas (+ 2 discursivas para os pais corrigirem). Código: '+g.codigo+'.'))+'</div>'; }
   if(!achou){ out.innerHTML='<span style="color:#ffb3b3">Código não reconhecido.</span>'; return; }
   if(tudo){ var lib=ativos().some(function(m){return trilhaLiberada(m);});
     h+=lib?'<button class="liberar" onclick="trancar()">🔒 Trancar a trilha de novo</button>':'<button class="liberar" onclick="liberar()">🔓 Liberar todos os materiais</button>';
