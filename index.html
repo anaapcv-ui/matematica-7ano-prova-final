@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalada ao Cume · Prova Final de Matemática · 7º ano</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--laranja:#ff8c42;--verde:#39d98a;--gelo:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c;--roxo:#e3b3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.6;font-size:17px;padding-bottom:50px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+header{padding:26px 16px 18px;text-align:center;background:linear-gradient(160deg,#0a1220,#1b2f4f 55%,#3a2416);border-bottom:4px solid var(--laranja)}
+header .selo{font-size:.76rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:Consolas,monospace}
+header h1{font-size:1.9rem;margin:6px 0 2px}
+header h1 span{color:var(--laranja)}
+header p{color:#d6e2ef;font-size:.95rem}
+.corda{height:6px;background:repeating-linear-gradient(135deg,var(--laranja) 0 7px,#eef4fb 7px 11px)}
+.wrap{max-width:940px;margin:0 auto;padding:16px}
+.box{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;padding:16px 18px;margin:16px 0}
+.box h2{font-size:1.2rem;margin-bottom:8px;color:var(--laranja)}
+.box ol,.box ul{margin:6px 0 0 22px}
+.montanha{background:linear-gradient(#0f1b2e,#152133);border:1px solid var(--borda);border-radius:16px;padding:8px;margin:16px 0}
+.montanha svg{width:100%;height:auto;display:block}
+.camp{cursor:pointer}
+.camp text{font-family:Consolas,monospace;font-weight:bold}
+.progresso-geral{text-align:center;font-size:.95rem;color:var(--cinza);margin-top:4px}
+.mod{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;margin:16px 0;overflow:hidden}
+.mod-cab{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#132233}
+.mod-cab .n{font-family:Consolas,monospace;background:#0b1520;border:2px solid var(--laranja);color:var(--laranja);border-radius:10px;padding:6px 9px;font-weight:bold;white-space:nowrap}
+.mod-cab h3{font-size:1.12rem}
+.mod-cab .sub{font-size:.82rem;color:var(--cinza)}
+.mod-cab .st{margin-left:auto;font-size:.8rem;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.st.aberto{background:#3a2416;color:#ffd2b0;border:1px solid var(--laranja)}
+.st.feito{background:#0f3a24;color:#b9f5d4;border:1px solid var(--verde)}
+.st.breve{background:#1b2533;color:#8796a8;border:1px solid #33445a}
+.mod.breve{opacity:.72}
+.mod.breve .mod-cab .n{border-color:#4a5b70;color:#8796a8}
+.mod-corpo{padding:14px 16px}
+.trilha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{position:relative;display:block;text-decoration:none;color:var(--texto);background:#101b28;border:2px solid var(--borda2);border-radius:14px;padding:14px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .passo{font-size:.72rem;color:var(--cinza);text-transform:uppercase;letter-spacing:1px}
+.card .emoji{font-size:1.8rem}
+.card h3{font-size:1.05rem;margin:2px 0 4px}
+.card p{font-size:.86rem;color:#c9d5e2}
+.card .estado{margin-top:8px;font-size:.84rem;font-weight:bold}
+.card.aberto{border-color:var(--laranja)}
+.card.novo{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(255,140,66,.35);animation:brilho 1.6s ease-in-out 3}
+@keyframes brilho{50%{box-shadow:0 0 0 8px rgba(255,140,66,.15)}}
+.card.feito{border-color:var(--verde)}
+.card.feito .estado{color:#8fe0b4}
+.card.trancado{filter:grayscale(.8);opacity:.62;cursor:not-allowed}
+.card.trancado .estado{color:#c9d5e2;font-weight:normal}
+.card .cadeado{position:absolute;top:10px;right:12px;font-size:1.3rem}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.extra{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--texto);background:#0b1520;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.extra:hover{border-color:var(--gelo)}
+.extra b{color:var(--gelo)}
+.selo-pais{display:none;background:#2a1d10;border:1px solid var(--laranja);color:#ffd2b0;border-radius:12px;padding:8px 12px;margin:10px 0;text-align:center;font-weight:bold}
+.selo-pais.show{display:block}
+.cume{background:linear-gradient(135deg,#1b2a40,#2a1a2e);border:2px dashed var(--roxo);border-radius:16px;padding:16px;margin:16px 0;text-align:center}
+.cume h3{color:var(--roxo);font-size:1.2rem}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.6deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.rel input{padding:9px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem;width:180px;text-transform:uppercase;margin:6px 6px 0 0}
+.rel button,.liberar,.perigo{background:var(--laranja);color:#2a1300;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer;margin-top:6px}
+.perigo{background:#5a1b22;color:#ffd0d4;margin-left:6px}
+#rel-out .bloco{background:#0b1520;border:1px solid var(--borda);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.93rem}
+#rel-out h4{color:var(--laranja);margin:14px 0 4px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--laranja);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal p{margin-bottom:12px}
+.modal button{background:var(--laranja);color:#2a1300;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer;margin:0 4px}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto)}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="selo">Prova Final · Matemática · 7º ano · Colégio Coração Feliz</div>
+  <h1>🏔️ Escalada ao <span>Cume</span></h1>
+  <p>8 acampamentos, um por aula da semana, e no fim o Ataque ao Cume (Simulado Geral)</p>
+</header>
+<div class="corda"></div>
+<div class="wrap">
+
+  <div class="montanha">
+    <svg viewBox="0 0 800 300" role="img" aria-label="Mapa da montanha com 8 acampamentos e o cume">
+      <polygon points="0,300 110,210 190,235 320,125 395,165 520,70 600,108 735,18 800,75 800,300" fill="#1b2a40" stroke="#3a5070" stroke-width="2"/>
+      <polygon points="690,58 735,18 775,52 752,46 735,58 716,48" fill="#eef4fb" opacity=".85"/>
+      <polygon points="480,104 520,70 556,96 536,92 520,102 500,94" fill="#eef4fb" opacity=".55"/>
+      <polyline id="trilha-svg" points="60,272 160,246 255,222 345,196 430,166 510,136 590,108 665,78 735,24" fill="none" stroke="#ff8c42" stroke-width="3" stroke-dasharray="7 6"/>
+      <g id="camps"></g>
+      <g transform="translate(735,24)"><line x1="0" y1="0" x2="0" y2="-22" stroke="#eef4fb" stroke-width="2"/><polygon points="0,-22 18,-16 0,-10" fill="#e3b3ff"/></g>
+      <text x="735" y="292" text-anchor="middle" fill="#a3b3c6" font-size="13" font-family="Consolas,monospace">CUME = Simulado Geral</text>
+    </svg>
+    <div class="progresso-geral" id="prog-geral"></div>
+  </div>
+
+  <div class="box">
+    <h2>🧭 Como usar este kit</h2>
+    <ol>
+      <li>Cada <b>acampamento</b> é um conteúdo da prova final. Eles vão abrindo ao longo da semana, um por aula.</li>
+      <li>Dentro de cada acampamento, <b>os materiais abrem um por vez, na ordem</b>: 📖 Leitura Guiada → 🎯 Quiz → 🗺️ Resumo → 📝 Simulado. <b>Conclua um para destravar o próximo.</b></li>
+      <li>A <b>✏️ Folha de Problemas</b> fica sempre aberta: imprima (ou faça no caderno) mostrando os cálculos.</li>
+      <li>Depois de concluir o último material de um acampamento, tudo dele fica aberto para revisar.</li>
+    </ol>
+  </div>
+
+  <div class="selo-pais" id="selo-pais">🔓 Trilha liberada pelos pais</div>
+  <div id="modulos"></div>
+
+  <div class="cume" id="cume"><h3>🚩 Ataque ao Cume — Simulado Geral</h3><p id="cume-txt">⏳ Em breve: chega depois do Acampamento 8 e junta todos os conteúdos da prova final.</p></div>
+
+  <div class="postit">📌 <b>Dica para os pais:</b> ao enviar o Quiz aparece um código <b>MED-XX-YY</b> e ao enviar o Simulado, um código <b>SIM-XX-YY</b> (XX = número de acertos). Peça para ver o código e abra o gabarito comentado com ele. O código da família <b>PAIS-77</b> abre o relatório abaixo e também <b>libera a trilha</b> se a criança já estudou de outro jeito. O progresso fica salvo no aparelho: se trocar de aparelho, use 📥 Exportar / 📤 Importar em cada material (ou libere com PAIS-77).</div>
+
+  <div class="box rel" id="rel">
+    <h2>📊 Relatório para os pais</h2>
+    <p style="font-size:.92rem">Digite o código <b>PAIS-77</b> (relatório completo) ou um código MED/SIM que a criança recebeu.</p>
+    <input id="cod-in" placeholder="PAIS-77"><button onclick="verRelatorio()">Ver relatório</button>
+    <div id="rel-out"></div>
+  </div>
+
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div>
+<div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+/* ===== CONFIGURAÇÃO DO KIT — para acrescentar um acampamento, mude ativo:true e preencha arq/desc (ver _COMO_ACRESCENTAR_MODULOS.md) ===== */
+var PREF='cume_pf7';
+var ETAPAS=[{id:'leitura',nome:'Leitura Guiada',emoji:'📖'},{id:'quiz',nome:'Quiz',emoji:'🎯'},{id:'resumo',nome:'Resumo',emoji:'🗺️'},{id:'simulado',nome:'Simulado',emoji:'📝'}];
+var MODULOS=[
+ {id:'m1',num:1,nome:'Teorema de Pitágoras',caps:'Cap. 23',acamp:'Paredão de Pitágoras',emoji:'📐',ativo:true,lances:9,quizN:15,simN:25,
+  arq:{leitura:'m1-leitura-guiada.html',quiz:'m1-quiz.html',resumo:'m1-resumo.html',simulado:'m1-simulado.html',folha:'m1-folha-de-problemas.html',regras:'m1-folha-de-regras.pdf'},
+  desc:{leitura:'9 lances com o conteúdo do livro, 3 perguntas para escrever com as suas palavras e uma fixação de 4 questões (70% para avançar).',
+        quiz:'Checagem do Equipamento: 15 questões objetivas. Código MED e gabarito comentado.',
+        resumo:'Caderno de Rota: fórmula, cartas para virar, tabela de quadrados, ternos pitagóricos, post-its e pegadinhas.',
+        simulado:'Subida ao Acampamento: 25 questões no estilo da prova (múltipla escolha, somatório, romanos e discursiva). Código SIM.'}},
+ {id:'m2',num:2,nome:'Operações com números inteiros',caps:'Caps. 1 a 4',emoji:'➖',ativo:false},
+ {id:'m3',num:3,nome:'Operações com números racionais',caps:'Caps. 6 e 7',emoji:'🍕',ativo:false},
+ {id:'m4',num:4,nome:'Unidades de medida + Volume do cubo e do paralelepípedo',caps:'Caps. 5 e 9',emoji:'📦',ativo:false},
+ {id:'m5',num:5,nome:'Expressões algébricas + Equações e inequações do 1º grau',caps:'Caps. 10, 12, 13 e 14',emoji:'⚖️',ativo:false},
+ {id:'m6',num:6,nome:'Ângulos',caps:'Cap. 15',emoji:'📏',ativo:false},
+ {id:'m7',num:7,nome:'Razão + Proporção direta e inversa',caps:'Caps. 16, 17 e 18',emoji:'🔁',ativo:false},
+ {id:'m8',num:8,nome:'Gráficos',caps:'Cap. 22',emoji:'📊',ativo:false}
+];
+var GERAL={ativo:false,nome:'Simulado Geral',arq:'simulado-geral.html',chave:PREF+'_geral_simulado_v1'};
+var CAMPS=[[60,272],[160,246],[255,222],[345,196],[430,166],[510,136],[590,108],[665,78]];
+
+/* ===== armazenamento (com memória de reserva) ===== */
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function apagar(k){ try{ localStorage.removeItem(k); }catch(e){} delete MEM[k]; }
+function kitDe(m){ return PREF+'_'+m.id; }
+function chave(m,et){ return kitDe(m)+'_'+et+'_v1'; }
+function dados(m,et){ return lerJSON(chave(m,et)); }
+function trilhaLiberada(m){ var t=lerJSON(kitDe(m)+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function concluida(m,et){ var d=dados(m,et); return !!(d&&d.concluido); }
+function podeAbrir(m,i){ if(i<=0||trilhaLiberada(m)) return true; return concluida(m,ETAPAS[i-1].id); }
+function ativos(){ return MODULOS.filter(function(m){return m.ativo;}); }
+function fmt(iso){ if(!iso) return ''; var d=new Date(iso); return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function nomesFaltando(m,i){ var n=[]; for(var k=0;k<i;k++){ if(!concluida(m,ETAPAS[k].id)) n.push(ETAPAS[k].nome); } return n.join(', ').replace(/, ([^,]*)$/,' e $1'); }
+
+/* ===== frase do cadeado (com contagem) ===== */
+function faltaTexto(m,i){
+  var ant=ETAPAS[i-1]; var d=dados(m,ant.id)||{};
+  if(i>1 && !concluida(m,ETAPAS[i-2].id)) return 'Destrava depois de concluir '+nomesFaltando(m,i)+'.';
+  if(ant.id==='leitura'){ var p=d.progresso||{completos:0,total:m.lances,chkPendentes:0}; var f=(p.total||m.lances)-(p.completos||0); return f>0?'Destrava quando você completar os '+(p.total||m.lances)+' lances da Leitura Guiada (faltam '+f+').':'Destrava quando você responder a autoavaliação da Leitura Guiada (faltam '+p.chkPendentes+' ponto(s)).'; }
+  if(ant.id==='quiz'){ var n=d.resp?Object.keys(d.resp).length:0; return 'Destrava quando você enviar o Quiz'+(n?' ('+n+' de '+m.quizN+' respondidas)':'')+'.'; }
+  if(ant.id==='resumo'){ var r=Math.round(d.rolagemMax||0); return 'Destrava quando você ler o Resumo até o fim e clicar em “Li o resumo até o fim”'+(r?' (rolagem: '+r+'%)':'')+'.'; }
+  return 'Destrava quando você concluir '+ant.nome+'.';
+}
+
+/* ===== desenho ===== */
+function statusModulo(m){ if(!m.ativo) return 'breve'; return concluida(m,'simulado')?'feito':'aberto'; }
+function renderMontanha(){
+  var g=''; MODULOS.forEach(function(m,i){ var st=statusModulo(m); var x=CAMPS[i][0], y=CAMPS[i][1];
+    var cor=st==='feito'?'#39d98a':(st==='aberto'?'#ff8c42':'#4a5b70');
+    g+='<g class="camp" onclick="irModulo(\''+m.id+'\')"><title>Acampamento '+m.num+' · '+m.nome+(st==='breve'?' (em breve)':'')+'</title><polygon points="'+(x-14)+','+(y+8)+' '+x+','+(y-14)+' '+(x+14)+','+(y+8)+'" fill="'+cor+'" stroke="#0d1522" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="12" fill="#0d1522">'+m.num+'</text>'+(st==='feito'?'<text x="'+(x+16)+'" y="'+(y-10)+'" font-size="14">✅</text>':'')+'</g>'; });
+  document.getElementById('camps').innerHTML=g;
+  var feitos=MODULOS.filter(function(m){return statusModulo(m)==='feito';}).length, abertos=ativos().length;
+  document.getElementById('prog-geral').textContent='🏕️ '+feitos+' de 8 acampamentos montados · '+abertos+' aberto(s) até agora';
+}
+function irModulo(id){ var el=document.getElementById('mod-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function renderModulos(){
+  var h='';
+  MODULOS.forEach(function(m){
+    var st=statusModulo(m);
+    var stTxt=st==='feito'?'✅ Montado':(st==='aberto'?'▶️ Aberto':'⏳ Em breve');
+    h+='<div class="mod '+(st==='breve'?'breve':'')+'" id="mod-'+m.id+'"><div class="mod-cab"><div class="n">ACAMP. '+m.num+'</div><div><h3>'+m.emoji+' '+m.nome+'</h3><div class="sub">'+m.caps+(m.acamp?' · '+m.acamp:'')+'</div></div><span class="st '+st+'">'+stTxt+'</span></div>';
+    if(!m.ativo){ h+='<div class="mod-corpo" style="font-size:.9rem;color:var(--cinza)">Este acampamento abre depois da aula deste conteúdo. Os materiais aparecem aqui, no mesmo endereço.</div></div>'; return; }
+    h+='<div class="mod-corpo"><div class="trilha">';
+    ETAPAS.forEach(function(t,i){ var feito=concluida(m,t.id), aberto=podeAbrir(m,i); var cls='card', estado='', cad='';
+      if(feito){ cls+=' feito'; estado='✅ Concluído · '+fmt(dados(m,t.id).concluidoEm); }
+      else if(aberto){ var novo=(i>0 && concluida(m,ETAPAS[i-1].id) && !trilhaLiberada(m)); cls+=novo?' novo':' aberto'; estado=novo?'✨ Novo destravado — pode começar!':(i===0?'▶️ Comece por aqui':'▶️ Aberto'); }
+      else { cls+=' trancado'; cad='<span class="cadeado">🔒</span>'; estado='🔒 '+faltaTexto(m,i); }
+      h+='<a class="'+cls+'" href="'+(aberto?m.arq[t.id]:'#')+'"'+(aberto?'':' tabindex="-1" aria-disabled="true" onclick="return false"')+'>'+cad+'<div class="passo">Passo '+(i+1)+'</div><div class="emoji">'+t.emoji+'</div><h3>'+t.nome+'</h3><p>'+m.desc[t.id]+'</p><div class="estado">'+estado+'</div></a>'; });
+    h+='</div><div class="extras">';
+    if(m.arq.folha) h+='<a class="extra" href="'+m.arq.folha+'"><span style="font-size:1.5rem">✏️</span><span><b>Folha de Problemas</b> (Diário de Campo)<br>5 problemas para resolver mostrando os cálculos. Sempre aberta, dá para imprimir.</span></a>';
+    if(m.arq.regras) h+='<a class="extra" href="'+m.arq.regras+'" target="_blank" rel="noopener"><span style="font-size:1.5rem">📄</span><span><b>Folha de Regras</b> (PDF)<br>Mapa mental de 1 página para imprimir e levar no dia da prova.</span></a>';
+    h+='</div></div></div>';
+  });
+  document.getElementById('modulos').innerHTML=h;
+  var lib=ativos().some(function(m){return trilhaLiberada(m);});
+  document.getElementById('selo-pais').classList.toggle('show',lib);
+  var c=document.getElementById('cume-txt');
+  c.innerHTML=GERAL.ativo?'<a href="'+GERAL.arq+'" style="color:var(--roxo);font-weight:bold">🚩 Abrir o Simulado Geral</a>':'⏳ Em breve: chega depois do Acampamento 8 e junta todos os conteúdos da prova final.';
+}
+function render(){ renderMontanha(); renderModulos(); }
+
+/* ===== relatório ===== */
+function relLeitura(m){ var e=dados(m,'leitura'); if(!e||!e.blocos) return 'Ainda não há registro da Leitura Guiada.'; var p=e.progresso||{}; var red=0,nao=0,lista=[],fix=[];
+  Object.keys(e.blocos).forEach(function(i){ var b=e.blocos[i]; var v='LANCE '+(+i<9?'0':'')+(+i+1); if(b.fix&&b.fix.tentativas) fix.push(v+': '+(b.fix.aprovado?'✅':'❌')+' '+b.fix.melhor+'/4 ('+b.fix.tentativas+'x)');
+    if(b.perguntas) Object.keys(b.perguntas).forEach(function(j){ var q=b.perguntas[j]; if(q.red){ red++; lista.push(v+', pergunta '+(+j+1)+': resposta muito parecida com o texto'); } if(q.chk) Object.keys(q.chk).forEach(function(k){ if(q.chk[k]==='nao'){ nao++; lista.push(v+', pergunta '+(+j+1)+': ponto marcado “Não”'); } }); }); });
+  return '<b>Lances completos:</b> '+(p.completos||0)+' de '+m.lances+' (conferidos: '+(p.conferidos||0)+').<br><b>Respostas vermelhas (parecidas com o texto):</b> '+red+'.<br><b>Pontos “Não” na autoavaliação:</b> '+nao+'.<br><b>Fixação:</b> '+(fix.length?fix.join(' · '):'ainda não feita')+'.'+(lista.length?'<ul style="margin:6px 0 0 18px">'+lista.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':''); }
+function relQuiz(m){ var e=dados(m,'quiz'); if(!e) return 'Ainda não há registro do Quiz.'; if(!e.enviado) return 'Quiz iniciado ('+Object.keys(e.resp||{}).length+' de '+m.quizN+' respondidas), ainda não enviado.'; return '<b>Enviado</b> em '+fmt(e.enviadoEm)+'. Acertos: <b>'+e.acertos+' de '+m.quizN+'</b>. Código: '+e.codigo+'.'; }
+function relResumo(m){ var e=dados(m,'resumo'); if(!e) return 'Ainda não há registro do Resumo.'; return '<b>Rolagem máxima:</b> '+Math.round(e.rolagemMax||0)+'%. '+(e.concluido?'Lido até o fim em '+fmt(e.concluidoEm)+'.':'Ainda não confirmou a leitura até o fim.'); }
+function relSim(m){ var e=dados(m,'simulado'); if(!e) return 'Ainda não há registro do Simulado.'; if(!e.enviado) return 'Simulado iniciado ('+Object.keys(e.resp||{}).length+' de '+m.simN+' respondidas), ainda não enviado.'; return '<b>Enviado</b> em '+fmt(e.enviadoEm)+'. Acertos: <b>'+e.acertos+' de '+(e.objetivas||m.simN-1)+'</b> objetivas (+ 1 discursiva para os pais corrigirem com a resposta-modelo). Código: '+e.codigo+'.'; }
+function relFolha(m){ var e=lerJSON(kitDe(m)+'_folha_v1'); if(!e) return 'Ainda não foi feita neste aparelho (pode ter sido feita no papel).'; if(!e.revelado) return 'Marcações em andamento ('+Object.keys(e.resp||{}).length+' de 5).'; return 'Resultado: <b>'+e.acertos+' de 5</b> ('+fmt(e.reveladoEm)+'). Peça para ver os cálculos!'; }
+function relTrilha(m){ var h='<ul style="margin-left:18px">'; ETAPAS.forEach(function(t){ var d=dados(m,t.id); h+='<li>'+t.emoji+' '+t.nome+': '+((d&&d.concluido)?'<span style="color:#8fe0b4">concluído em '+fmt(d.concluidoEm)+'</span>':'<span style="color:#ffb3b3">não concluído</span>')+'</li>'; }); h+='</ul>';
+  var tr=lerJSON(kitDe(m)+'_trilha_v1'); if(tr&&tr.liberadoPelosPais) h+='<p>🔓 Trilha liberada pelos pais em '+fmt(tr.liberadoEm)+'.</p>'; else if(tr&&tr.liberadoEm) h+='<p>A trilha foi liberada pelos pais em '+fmt(tr.liberadoEm)+' e trancada de novo em '+fmt(tr.trancadoEm)+'.</p>'; return h; }
+function verRelatorio(){
+  var v=document.getElementById('cod-in').value.trim().toUpperCase(); var out=document.getElementById('rel-out'); var tudo=(v==='PAIS-77'); var h='', achou=tudo;
+  ativos().forEach(function(m){ var q=dados(m,'quiz')||{}, s=dados(m,'simulado')||{}; var okQ=(q.codigo&&v===q.codigo), okS=(s.codigo&&v===s.codigo);
+    if(!tudo&&!okQ&&!okS) return; achou=true;
+    h+='<h4>🏕️ Acampamento '+m.num+' · '+m.nome+'</h4>';
+    if(tudo||okQ) h+='<div class="bloco"><b>📖 Leitura Guiada</b><br>'+relLeitura(m)+'</div><div class="bloco"><b>🎯 Quiz</b><br>'+relQuiz(m)+'</div>';
+    if(tudo) h+='<div class="bloco"><b>🗺️ Resumo</b><br>'+relResumo(m)+'</div>';
+    if(tudo||okS) h+='<div class="bloco"><b>📝 Simulado</b><br>'+relSim(m)+'</div>';
+    if(tudo) h+='<div class="bloco"><b>✏️ Folha de Problemas</b><br>'+relFolha(m)+'</div><div class="bloco"><b>🛤️ Trilha</b>'+relTrilha(m)+'</div>'; });
+  if(!achou){ out.innerHTML='<span style="color:#ffb3b3">Código não reconhecido.</span>'; return; }
+  if(tudo){ var lib=ativos().some(function(m){return trilhaLiberada(m);});
+    h+=lib?'<button class="liberar" onclick="trancar()">🔒 Trancar a trilha de novo</button>':'<button class="liberar" onclick="liberar()">🔓 Liberar todos os materiais</button>';
+    h+='<button class="perigo" onclick="pedirZerarKit()">🗑️ Zerar o kit inteiro</button>'; }
+  out.innerHTML=h;
+}
+function liberar(){ ativos().forEach(function(m){ var k=kitDe(m)+'_trilha_v1'; var t=lerJSON(k)||{}; t.liberadoPelosPais=true; t.liberadoEm=new Date().toISOString(); gravarJSON(k,t); }); render(); verRelatorio(); }
+function trancar(){ ativos().forEach(function(m){ var k=kitDe(m)+'_trilha_v1'; var t=lerJSON(k)||{}; t.liberadoPelosPais=false; t.trancadoEm=new Date().toISOString(); gravarJSON(k,t); }); render(); if(document.getElementById('rel-out').innerHTML) verRelatorio(); }
+function chavesDoKit(){ var ks=[]; MODULOS.forEach(function(m){ ETAPAS.forEach(function(t){ ks.push(chave(m,t.id)); }); ks.push(kitDe(m)+'_trilha_v1', kitDe(m)+'_folha_v1'); }); ks.push(GERAL.chave); return ks; }
+function pedirZerarKit(){ mostrarModal('Apagar TODO o progresso deste kit (todos os acampamentos: leitura, quiz, resumo, simulado, folha de problemas e trilha)? A criança volta ao começo.',true,function(){ chavesDoKit().forEach(apagar); render(); document.getElementById('rel-out').innerHTML='<span style="color:#8fe0b4">Kit zerado.</span>'; }); }
+render();
+window.addEventListener('pageshow',render);
+</script>
+</body>
+</html>

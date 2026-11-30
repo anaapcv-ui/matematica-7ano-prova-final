@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitura Guiada · M1 Pitágoras · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+header{background:linear-gradient(120deg,#0f3d2a,#14532d 45%,#0e2a3d 85%);border-bottom:4px solid var(--verde)}
+header h1 .v{color:var(--verde)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.82rem}
+.legenda span{border-radius:20px;padding:3px 10px;border:1px solid var(--borda2)}
+.lg-c1{color:#ffb27a}.lg-c2{color:#7cc8ff}.lg-c3{color:#8ff0b8}.lg-c4{color:#e3b3ff}
+.mapa-voos{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.mapa-voos a{font-family:Consolas,monospace;font-size:.78rem;text-decoration:none;border-radius:8px;padding:5px 8px;border:1px solid var(--borda2);color:var(--cinza);background:#101b28}
+.mapa-voos a.atual{color:#2a1d00;background:var(--amarelo);border-color:var(--amarelo);font-weight:bold}
+.mapa-voos a.ok{color:#032414;background:var(--verde);border-color:var(--verde)}
+.mapa-voos a.tr{opacity:.5;pointer-events:none}
+.prog{background:#101b28;border:1px solid var(--borda);border-radius:10px;height:14px;overflow:hidden;margin:6px 0 2px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--verde),var(--amarelo));width:0;transition:width .4s}
+.bloco{background:var(--bg2);border:1px solid var(--borda);border-radius:16px;margin:18px 0;overflow:hidden}
+.bloco.c1{border-top:5px solid #ffb27a}.bloco.c2{border-top:5px solid #7cc8ff}.bloco.c3{border-top:5px solid #8ff0b8}.bloco.c4{border-top:5px solid #e3b3ff}
+.bloco-cab{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#132233}
+.bloco-cab .num{font-family:Consolas,monospace;background:#0b1520;border:2px solid var(--amarelo);color:var(--amarelo);border-radius:10px;padding:6px 8px;font-weight:bold;font-size:.85rem;white-space:nowrap}
+.bloco-cab .porto{font-size:.78rem;color:var(--cinza)}
+.bloco-cab h3{font-size:1.15rem}
+.bloco.travado .bloco-cab{opacity:.6}
+.cadeado{padding:14px 16px;color:var(--cinza);font-size:.95rem}
+.bloco-corpo{padding:14px 16px}
+.texto p{margin-bottom:10px}
+.destaque{background:rgba(255,140,66,.2);color:#ffc49a;padding:0 4px;border-radius:4px;font-weight:bold}
+.regra{background:#0b2a1d;border:1px solid var(--verde);color:#b9f5d4;border-radius:10px;padding:9px 12px;margin:8px 0;font-weight:bold;text-align:center}
+.olhar{background:#10273a;border-left:4px solid var(--ceu);border-radius:0 10px 10px 0;padding:10px 12px;margin:8px 0}
+.fig{text-align:center;margin:10px 0}
+.perg{background:#101b28;border:1px solid var(--borda);border-radius:12px;padding:12px;margin:12px 0}
+.perg.red{border:2px solid var(--vermelho);background:#2a1414}
+.perg label{display:block;font-weight:bold;margin:6px 0}
+.tag{font-size:.7rem;border-radius:20px;padding:2px 9px;font-weight:bold;text-transform:uppercase}
+.tag.conc{background:#2b3c8f;color:#dfe5ff}.tag.apl{background:#6b4a00;color:#ffe9a6}
+textarea{width:100%;min-height:78px;background:#0b1520;color:var(--texto);border:1px solid var(--borda2);border-radius:10px;padding:10px;font-family:inherit;font-size:1rem}
+.aviso{font-size:.9rem;margin-top:6px}
+.aviso.amarelo{background:#3d3208;border:1px solid var(--amarelo);color:#ffe9a6;border-radius:8px;padding:8px 10px}
+.aviso.vermelho{background:#3d1010;border:1px solid var(--vermelho);color:#ffc4c4;border-radius:8px;padding:8px 10px}
+.modelo{display:none;margin-top:10px;background:#0f2a1e;border:1px solid #2c7a52;border-radius:10px;padding:10px}
+.modelo.show{display:block}
+.modelo .lab{font-size:.75rem;color:var(--verde);text-transform:uppercase;font-weight:bold}
+.chk .item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed #2c4a3c;padding:6px 0;font-size:.9rem}
+.simnao{white-space:nowrap}
+.simnao button{border:1px solid var(--borda2);background:#132233;color:var(--texto);border-radius:8px;padding:4px 10px;cursor:pointer;margin-left:4px}
+.simnao button.sim.ativo{background:var(--verde);color:#032414;border-color:var(--verde)}
+.simnao button.nao.ativo{background:var(--vermelho);color:#fff;border-color:var(--vermelho)}
+.conferir,.btn-fix{display:block;width:100%;margin-top:12px;background:var(--amarelo);color:#2a1d00;border:none;border-radius:12px;padding:12px;font-weight:bold;font-size:1rem;cursor:pointer}
+.conferir:disabled,.btn-fix:disabled{background:#2b3846;color:#7f8fa1;cursor:not-allowed}
+.status-bloco{margin-top:8px;font-size:.92rem}
+.fixacao{margin-top:16px;border:2px dashed var(--ceu);border-radius:14px;padding:12px;background:#0d1d2c}
+.fixacao h4{color:var(--ceu);margin-bottom:4px}
+.fixacao .sub{font-size:.85rem;color:var(--cinza);margin-bottom:8px}
+.fq{margin:10px 0}
+.fq .p{font-weight:bold;margin-bottom:6px}
+.fq label{display:block;border:1px solid var(--borda2);border-radius:9px;padding:7px 10px;margin:5px 0;cursor:pointer;background:#101b28}
+.fq label.sel{border-color:var(--amarelo)}
+.fq label.certa{background:#0f3a24;border-color:var(--verde)}
+.fq label.errada{background:#3a1515;border-color:var(--vermelho)}
+.fq .exp{font-size:.85rem;color:#b9f5d4;margin-top:4px;display:none}
+.fq .exp.show{display:block}
+.res-fix{margin-top:8px;font-weight:bold}
+.prox a{display:inline-block;margin-top:10px;color:var(--amarelo);font-weight:bold}
+.peg{background:#2a1110;border:2px solid var(--vermelho);border-radius:14px;padding:16px;margin:22px 0}
+.peg h3{color:#ffb3b3;margin-bottom:8px}
+.peg ol{margin-left:20px}.peg li{margin-bottom:6px}
+.cobertura{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px;margin:16px 0}
+.cobertura h3{color:var(--amarelo);margin-bottom:8px}
+.revisar{background:#2a1d10;border:1px solid var(--laranja);border-radius:14px;padding:14px;margin:16px 0}
+.revisar h3{color:#ffc19f;margin-bottom:6px}.revisar ul{margin-left:20px}
+.relatorio{background:#10273a;border:1px dashed var(--ceu);border-radius:14px;padding:14px;margin:16px 0;font-size:.95rem}
+.relatorio h3{color:var(--ceu);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div>
+  <h1>📖 Leitura Guiada — <span class="v">Paredão de Pitágoras</span></h1>
+  <p>Acampamento 1 · Callis Matemática 7 – Livro 2 · Cap. 23 (pp. 150-170) · 9 lances até o topo do paredão</p>
+</header>
+<div class="pista"></div>
+<div class="wrap">
+  <nav class="barra-nav" id="nav"><a class="on" href="m1-leitura-guiada.html">📖 Leitura Guiada</a><a href="m1-quiz.html" data-etapa="quiz" data-txt="🎯 Quiz">🎯 Quiz</a><a href="m1-resumo.html" data-etapa="resumo" data-txt="🗺️ Resumo">🗺️ Resumo</a><a href="m1-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+  <div class="intro">
+    <h2>🧗 Corda presa, jovem aprendiz!</h2>
+    <p>A prova final é uma montanha e hoje você monta o <b>Acampamento 1</b>. Para subir o paredão, cada bloco desta leitura é um <b>LANCE</b> de escalada. Para liberar o próximo lance, faça as três etapas:</p>
+    <ol>
+      <li><b>Leia</b> o lance com calma (tudo aqui vem do seu livro Callis, capítulo 23).</li>
+      <li><b>Escreva</b> as 3 respostas com as suas palavras e as contas — não vale copiar o texto. Depois clique em <b>Conferir</b> e responda a autoavaliação Sim/Não.</li>
+      <li>Faça a <b>Fixação</b>: 4 questões rápidas. Precisa acertar <b>pelo menos 70%</b> (3 de 4). Se não der, é só refazer.</li>
+    </ol>
+    <p style="margin-top:8px">Com os <b>9 lances completos</b> (e a autoavaliação respondida), o <b>🎯 Quiz destrava</b>.</p>
+    <div class="legenda"><span class="lg-c1">🟠 O teorema</span><span class="lg-c2">🔵 Calcular lados</span><span class="lg-c3">🟢 Problemas</span><span class="lg-c4">🟣 Ternos e desafios</span></div>
+  </div>
+  <div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+  <div><b style="font-size:.9rem">🧗 Mapa dos lances</b> <span id="prog-txt" style="font-size:.85rem;color:var(--cinza)"></span><div class="prog"><div id="prog-barra"></div></div><div class="mapa-voos" id="mapa"></div></div>
+  <div id="blocos"></div>
+  <div class="peg"><h3>⚠️ 10 Pegadinhas da Prova (não caia nelas!)</h3><ol><li><b>A hipotenusa é o lado de frente para o ângulo reto</b> (e o maior lado) — não é “o lado de baixo” nem “o lado da esquerda”.</li><li><b>5² = 25, e não 10.</b> Ao quadrado é o número vezes ele mesmo.</li><li><b>A hipotenusa NÃO é a soma dos catetos:</b> com catetos 3 e 4, ela mede 5 (e não 7).</li><li><b>Faltou um cateto? Subtraia:</b> hipotenusa² − cateto². Se somar, acha um “cateto” maior que a hipotenusa — impossível.</li><li><b>Não esqueça a raiz no fim:</b> x² = 100 → x = 10 (e não 100).</li><li><b>Números seguidos não garantem triângulo retângulo:</b> 3, 4, 5 sim; 2, 3, 4 e 5, 6, 7 não.</li><li><b>Para testar se é retângulo, use a MAIOR medida</b> como hipotenusa.</li><li><b>No isósceles, use a METADE da base</b> como cateto.</li><li><b>Postes de alturas diferentes:</b> o cateto é a DIFERENÇA das alturas (maior − menor).</li><li><b>Decimais ao quadrado:</b> 0,5² = 0,25 (e não 0,10 nem 2,5). E sempre responda com a <b>unidade</b>.</li></ol></div>
+  <div class="cobertura"><h3>🧭 Cobertura: Tópico → Lance</h3><table><thead><tr><th>Tópico do capítulo</th><th>Páginas (Callis Matemática 7 – Livro 2)</th><th>Lance</th></tr></thead><tbody><tr><td>Triângulo retângulo, hipotenusa e catetos; origem (Pitágoras, babilônios/Plimpton 322)</td><td>pp. 152-154</td><td>LANCE 01</td></tr><tr><td>Enunciado do teorema; c² = a² + b²; verificação com 3, 4, 5</td><td>pp. 152-153</td><td>LANCE 02</td></tr><tr><td>Verificar se um triângulo é retângulo (inteiros e decimais); números consecutivos</td><td>pp. 152-155</td><td>LANCE 03</td></tr><tr><td>Calcular a hipotenusa; raiz quadrada (Exemplo 1)</td><td>p. 156</td><td>LANCE 04</td></tr><tr><td>Calcular um cateto (Exemplo 2)</td><td>pp. 156-157</td><td>LANCE 05</td></tr><tr><td>Problemas com esboço: escada, diagonal do retângulo</td><td>pp. 156 e 158</td><td>LANCE 06</td></tr><tr><td>Altura do triângulo isósceles (chalé, casas de colmo)</td><td>pp. 150 e 159</td><td>LANCE 07</td></tr><tr><td>Recíproca na prática (pedreiros 60-80-100); múltiplos de 3, 4, 5; ternos pitagóricos; Síntese</td><td>pp. 159, 162, 168 e 169</td><td>LANCE 08</td></tr><tr><td>Problemas compostos: postes, tirolesa, ponte, barragem, caminhos</td><td>pp. 160-161 e 166-167</td><td>LANCE 09</td></tr></tbody></table></div>
+  <div class="revisar" id="revisar" style="display:none"><h3>🔁 Para revisar antes da prova</h3><ul id="revisar-lista"></ul></div>
+  <div class="relatorio"><h3>📊 Para os pais (resumo desta leitura)</h3><div id="rel-conteudo">Assim que os lances forem conferidos, o resumo aparece aqui.</div></div>
+  <div class="trilha-fim" id="trilha-fim"><h3>🔒 Próxima etapa: Quiz</h3><p id="trilha-fim-txt"></p><a class="btn off" id="btn-prox" href="m1-quiz.html">🎯 Ir para o Quiz (Checagem do Equipamento)</a></div>
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div>
+<div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m1';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m1-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m1-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m1-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m1-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var BLOCOS=[{"voo": "LANCE 01", "cap": "c1", "porto": "Cap. 23 · p. 152-154", "emoji": "📐", "titulo": "O triângulo retângulo e seus lados", "texto": ["Antes de escalar, conheça a parede! O teorema de Pitágoras só funciona em um tipo de triângulo: o <span class='destaque'>triângulo retângulo</span>, aquele que tem um <b>ângulo reto</b> (90°). No desenho, o ângulo reto aparece marcado com um quadradinho com um ponto.", "Os lados desse triângulo têm nomes próprios. A <span class='destaque'>hipotenusa</span> é o lado que fica <b>de frente para o ângulo reto</b> — e é sempre o <b>maior lado</b>. Os outros dois lados são os <span class='destaque'>catetos</span>: são eles que <b>formam o ângulo reto</b>, como as duas “pernas” de uma letra L.", "Imagine uma escada encostada numa parede: a parede e o chão se encontram em ângulo reto (são os catetos) e a escada, inclinada, faz o papel da hipotenusa.", "O nome do teorema vem do matemático grego <b>Pitágoras de Samos</b>, que, pelo que se conta, fez a primeira demonstração. Mas o livro mostra que os <b>babilônios</b> já conheciam essa relação milhares de anos antes: uma tábua de argila chamada <b>Plimpton 322</b> traz medidas de catetos e hipotenusas de triângulos retângulos."], "perguntas": [{"tag": "conc", "q": "Explique, com as suas palavras, como reconhecer a hipotenusa em um triângulo retângulo e quais lados são os catetos.", "modelo": "A hipotenusa é o lado que fica de frente (oposto) ao ângulo reto e é o maior lado. Os catetos são os dois lados que formam o ângulo reto.", "chk": ["Disse que a hipotenusa fica de frente para o ângulo reto (ou que é o maior lado)?", "Disse que os catetos são os lados que formam o ângulo reto?"]}, {"tag": "apl", "q": "Um triângulo retângulo tem lados de 7 cm, 24 cm e 25 cm. Qual deles é a hipotenusa? Quais são os catetos? Explique como você descobriu.", "modelo": "A hipotenusa é o lado de 25 cm, porque é o maior lado (o que fica de frente para o ângulo reto). Os catetos são 7 cm e 24 cm.", "chk": ["Escolhi 25 cm como hipotenusa?", "Expliquei que é o maior lado / o lado oposto ao ângulo reto?"]}, {"tag": "apl", "q": "Descreva uma situação do dia a dia (diferente da escada) em que aparece um triângulo retângulo. Diga qual parte seria a hipotenusa e quais seriam os catetos.", "modelo": "Exemplo: uma rampa de skate. O chão e a parte de trás, em pé, formam o ângulo reto (catetos) e a rampa inclinada é a hipotenusa. Outras respostas valem, desde que a hipotenusa seja o lado inclinado, de frente para o ângulo reto.", "chk": ["A minha situação tem um ângulo reto (90°)?", "Chamei de hipotenusa o lado inclinado, oposto ao ângulo reto?"]}], "fix": [{"p": "Em um triângulo retângulo, a hipotenusa é:", "alts": ["o lado oposto ao ângulo reto", "o menor lado", "um dos lados que formam o ângulo reto", "a altura do triângulo"], "e": "A hipotenusa fica de frente para o ângulo reto e é o maior lado."}, {"p": "Os catetos são:", "alts": ["os dois lados que formam o ângulo reto", "o maior e o menor lado", "os três lados do triângulo", "o lado de frente para o ângulo reto"], "e": "Os catetos são os lados que se encontram no ângulo reto."}, {"p": "Um triângulo retângulo tem lados 9, 40 e 41. A hipotenusa mede:", "alts": ["41", "9", "40", "49"], "e": "A hipotenusa é sempre o maior lado: 41."}, {"p": "O teorema de Pitágoras vale para:", "alts": ["triângulos retângulos", "qualquer triângulo", "só triângulos com os três lados iguais", "quadrados e retângulos"], "e": "O teorema é uma propriedade dos triângulos retângulos."}]}, {"voo": "LANCE 02", "cap": "c1", "porto": "Cap. 23 · p. 152-153", "emoji": "🧗", "titulo": "A regra: c² = a² + b²", "texto": ["Agora, a regra. Em todo triângulo retângulo, <b>o quadrado da medida da hipotenusa é igual à soma dos quadrados das medidas dos catetos</b>:", "<div class='regra'>(hipotenusa)² = (cateto₁)² + (cateto₂)²</div>Para escrever mais rápido, o livro usa letras: <b>c</b> para a hipotenusa e <b>a</b> e <b>b</b> para os catetos.<div class='regra'>c² = a² + b²</div>", "Veja no triângulo de lados <b>3, 4 e 5</b>: a hipotenusa é o 5. Calculamos 5² = 25 e 3² + 4² = 9 + 16 = 25. Deu igual! Se você desenhar um quadrado sobre cada lado, a área do quadrado maior (25) é exatamente a soma das áreas dos outros dois (9 + 16).", "Lembre: elevar ao quadrado é multiplicar o número <b>por ele mesmo</b> (5² = 5 · 5 = 25) — e não multiplicar por 2. Esse é um dos erros mais comuns na prova!"], "perguntas": [{"tag": "conc", "q": "Escreva com as suas palavras o que diz o teorema de Pitágoras. Use as palavras hipotenusa e catetos.", "modelo": "Em um triângulo retângulo, a hipotenusa elevada ao quadrado dá o mesmo resultado que a soma dos dois catetos elevados ao quadrado: c² = a² + b².", "chk": ["Falei que vale para triângulo retângulo?", "Disse que o quadrado da hipotenusa é igual à soma dos quadrados dos catetos?"]}, {"tag": "apl", "q": "Confira o teorema no triângulo de lados 6, 8 e 10. Mostre as contas.", "modelo": "A hipotenusa é 10. 10² = 100. 6² + 8² = 36 + 64 = 100. Como 100 = 100, o teorema vale.", "chk": ["Usei 10 como hipotenusa?", "Calculei 36 + 64 = 100 e comparei com 10² = 100?"]}, {"tag": "apl", "q": "Um colega escreveu: “5² = 10”. Explique o erro dele e faça a conta certa.", "modelo": "Ele multiplicou 5 por 2. Elevar ao quadrado é multiplicar o número por ele mesmo: 5² = 5 · 5 = 25.", "chk": ["Expliquei que “ao quadrado” é o número vezes ele mesmo?", "Cheguei a 25?"]}], "fix": [{"p": "Com c = hipotenusa e a, b = catetos, o teorema se escreve:", "alts": ["c² = a² + b²", "c = a + b", "a² = b² + c²", "c² = a² · b²"], "e": "O quadrado da hipotenusa (c²) é igual à soma dos quadrados dos catetos (a² + b²)."}, {"p": "Quanto é 7²?", "alts": ["49", "14", "72", "9"], "e": "7² = 7 · 7 = 49."}, {"p": "No triângulo 3, 4, 5, qual conta mostra o teorema?", "alts": ["5² = 3² + 4² → 25 = 9 + 16", "5 = 3 + 4", "3² = 4² + 5²", "5² = 3 + 4"], "e": "A hipotenusa (5) fica sozinha: 25 = 9 + 16."}, {"p": "Os catetos medem 5 e 12. A soma dos quadrados dos catetos é:", "alts": ["169", "17", "34", "144"], "e": "5² + 12² = 25 + 144 = 169."}]}, {"voo": "LANCE 03", "cap": "c1", "porto": "Cap. 23 · p. 152-155", "emoji": "🔍", "titulo": "Será que é retângulo?", "texto": ["O teorema também serve para <b>descobrir se um triângulo é retângulo</b>. Pegue as três medidas, escolha a <b>maior</b> (ela seria a hipotenusa) e compare: o quadrado da maior é igual à soma dos quadrados das outras duas?", "Se <b>der igual</b>, o triângulo é retângulo. Se <b>der diferente</b>, não é. O livro resume assim: os números que satisfazem o teorema de Pitágoras são sempre medidas dos lados de triângulos retângulos.", "<b>Cuidado com a armadilha dos números seguidos!</b> O trio 3, 4 e 5 funciona, mas isso não quer dizer que quaisquer três números consecutivos funcionem. Teste 2, 3 e 4: 4² = 16, mas 2² + 3² = 4 + 9 = 13. Como 16 ≠ 13, o triângulo de lados 2, 3 e 4 <b>não</b> é retângulo.", "O teorema vale também para <b>números decimais</b>. Exemplo: 0,6; 0,8 e 1 → 1² = 1 e 0,6² + 0,8² = 0,36 + 0,64 = 1. Deu igual: é retângulo!"], "perguntas": [{"tag": "conc", "q": "Quando temos três medidas, como descobrimos se elas formam um triângulo retângulo? Explique o passo a passo.", "modelo": "Escolho a maior medida (seria a hipotenusa), elevo ao quadrado e comparo com a soma dos quadrados das outras duas. Se der igual, é retângulo; se der diferente, não é.", "chk": ["Disse para usar a MAIOR medida como hipotenusa?", "Disse que é retângulo só quando os resultados são iguais?"]}, {"tag": "apl", "q": "As medidas 12, 16 e 20 formam um triângulo retângulo? Mostre as contas.", "modelo": "20² = 400. 12² + 16² = 144 + 256 = 400. Deu igual: é triângulo retângulo.", "chk": ["Usei 20 como hipotenusa?", "Fiz 144 + 256 = 400 e concluí que é retângulo?"]}, {"tag": "apl", "q": "E as medidas 5, 6 e 7? Mostre as contas e diga se formam triângulo retângulo.", "modelo": "7² = 49. 5² + 6² = 25 + 36 = 61. Como 49 ≠ 61, não é triângulo retângulo (mesmo sendo números seguidos).", "chk": ["Calculei 49 e 61?", "Concluí que NÃO é retângulo?"]}], "fix": [{"p": "Qual trio forma um triângulo retângulo?", "alts": ["8, 15 e 17", "4, 5 e 6", "2, 3 e 4", "6, 7 e 8"], "e": "17² = 289 e 8² + 15² = 64 + 225 = 289."}, {"p": "Para testar 10, 24 e 26, comparamos:", "alts": ["26² com 10² + 24²", "10² com 24² + 26²", "26 com 10 + 24", "24² com 10² + 26²"], "e": "A maior medida (26) faz o papel de hipotenusa."}, {"p": "O trio 7, 8 e 9 forma triângulo retângulo?", "alts": ["Não: 9² = 81 e 7² + 8² = 113", "Sim, porque são números seguidos", "Sim, porque 9 = 7 + 2", "Não, porque 9 é ímpar"], "e": "81 ≠ 113. Números seguidos não garantem nada."}, {"p": "O trio 0,3; 0,4 e 0,5 forma triângulo retângulo?", "alts": ["Sim: 0,25 = 0,09 + 0,16", "Não: decimais não servem", "Não: 0,5 ≠ 0,3 + 0,4", "Sim: 0,5 = 0,3 + 0,2"], "e": "0,5² = 0,25; 0,3² + 0,4² = 0,09 + 0,16 = 0,25."}]}, {"voo": "LANCE 04", "cap": "c2", "porto": "Cap. 23 · p. 156", "emoji": "⛰️", "titulo": "Calculando a hipotenusa", "texto": ["Quando conhecemos os <b>dois catetos</b>, achamos a hipotenusa em 4 passos: (1) escrever a fórmula; (2) trocar as letras pelos números; (3) fazer as contas; (4) tirar a <b>raiz quadrada</b>.", "Exemplo do livro — catetos de 6 cm e 8 cm, hipotenusa x:<div class='regra'>x² = 6² + 8² → x² = 36 + 64 → x² = 100 → x = √100 → x = 10 cm</div>", "Por que a raiz quadrada? Porque no fim temos x² = 100, e queremos o número que, <b>multiplicado por ele mesmo</b>, dá 100. Esse número é a <b>raiz quadrada</b> de 100, que é 10 (10 · 10 = 100).", "Truque para conferir: a hipotenusa tem que sair <b>maior que cada cateto</b>. Se der menor, alguma conta está errada!"], "perguntas": [{"tag": "conc", "q": "Por que, no fim da conta, precisamos tirar a raiz quadrada?", "modelo": "Porque a conta termina com x² (x vezes x). Para achar o próprio x, procuramos o número que multiplicado por ele mesmo dá o resultado — e isso é a raiz quadrada.", "chk": ["Falei que a conta termina em x² (o quadrado da medida)?", "Expliquei que a raiz é o número que, vezes ele mesmo, dá o resultado?"]}, {"tag": "apl", "q": "Calcule a hipotenusa de um triângulo retângulo com catetos de 9 cm e 12 cm. Mostre todos os passos.", "modelo": "x² = 9² + 12² → x² = 81 + 144 → x² = 225 → x = √225 → x = 15 cm.", "chk": ["Montei x² = 9² + 12²?", "Cheguei a x² = 225?", "Tirei a raiz e achei 15 cm?"]}, {"tag": "apl", "q": "Um quadro retangular mede 30 cm por 40 cm. Quanto mede a diagonal dele? Explique onde está o triângulo e faça as contas.", "modelo": "A diagonal divide o retângulo em dois triângulos retângulos com catetos 30 e 40; a diagonal é a hipotenusa. d² = 30² + 40² = 900 + 1 600 = 2 500 → d = √2 500 = 50 cm.", "chk": ["Percebi que a diagonal é a hipotenusa?", "Fiz 900 + 1 600 = 2 500?", "Cheguei a 50 cm?"]}], "fix": [{"p": "Catetos 5 e 12. A hipotenusa mede:", "alts": ["13", "17", "7", "169"], "e": "x² = 25 + 144 = 169 → x = 13."}, {"p": "Catetos 8 e 15. A hipotenusa mede:", "alts": ["17", "23", "7", "289"], "e": "x² = 64 + 225 = 289 → x = 17."}, {"p": "√144 é:", "alts": ["12", "72", "14", "1,44"], "e": "12 · 12 = 144."}, {"p": "Em x² = 64 + 36, quanto vale x?", "alts": ["10", "100", "50", "20"], "e": "x² = 100 → x = √100 = 10."}]}, {"voo": "LANCE 05", "cap": "c2", "porto": "Cap. 23 · p. 156-157", "emoji": "🪢", "titulo": "Calculando um cateto", "texto": ["E se já sabemos a <b>hipotenusa e um cateto</b>? A fórmula é a mesma, mas agora a letra desconhecida está do lado da soma. Por isso vamos precisar <b>subtrair</b>.", "Exemplo do livro — hipotenusa 17 m e um cateto 8 m:<div class='regra'>17² = y² + 8² → 289 = y² + 64 → 289 − 64 = y² → y² = 225 → y = 15 m</div>", "Repare: o 64 estava somando do lado do y² e passou para o outro lado <b>subtraindo</b> (é a operação inversa, como nas equações). Resumo do escalador: <b>falta a hipotenusa → SOMA</b> dos quadrados; <b>falta um cateto → SUBTRAÇÃO</b> (quadrado da hipotenusa menos o quadrado do cateto conhecido).", "Atenção ao lugar da hipotenusa: ela fica <b>sozinha</b> de um lado do sinal de igual. O erro mais comum é somar 17² + 8² e achar um “cateto” maior que a hipotenusa — o que é impossível!"], "perguntas": [{"tag": "conc", "q": "Qual é a diferença entre calcular a hipotenusa e calcular um cateto? Explique.", "modelo": "Para a hipotenusa, eu SOMO os quadrados dos catetos e tiro a raiz. Para um cateto, eu SUBTRAIO: quadrado da hipotenusa menos o quadrado do cateto conhecido, e depois tiro a raiz.", "chk": ["Disse que para a hipotenusa se soma?", "Disse que para o cateto se subtrai (hipotenusa² − cateto²)?"]}, {"tag": "apl", "q": "A hipotenusa de um triângulo retângulo mede 13 cm e um cateto mede 5 cm. Calcule o outro cateto.", "modelo": "13² = y² + 5² → 169 = y² + 25 → y² = 169 − 25 = 144 → y = √144 = 12 cm.", "chk": ["Subtraí 169 − 25?", "Achei y² = 144 e y = 12 cm?"]}, {"tag": "apl", "q": "Para achar um cateto, um aluno fez: y² = 10² + 6² = 136. Sabendo que 10 é a hipotenusa, explique o erro e resolva do jeito certo.", "modelo": "Ele somou, mas para achar um cateto é preciso subtrair. Certo: y² = 10² − 6² = 100 − 36 = 64 → y = 8. (O cateto tem que ser menor que a hipotenusa.)", "chk": ["Expliquei que ele deveria subtrair?", "Achei y² = 64 e y = 8?"]}], "fix": [{"p": "Hipotenusa 25 e um cateto 7. O outro cateto mede:", "alts": ["24", "18", "32", "26"], "e": "y² = 625 − 49 = 576 → y = 24."}, {"p": "Hipotenusa 10 e um cateto 8. O outro cateto mede:", "alts": ["6", "2", "18", "36"], "e": "y² = 100 − 64 = 36 → y = 6."}, {"p": "Hipotenusa 26 e um cateto 10. A conta certa é:", "alts": ["y² = 26² − 10²", "y² = 26² + 10²", "y = 26 − 10", "y² = 10² − 26²"], "e": "Falta um cateto: quadrado da hipotenusa menos o quadrado do cateto conhecido."}, {"p": "Um cateto pode ser maior que a hipotenusa?", "alts": ["Não, a hipotenusa é sempre o maior lado", "Sim, sempre", "Só em triângulos grandes", "Só quando as medidas são decimais"], "e": "A hipotenusa é sempre o maior lado do triângulo retângulo."}]}, {"voo": "LANCE 06", "cap": "c3", "porto": "Cap. 23 · p. 156 e 158", "emoji": "✏️", "titulo": "Problemas: primeiro o esboço", "texto": ["Na prova, o triângulo quase nunca vem desenhado: ele vem escondido numa <b>história</b>. O livro dá a dica de ouro: <b>faça um esboço</b> (um desenho simples) da situação antes de calcular. E lembre: para usar o teorema, você precisa conhecer <b>duas medidas</b> do triângulo retângulo para achar a terceira.", "Exercício resolvido do livro: uma escada de <b>2,5 m</b> está encostada numa parede, com o pé a <b>1,5 m</b> da parede. A escada, a parede e o chão formam um triângulo retângulo: a <b>escada é a hipotenusa</b> e a distância até a parede é um cateto. A altura é o outro cateto:<div class='regra'>2,5² = h² + 1,5² → 6,25 = h² + 2,25 → h² = 4 → h = 2 m</div>", "Roteiro do escalador: (1) desenhe; (2) marque o ângulo reto; (3) descubra a hipotenusa (o lado inclinado, de frente para o ângulo reto); (4) veja se falta a hipotenusa (soma) ou um cateto (subtração); (5) responda com a <b>unidade</b> (m, cm, km).", "A <b>diagonal de um retângulo</b> também esconde triângulos retângulos: ela corta o retângulo em dois, e os lados do retângulo viram os catetos (no livro: retângulo de 18 cm por 24 cm, com a diagonal d)."], "perguntas": [{"tag": "conc", "q": "Por que o livro manda fazer um esboço antes de resolver um problema de Pitágoras?", "modelo": "Porque o desenho mostra onde está o triângulo retângulo, qual lado é a hipotenusa e quais medidas eu já conheço e qual falta. Assim fica mais fácil montar a conta certa.", "chk": ["Disse que o esboço ajuda a ver o triângulo / a hipotenusa?", "Disse que ajuda a ver o que já sei e o que falta?"]}, {"tag": "apl", "q": "Uma escada de 10 m está encostada num muro, com o pé a 6 m do muro. A que altura do muro a escada chega? Descreva o esboço e faça as contas.", "modelo": "Esboço: muro em pé, chão e escada inclinada formam um triângulo retângulo; a escada (10 m) é a hipotenusa e 6 m é um cateto. 10² = h² + 6² → 100 = h² + 36 → h² = 64 → h = 8 m.", "chk": ["Coloquei a escada como hipotenusa?", "Fiz 100 − 36 = 64?", "Respondi 8 m (com a unidade)?"]}, {"tag": "apl", "q": "Um portão retangular tem 1,2 m de altura e 1,6 m de largura. Quanto deve medir uma barra de reforço colocada na diagonal?", "modelo": "A barra é a hipotenusa. d² = 1,2² + 1,6² = 1,44 + 2,56 = 4 → d = √4 = 2 m.", "chk": ["Usei a diagonal como hipotenusa?", "Somei 1,44 + 2,56 = 4?", "Achei 2 m?"]}], "fix": [{"p": "Escada de 13 m com o pé a 5 m da parede. Até que altura ela chega?", "alts": ["12 m", "8 m", "18 m", "14 m"], "e": "h² = 169 − 25 = 144 → h = 12 m."}, {"p": "Num problema com uma rampa, a parte inclinada da rampa é:", "alts": ["a hipotenusa", "sempre um cateto", "o ângulo reto", "a base"], "e": "O lado inclinado fica de frente para o ângulo reto: é a hipotenusa."}, {"p": "Retângulo de 12 cm por 16 cm. A diagonal mede:", "alts": ["20 cm", "28 cm", "4 cm", "400 cm"], "e": "d² = 144 + 256 = 400 → d = 20 cm."}, {"p": "Uma pipa está presa por uma linha esticada de 50 m e está a 40 m de altura (desconsidere a altura da pessoa). Qual a distância, no chão, entre a pessoa e o ponto bem embaixo da pipa?", "alts": ["30 m", "10 m", "90 m", "64 m"], "e": "A linha é a hipotenusa: d² = 2 500 − 1 600 = 900 → d = 30 m."}]}, {"voo": "LANCE 07", "cap": "c3", "porto": "Cap. 23 · p. 150 e 159", "emoji": "🏠", "titulo": "Triângulo isósceles: achando a altura", "texto": ["Lembra das casas de colmo da abertura do capítulo, com a frente em forma de triângulo? O livro pergunta: conhecendo os lados de um <b>triângulo isósceles</b> (com dois lados iguais), dá para achar a <b>altura</b>? Dá — com Pitágoras!", "O segredo: a altura de um triângulo isósceles, traçada até a base, o <b>divide em dois triângulos retângulos iguais</b>. Em cada um deles, a hipotenusa é o lado igual do isósceles, um cateto é a <b>metade da base</b> e o outro cateto é a altura.", "Exercício resolvido do livro — frente de um chalé com base de 10 m e lados iguais de 13 m. Metade da base = 5 m:<div class='regra'>13² = h² + 5² → 169 = h² + 25 → h² = 144 → h = 12 m</div>", "<b>Pegadinha clássica:</b> esquecer de dividir a base por 2. Se usar 10 em vez de 5, a conta sai errada!"], "perguntas": [{"tag": "conc", "q": "Explique por que, para achar a altura de um triângulo isósceles, usamos a METADE da base.", "modelo": "Porque a altura divide o isósceles em dois triângulos retângulos iguais, e cada um deles fica com metade da base como cateto.", "chk": ["Disse que a altura divide em dois triângulos retângulos iguais?", "Disse que cada um fica com metade da base?"]}, {"tag": "apl", "q": "A frente de uma barraca é um triângulo isósceles com base de 12 dm e lados iguais de 10 dm. Calcule a altura da barraca.", "modelo": "Metade da base = 6 dm. 10² = h² + 6² → 100 = h² + 36 → h² = 64 → h = 8 dm.", "chk": ["Usei 6 (metade de 12)?", "Fiz 100 − 36 = 64 e achei 8 dm?"]}, {"tag": "apl", "q": "Invente um problema com um triângulo isósceles de base 16 m e lados iguais de 17 m e resolva.", "modelo": "Exemplo: “A frente de uma torre é um triângulo isósceles de base 16 m e lados de 17 m. Qual é a altura?” Metade da base = 8 m. 17² = h² + 8² → 289 = h² + 64 → h² = 225 → h = 15 m.", "chk": ["Meu problema tem base 16 e lados 17?", "Usei 8 (metade da base) e achei 15 m?"]}], "fix": [{"p": "Isósceles com base 18 e lados iguais de 15. A altura mede:", "alts": ["12", "6", "24", "9"], "e": "Metade da base = 9; h² = 225 − 81 = 144 → h = 12."}, {"p": "Ao traçar a altura de um isósceles até a base, formam-se:", "alts": ["dois triângulos retângulos iguais", "dois quadrados", "três triângulos", "um retângulo"], "e": "A altura corta o isósceles em dois triângulos retângulos congruentes."}, {"p": "Isósceles com base 24 e lados iguais de 13. A altura mede:", "alts": ["5", "12", "11", "1"], "e": "Metade da base = 12; h² = 169 − 144 = 25 → h = 5."}, {"p": "No triângulo retângulo formado dentro do isósceles, o cateto que fica na base mede:", "alts": ["metade da base", "a base inteira", "o dobro da base", "o mesmo que o lado igual"], "e": "A altura divide a base ao meio."}]}, {"voo": "LANCE 08", "cap": "c4", "porto": "Cap. 23 · p. 159, 162, 168 e 169", "emoji": "🧱", "titulo": "O esquadro dos pedreiros e os ternos pitagóricos", "texto": ["O teorema também funciona <b>ao contrário</b>, e os pedreiros usam isso! Para conferir se duas paredes estão a 90°, eles usam três madeiras de <b>60 cm, 80 cm e 100 cm</b>: 100² = 10 000 e 60² + 80² = 3 600 + 6 400 = 10 000. Se a madeira de 100 cm encaixa certinho entre as pontas das outras duas, o ângulo é reto.", "Por que 60, 80 e 100 funcionam? Porque são o trio 3, 4, 5 multiplicado por 20! O livro mostra que, <b>multiplicando ou dividindo 3, 4 e 5 pelo mesmo número</b>, o triângulo continua retângulo: 6, 8 e 10 (vezes 2) e 0,3; 0,4 e 0,5 (divididos por 10).", "Três números <b>naturais</b> que satisfazem o teorema se chamam <span class='destaque'>ternos pitagóricos</span>. O mais famoso é (3, 4, 5). Quando os três números não têm divisor comum (são primos entre si), o terno é <b>primitivo</b>: (6, 8, 10) é terno, mas não é primitivo.", "Alguns ternos que aparecem nos exercícios do livro: (5, 12, 13), (8, 15, 17), (7, 24, 25), (9, 40, 41) e (20, 21, 29). Reconhecer um terno economiza conta na prova!"], "perguntas": [{"tag": "conc", "q": "O que é um terno pitagórico? Dê um exemplo que NÃO seja 3, 4, 5 e mostre que ele funciona.", "modelo": "São três números naturais que satisfazem o teorema de Pitágoras (o quadrado do maior é igual à soma dos quadrados dos outros dois). Exemplo: 5, 12 e 13, porque 13² = 169 e 5² + 12² = 25 + 144 = 169.", "chk": ["Disse que são três números naturais que satisfazem o teorema?", "Dei um exemplo certo, diferente de 3, 4, 5, com a conta?"]}, {"tag": "apl", "q": "Multiplique o trio 3, 4, 5 por 3 e confira, com contas, que o novo trio também forma triângulo retângulo.", "modelo": "9, 12 e 15. 15² = 225; 9² + 12² = 81 + 144 = 225. Deu igual.", "chk": ["Cheguei a 9, 12 e 15?", "Conferi que 225 = 81 + 144?"]}, {"tag": "apl", "q": "Um carpinteiro quer conferir um canto de 90° com ripas de 30 cm e 40 cm. Quanto deve medir a terceira ripa? Explique.", "modelo": "50 cm, porque 30, 40 e 50 é o trio 3, 4, 5 vezes 10: 50² = 2 500 = 900 + 1 600.", "chk": ["Respondi 50 cm?", "Mostrei a conta ou a ligação com 3, 4, 5?"]}], "fix": [{"p": "Qual destes é um terno pitagórico?", "alts": ["(12, 16, 20)", "(2, 3, 4)", "(4, 5, 6)", "(10, 11, 12)"], "e": "20² = 400 = 144 + 256 (é 3, 4, 5 vezes 4)."}, {"p": "O trio (6, 8, 10) é:", "alts": ["terno pitagórico, mas não primitivo", "terno primitivo", "não é terno pitagórico", "terno que só vale para decimais"], "e": "Satisfaz o teorema, mas 6, 8 e 10 são todos divisíveis por 2."}, {"p": "Multiplicando 5, 12 e 13 por 2, obtemos:", "alts": ["10, 24 e 26, que também formam triângulo retângulo", "10, 24 e 26, que não formam triângulo retângulo", "7, 14 e 15", "25, 144 e 169"], "e": "Múltiplos de um terno continuam satisfazendo o teorema: 676 = 100 + 576."}, {"p": "Com madeiras de 60 cm e 80 cm, a terceira deve medir, para o canto ficar reto:", "alts": ["100 cm", "140 cm", "120 cm", "20 cm"], "e": "60, 80, 100 = 3, 4, 5 vezes 20."}]}, {"voo": "LANCE 09", "cap": "c4", "porto": "Cap. 23 · p. 160-161 e 166-167", "emoji": "🚡", "titulo": "O triângulo escondido: postes, torres e caminhos", "texto": ["Alguns problemas pedem mais esperteza para montar o triângulo. Exemplo: um fio esticado entre os topos de dois postes de alturas diferentes. O fio é a hipotenusa; um cateto é a <b>distância entre os postes</b>; o outro é a <b>diferença entre as alturas</b>.", "Veja: postes de 4 m e 10 m, a 8 m um do outro. Diferença de altura: 10 − 4 = 6 m.<div class='regra'>f² = 8² + 6² → f² = 64 + 36 = 100 → f = 10 m</div>", "Outro tipo: caminhos em ziguezague. Se uma embarcação vai para o norte, depois para o oeste e depois para o norte de novo, <b>junte os trechos que vão na mesma direção</b> (norte com norte) antes de usar Pitágoras. A distância em linha reta entre a partida e a chegada é a hipotenusa.", "Figuras como a <b>estrutura de uma ponte</b> ou o <b>corte de uma barragem</b> (trapézios) se dividem em retângulo + triângulos retângulos: aplique o teorema em cada triângulo e some as partes."], "perguntas": [{"tag": "conc", "q": "Num problema com dois postes de alturas diferentes, como achamos os catetos do triângulo? Explique.", "modelo": "Um cateto é a distância entre os postes (no chão) e o outro é a diferença entre as alturas (maior − menor). O fio esticado entre os topos é a hipotenusa.", "chk": ["Disse que um cateto é a distância entre os postes?", "Disse que o outro é a DIFERENÇA das alturas?"]}, {"tag": "apl", "q": "Uma tirolesa liga o topo de uma torre de 30 m ao topo de outra de 14 m. As torres estão a 30 m uma da outra. Qual é o comprimento do cabo esticado?", "modelo": "Diferença das alturas: 30 − 14 = 16 m. c² = 30² + 16² = 900 + 256 = 1 156 → c = √1 156 = 34 m.", "chk": ["Usei 16 m (diferença das alturas)?", "Fiz 900 + 256 = 1 156?", "Achei 34 m?"]}, {"tag": "apl", "q": "Um barco navega 2 km para o norte, depois 8 km para o leste e depois mais 4 km para o norte. Qual é a distância em linha reta entre a partida e a chegada?", "modelo": "Norte no total: 2 + 4 = 6 km; leste: 8 km. d² = 6² + 8² = 36 + 64 = 100 → d = 10 km.", "chk": ["Juntei os trechos para o norte (6 km)?", "Fiz 36 + 64 = 100 e achei 10 km?"]}], "fix": [{"p": "Postes de 3 m e 8 m, a 12 m um do outro. O fio esticado entre os topos mede:", "alts": ["13 m", "15 m", "12 m", "17 m"], "e": "Diferença 5 m: f² = 144 + 25 = 169 → f = 13 m."}, {"p": "Nesse tipo de problema, um dos catetos é:", "alts": ["a diferença entre as alturas dos postes", "a soma das alturas", "a altura do poste maior", "o comprimento do fio"], "e": "O degrau entre os topos é maior − menor."}, {"p": "Uma pessoa anda 5 km para o sul e depois 12 km para o oeste. A que distância está do ponto de partida?", "alts": ["13 km", "17 km", "7 km", "60 km"], "e": "d² = 25 + 144 = 169 → d = 13 km."}, {"p": "Uma ciclista anda 3 km para leste, 8 km para o norte e mais 3 km para leste. A distância em linha reta do início ao fim é:", "alts": ["10 km", "14 km", "8 km", "100 km"], "e": "Leste 3 + 3 = 6 km; d² = 36 + 64 = 100 → d = 10 km."}]}];
+var rndF=mulberry32(14);
+BLOCOS.forEach(function(b){ b.fix.forEach(function(f){ f.ordem=embaralhar(f.alts.map(function(t,k){return {id:k,t:t};}),rndF); }); });
+var CHAVE=KIT+'_leitura_v1';
+var estado=lerJSON(CHAVE)||{blocos:{}};
+function estBloco(i){ if(!estado.blocos[i]) estado.blocos[i]={aberto:i===0,conferido:false,perguntas:{},fix:{resp:{},tentativas:0,aprovado:false,melhor:0}}; if(!estado.blocos[i].fix) estado.blocos[i].fix={resp:{},tentativas:0,aprovado:false,melhor:0}; return estado.blocos[i]; }
+function estPerg(i,j){ var b=estBloco(i); if(!b.perguntas[j]) b.perguntas[j]={resp:'',warned:false,red:false,tentou:'',chk:{}}; return b.perguntas[j]; }
+function vooOk(i){ var b=estBloco(i); return b.conferido && b.fix.aprovado; }
+function calcProgresso(){
+  var conf=0, chkPend=0, fixOk=0, comp=0;
+  BLOCOS.forEach(function(bl,i){ var b=estBloco(i); if(b.conferido){ conf++; bl.perguntas.forEach(function(p,j){ var ep=estPerg(i,j); p.chk.forEach(function(x,k){ if(!ep.chk[k]) chkPend++; }); }); } if(b.fix.aprovado) fixOk++; if(vooOk(i)) comp++; });
+  estado.progresso={conferidos:conf,fixAprovadas:fixOk,completos:comp,total:BLOCOS.length,chkPendentes:chkPend};
+  if(comp===BLOCOS.length && chkPend===0 && !estado.concluido){ estado.concluido=true; estado.concluidoEm=new Date().toISOString(); }
+  return estado.progresso;
+}
+function salvar(){ calcProgresso(); gravarJSON(CHAVE,estado); carimbo(); atualizarTrilhaFim(); atualizarMapa(); }
+function atualizarTrilhaFim(){
+  var p=estado.progresso||calcProgresso(); var box=document.getElementById('trilha-fim'); var h3=box.querySelector('h3'); var txt=document.getElementById('trilha-fim-txt'); var btn=document.getElementById('btn-prox');
+  if(estado.concluido||trilhaLiberada()){ h3.textContent='✅ Leitura concluída — Quiz destravado!'; txt.textContent=estado.concluido?'Você completou os 9 lances. Agora faça a Checagem do Equipamento (Quiz).':'Trilha liberada pelos pais.'; btn.classList.remove('off'); }
+  else { h3.textContent='🔒 Próxima etapa: Quiz'; var f=p.total-p.completos; txt.textContent= f>0 ? 'O Quiz destrava quando você completar os '+p.total+' lances (faltam '+f+').' : 'Falta responder a autoavaliação Sim/Não de '+p.chkPendentes+' ponto(s).'; btn.classList.add('off'); }
+  marcarNav();
+}
+function atualizarMapa(){
+  var p=estado.progresso||calcProgresso(); var m=document.getElementById('mapa'); var h='';
+  BLOCOS.forEach(function(bl,i){ var b=estBloco(i); var cls=vooOk(i)?'ok':(b.aberto?'atual':'tr'); h+='<a class="'+cls+'" href="#bloco'+i+'" onclick="irBloco('+i+');return false;">'+(vooOk(i)?'✅ ':b.aberto?'🧗 ':'🔒 ')+bl.voo+'</a>'; });
+  m.innerHTML=h; document.getElementById('prog-barra').style.width=(p.completos/p.total*100)+'%';
+  document.getElementById('prog-txt').textContent=p.completos+' de '+p.total+' lances completos';
+}
+/* ====== ANTICÓPIA (motor validado nos kits anteriores) ====== */
+function normPal(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/<[^>]*>/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean); }
+function maiorRun(aw,bw){ var bStr=' '+bw.join(' ')+' ', best=0; for(var i=0;i<aw.length;i++){ for(var len=aw.length-i; len>0; len--){ var sub=aw.slice(i,i+len).join(' '); if(bStr.indexOf(' '+sub+' ')>=0){ if(len>best)best=len; break; } } } return best; }
+function cobertoPorRuns(aw,bw,minRun){ var bStr=' '+bw.join(' ')+' ', cov=new Array(aw.length).fill(false); for(var i=0;i<aw.length;i++){ for(var len=aw.length-i; len>=minRun; len--){ var sub=aw.slice(i,i+len).join(' '); if(bStr.indexOf(' '+sub+' ')>=0){ for(var k=i;k<i+len;k++)cov[k]=true; break; } } } return cov.filter(Boolean).length; }
+function ehCopia(resp, textoBloco, pergunta){
+  var a=normPal(resp), src=normPal(textoBloco), q=normPal(pergunta); if(a.length<5) return false;
+  var qStr=' '+q.join(' ')+' ', keep=new Array(a.length).fill(true);
+  for(var i=0;i<a.length;i++){ for(var len=a.length-i; len>=4; len--){ var sub=a.slice(i,i+len).join(' '); if(qStr.indexOf(' '+sub+' ')>=0){ for(var k=i;k<i+len;k++)keep[k]=false; break; } } }
+  var af=a.filter(function(w,idx){return keep[idx];}); if(af.length<5) return false;
+  var run=maiorRun(af,src); var cov=cobertoPorRuns(af,src,5); return run>=8 || (cov/af.length)>0.6;
+}
+function textoPlano(bl){ return bl.texto.join(' '); }
+function irBloco(i){ var el=document.getElementById('bloco'+i); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function render(){
+  var cont=document.getElementById('blocos'); var html='';
+  BLOCOS.forEach(function(bl,i){
+    var b=estBloco(i);
+    html+='<div class="bloco '+bl.cap+(b.aberto?'':' travado')+'" id="bloco'+i+'"><div class="bloco-cab"><div class="num">'+bl.voo+'</div><div><div class="porto">'+bl.porto+'</div><h3>'+bl.emoji+' '+bl.titulo+'</h3></div></div>';
+    if(!b.aberto){ html+='<div class="cadeado">🔒 Lance fechado: ele abre quando você completar o lance anterior (respostas conferidas + fixação com 70%).</div></div>'; return; }
+    html+='<div class="bloco-corpo"><div class="texto">';
+    bl.texto.forEach(function(p){ html+='<p>'+p+'</p>'; });
+    html+='</div>';
+    bl.perguntas.forEach(function(p,j){ var ep=estPerg(i,j);
+      html+='<div class="perg'+(ep.red?' red':'')+'" id="perg'+i+'_'+j+'"><span class="tag '+p.tag+'">'+(p.tag==='conc'?'Conceito':'Aplicação')+'</span><label for="ta'+i+'_'+j+'">'+(j+1)+'. '+p.q+'</label>';
+      html+='<textarea id="ta'+i+'_'+j+'" oninput="digitou('+i+','+j+')" placeholder="Escreva aqui com as suas palavras (e as contas)...">'+esc(ep.resp)+'</textarea><div class="aviso" id="av'+i+'_'+j+'"></div>';
+      html+='<div class="modelo" id="mod'+i+'_'+j+'"><span class="lab">Resposta-modelo</span><p>'+p.modelo+'</p><div class="chk" id="chk'+i+'_'+j+'"></div></div></div>';
+    });
+    html+='<button class="conferir" id="conf'+i+'" onclick="conferir('+i+')">✔️ Conferir este lance</button><div class="status-bloco" id="st'+i+'"></div>';
+    html+='<div class="fixacao" id="fx'+i+'" style="display:none"></div><div class="prox" id="px'+i+'"></div></div></div>';
+  });
+  cont.innerHTML=html;
+  BLOCOS.forEach(function(bl,i){ var b=estBloco(i); if(b.aberto&&b.conferido){ mostrarConferido(i); renderFix(i); } atualizarBotao(i); });
+  atualizarRelatorio(); atualizarTrilhaFim(); atualizarMapa();
+}
+function digitou(i,j){ var ep=estPerg(i,j); ep.resp=document.getElementById('ta'+i+'_'+j).value;
+  if(ep.red){ var bl=BLOCOS[i]; if(!ehCopia(ep.resp,textoPlano(bl),bl.perguntas[j].q)){ ep.red=false; var pd=document.getElementById('perg'+i+'_'+j); if(pd) pd.classList.remove('red'); var av=document.getElementById('av'+i+'_'+j); if(av){av.className='aviso'; av.textContent='';} } }
+  atualizarBotao(i); salvar(); atualizarRelatorio(); }
+function atualizarBotao(i){ var b=estBloco(i); if(!b.aberto) return; var btn=document.getElementById('conf'+i); if(!btn) return; if(b.conferido){ btn.textContent='✔️ Lance conferido'; btn.disabled=true; return; } var todas=true; BLOCOS[i].perguntas.forEach(function(p,j){ var v=(document.getElementById('ta'+i+'_'+j)||{}).value||''; if(v.trim().length<3) todas=false; }); btn.disabled=!todas; btn.textContent=todas?'✔️ Conferir este lance':'✍️ Responda as 3 perguntas para conferir'; }
+function conferir(i){
+  var bl=BLOCOS[i], b=estBloco(i), bloqueado=false;
+  bl.perguntas.forEach(function(p,j){ var ep=estPerg(i,j); ep.resp=document.getElementById('ta'+i+'_'+j).value; var av=document.getElementById('av'+i+'_'+j);
+    if(ehCopia(ep.resp,textoPlano(bl),p.q)){
+      if(!ep.warned || ep.resp===ep.tentou){ if(!ep.warned){ ep.warned=true; ep.tentou=ep.resp; } av.className='aviso amarelo'; av.innerHTML='✋ Boa parte da sua resposta está igual ao texto. Tente <b>reescrever com as suas palavras</b> — explique como se fosse para um amigo, sem olhar o texto. Pode ficar mais curto e simples: o que vale é ser <b>SEU</b>.'; bloqueado=true; }
+      else { ep.red=true; av.className='aviso vermelho'; av.innerHTML='🔴 Esta resposta continua muito parecida com o texto. Foi aceita, mas ficou marcada para revisar. Se reescrever com as suas palavras, a marca some.'; document.getElementById('perg'+i+'_'+j).classList.add('red'); }
+    } else { ep.red=false; av.className='aviso'; av.textContent=''; document.getElementById('perg'+i+'_'+j).classList.remove('red'); }
+  });
+  salvar();
+  if(bloqueado){ document.getElementById('st'+i).innerHTML='<span style="color:var(--amarelo)">✍️ Reescreva as respostas marcadas em amarelo (mude o que escreveu) e clique em Conferir de novo.</span>'; return; }
+  b.conferido=true; salvar(); render(); var fx=document.getElementById('fx'+i); if(fx) fx.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function mostrarConferido(i){
+  var bl=BLOCOS[i];
+  bl.perguntas.forEach(function(p,j){ var ep=estPerg(i,j); document.getElementById('mod'+i+'_'+j).classList.add('show');
+    if(ep.red){ document.getElementById('perg'+i+'_'+j).classList.add('red'); var av=document.getElementById('av'+i+'_'+j); av.className='aviso vermelho'; av.innerHTML='🔴 Resposta marcada para revisar (muito parecida com o texto). Reescreva com as suas palavras para tirar a marca.'; }
+    var h='<b style="font-size:.8rem;color:#8fe0b4">Confira você: a sua resposta…</b>';
+    p.chk.forEach(function(pt,k){ var v=ep.chk[k]||''; h+='<div class="item"><span>'+pt+'</span><span class="simnao"><button class="sim'+(v==='sim'?' ativo':'')+'" onclick="marcarChk('+i+','+j+','+k+',\'sim\')">Sim</button><button class="nao'+(v==='nao'?' ativo':'')+'" onclick="marcarChk('+i+','+j+','+k+',\'nao\')">Não</button></span></div>'; });
+    document.getElementById('chk'+i+'_'+j).innerHTML=h; });
+  var btn=document.getElementById('conf'+i); btn.textContent='✔️ Lance conferido'; btn.disabled=true; atualizarStatusBloco(i);
+}
+function marcarChk(i,j,k,v){ estPerg(i,j).chk[k]=v; salvar(); mostrarConferido(i); atualizarRelatorio(); }
+function statusPergunta(i,j){ var ep=estPerg(i,j), p=BLOCOS[i].perguntas[j]; if(ep.red) return 'revisar'; var nao=false,todas=true; p.chk.forEach(function(x,k){ if(ep.chk[k]==='nao') nao=true; if(!ep.chk[k]) todas=false; }); if(nao) return 'revisar'; if(!todas) return 'pendente'; return 'ok'; }
+function atualizarStatusBloco(i){ var st=document.getElementById('st'+i); if(!st) return; var rev=false,pend=false; BLOCOS[i].perguntas.forEach(function(p,j){ var s=statusPergunta(i,j); if(s==='revisar')rev=true; if(s==='pendente')pend=true; });
+  st.innerHTML= rev?'<span style="color:#ffb3b3">🔁 Este lance tem pontos para revisar (lista no fim da página).</span>' : pend?'<span style="color:var(--amarelo)">📝 Responda a autoavaliação (Sim/Não) de cada pergunta.</span>' : '<span style="color:#8fe0b4">✅ Respostas conferidas e autoavaliadas!</span>'; }
+/* ====== FIXAÇÃO (Receita D: precisa de 70% para liberar o próximo lance) ====== */
+function renderFix(i){
+  var bl=BLOCOS[i], b=estBloco(i), fx=document.getElementById('fx'+i); fx.style.display='block'; var F=b.fix; var corrigido=F.corrigido||F.aprovado;
+  var h='<h4>🎯 Fixação do '+bl.voo+'</h4><div class="sub">4 contas rápidas. Precisa acertar pelo menos 70% (3 de 4) para liberar o próximo lance.'+(F.tentativas?' · Tentativas: '+F.tentativas:'')+'</div>';
+  bl.fix.forEach(function(f,k){ h+='<div class="fq"><div class="p">'+(k+1)+') '+f.p+'</div>';
+    f.ordem.forEach(function(a,n){ var sel=F.resp[k]===a.id; var cls=sel?'sel':''; if(corrigido){ if(a.id===0) cls='certa'; else if(sel) cls='errada'; }
+      h+='<label class="'+cls+'"><input type="radio" name="f'+i+'_'+k+'" '+(sel?'checked':'')+' '+(corrigido?'disabled':'')+' onchange="marcaFix('+i+','+k+','+a.id+')"> <b>'+'abcd'[n]+')</b> '+a.t+'</label>'; });
+    h+='<div class="exp'+(corrigido?' show':'')+'">💡 '+f.e+'</div></div>'; });
+  if(F.aprovado){ h+='<div class="res-fix" style="color:var(--verde)">✅ Fixação aprovada ('+F.melhor+' de 4). Corda liberada para o próximo lance!</div>'; }
+  else if(F.corrigido){ h+='<div class="res-fix" style="color:#ffb3b3">Você acertou '+F.ultimo+' de 4 — precisa de 3. Releia as dicas e refaça.</div><button class="btn-fix" onclick="refazerFix('+i+')">🔁 Refazer os exercícios deste lance</button>'; }
+  else { var n=Object.keys(F.resp).length; h+='<button class="btn-fix" id="bfx'+i+'" '+(n<4?'disabled':'')+' onclick="corrigirFix('+i+')">'+(n<4?'Responda as 4 ('+n+' de 4)':'🧗 Verificar fixação')+'</button>'; }
+  fx.innerHTML=h;
+  var px=document.getElementById('px'+i); if(px) px.innerHTML=(vooOk(i)&&i<BLOCOS.length-1)?'<a href="#bloco'+(i+1)+'" onclick="irBloco('+(i+1)+');return false;">➡️ Subir para o '+BLOCOS[i+1].voo+'</a>':'';
+}
+function marcaFix(i,k,id){ var F=estBloco(i).fix; if(F.corrigido||F.aprovado) return; F.resp[k]=id; salvar(); renderFix(i); }
+function corrigirFix(i){ var bl=BLOCOS[i], b=estBloco(i), F=b.fix; if(Object.keys(F.resp).length<4) return; var ac=0; bl.fix.forEach(function(f,k){ if(F.resp[k]===0) ac++; }); F.tentativas=(F.tentativas||0)+1; F.ultimo=ac; F.corrigido=true; if(ac>(F.melhor||0)) F.melhor=ac;
+  if(ac>=3){ F.aprovado=true; if(i<BLOCOS.length-1) estBloco(i+1).aberto=true; salvar(); render(); var fx=document.getElementById('fx'+i); if(fx) fx.scrollIntoView({behavior:'smooth',block:'center'}); }
+  else { salvar(); renderFix(i); } atualizarRelatorio(); }
+function refazerFix(i){ var F=estBloco(i).fix; F.resp={}; F.corrigido=false; salvar(); renderFix(i); }
+function atualizarRelatorio(){
+  var lista=[], conf=0, red=0, nao=0, fixTxt=[];
+  BLOCOS.forEach(function(bl,i){ var b=estBloco(i); if(b.fix.tentativas) fixTxt.push(bl.voo+': '+(b.fix.aprovado?'aprovado':'não aprovado')+' ('+b.fix.melhor+'/4, '+b.fix.tentativas+' tentativa(s))'); if(!b.conferido) return; conf++;
+    bl.perguntas.forEach(function(p,j){ var ep=estPerg(i,j); if(ep.red){ red++; lista.push(bl.voo+' ('+bl.titulo+'): pergunta '+(j+1)+' — resposta muito parecida com o texto.'); } p.chk.forEach(function(pt,k){ if(ep.chk[k]==='nao'){ nao++; lista.push(bl.voo+' ('+bl.titulo+'): revisar — "'+pt+'"'); } }); }); });
+  var rev=document.getElementById('revisar'); if(lista.length){ rev.style.display='block'; document.getElementById('revisar-lista').innerHTML=lista.map(function(x){return '<li>'+x+'</li>';}).join(''); } else rev.style.display='none';
+  document.getElementById('rel-conteudo').innerHTML='<b>Lances conferidos:</b> '+conf+' de '+BLOCOS.length+'.<br><b>Respostas marcadas em vermelho (parecidas com o texto):</b> '+red+'.<br><b>Pontos “Não” na autoavaliação:</b> '+nao+'.<br><b>Fixação:</b> '+(fixTxt.length?fixTxt.join(' · '):'ainda não feita.')+'<br>'+(lista.length?'<span style="color:#ffb3b3">Há '+lista.length+' ponto(s) para revisar (lista acima).</span>':'<span style="color:#8fe0b4">Sem pontos pendentes para revisar. 👏</span>');
+}
+function exportar(){ baixarJSON(estado,'m1-leitura-guiada_escalada-ao-cume.json'); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var novo=JSON.parse(r.result); if(!novo.blocos) throw 1; estado=novo; salvar(); render(); mostrarModal('✅ Progresso importado!',false); }catch(e){ mostrarModal('❌ Arquivo inválido.',false); } }; r.readAsText(f); }
+function pedirZerar(){ mostrarModal('Tem certeza que quer apagar TODO o progresso desta leitura? (Se ela já foi concluída, o Quiz continua destravado.)',true,function(){ var c=estado.concluido, ce=estado.concluidoEm; estado={blocos:{}}; if(c){ estado.concluido=true; estado.concluidoEm=ce; } salvar(); render(); }); }
+render();
+</script>
+</body>
+</html>

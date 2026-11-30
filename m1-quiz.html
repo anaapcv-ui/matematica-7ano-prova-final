@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz · M1 Pitágoras · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+.codigo{display:none;position:sticky;top:0;z-index:20;text-align:center;border-radius:0 0 14px 14px;padding:10px;margin:-16px 0 12px;font-weight:bold}
+.codigo.show{display:block}
+.codigo .cod{font-family:Consolas,monospace;font-size:1.6rem;letter-spacing:3px}
+.progresso{background:#101b28;border:1px solid var(--borda);border-radius:10px;height:14px;overflow:hidden;margin:8px 0 2px}
+.progresso div{height:100%;width:0;transition:width .3s}
+#cont{font-size:.85rem;color:var(--cinza)}
+.q{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .num{font-size:.78rem;color:var(--cinza);margin-top:4px}
+.q h3{font-size:1.04rem;margin:4px 0 10px;font-family:'Segoe UI',sans-serif;font-weight:600;line-height:1.5}
+.tipo{font-size:.7rem;border-radius:20px;padding:2px 9px;font-weight:bold;text-transform:uppercase}
+.tipo.mc{background:#1e4f8a;color:#d7e9ff}.tipo.som{background:#7a5a00;color:#ffe9a6}.tipo.rom{background:#5a2a8a;color:#ecdcff}.tipo.dis{background:#1f6b45;color:#c9f7df}
+.capq{font-size:.72rem;color:var(--cinza);border:1px solid var(--borda2);border-radius:20px;padding:1px 8px}
+.alt{display:block;border:1px solid var(--borda2);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;background:#101b28}
+.alt.sel{border-color:var(--amarelo);background:#1e2a1a}
+.alt.certa{background:#0f3a24;border:2px solid var(--verde)}
+.alt.errada{background:#1d242d;color:#aeb8c4;border-color:#3a4552}
+.alt.marcada{background:#2b2f36;color:#c7ced6;border:2px dashed #8a95a3}
+.alt .exp{font-size:.86rem;margin-top:5px;color:#b8c4cf}
+.alt.certa .exp{color:#b9f5d4}
+.afirm{border-left:3px solid var(--borda2);padding:6px 10px;margin:6px 0;background:#101b28;border-radius:0 8px 8px 0}
+.afirm.ok{border-left-color:var(--verde)}.afirm.no{border-left-color:#7a8592}
+.afirm .exp{font-size:.86rem;color:#b8c4cf;margin-top:4px}
+.soma{margin-top:10px}
+.soma input{width:90px;padding:7px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem}
+.ok-t{color:var(--verde);font-weight:bold}.no-t{color:#c7ced6}
+textarea{width:100%;min-height:120px;background:#0b1520;color:var(--texto);border:1px solid var(--borda2);border-radius:10px;padding:10px;font-family:inherit;font-size:1rem}
+.modelo-d{margin-top:10px;background:#0f2a1e;border:1px solid #2c7a52;border-radius:10px;padding:10px;font-size:.93rem}
+.enviar{display:block;width:100%;margin:18px 0;border:none;border-radius:12px;padding:14px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.enviar:disabled{background:#2b3846!important;color:#7f8fa1!important;cursor:not-allowed}
+.gab{display:none;background:var(--bg2);border:2px dashed var(--amarelo);border-radius:14px;padding:14px;margin:14px 0}
+.gab.show{display:block}
+.gab input{padding:9px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem;width:170px;text-transform:uppercase;margin:8px 6px 0 0}
+.gab button{background:var(--amarelo);color:#2a1d00;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.gab .msg{margin-top:8px}
+.fim{background:#0f2a1e;border:1px solid var(--verde);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.fim a{color:var(--amarelo);font-weight:bold}
+
+header{background:linear-gradient(120deg,#0b3a5a,#155e86 50%,#0e2a3d);border-bottom:4px solid var(--ceu)}
+.codigo{background:var(--ceu);color:#06223a}
+.progresso div{background:linear-gradient(90deg,var(--ceu),var(--amarelo))}
+.enviar{background:var(--ceu);color:#06223a}
+</style>
+</head>
+<body>
+<header><div class="selo">Escalada ao Cume · Prova Final · Matemática 7º ano · Colégio Coração Feliz</div><h1>🎯 Quiz — Checagem do Equipamento</h1><p>Acampamento 1 · Teorema de Pitágoras · 15 questões objetivas · Código MED · Gabarito comentado</p></header><div class="pista"></div><div class="wrap"><nav class="barra-nav" id="nav"><a href="m1-leitura-guiada.html">📖 Leitura Guiada</a><a class="on" href="m1-quiz.html">🎯 Quiz</a><a href="m1-resumo.html" data-etapa="resumo" data-txt="🗺️ Resumo">🗺️ Resumo</a><a href="m1-simulado.html" data-etapa="simulado" data-txt="📝 Simulado">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+  <div class="codigo" id="codigo"><div>🔑 Seu código de liberação (anote e mostre aos pais)</div><div class="cod" id="cod"></div></div>
+  <div class="intro"><h2>🎒 Antes de subir, confira o equipamento!</h2><p>Teste agora o que você aprendeu na Leitura Guiada, enquanto está fresco. São <b>15 questões</b>, todas obrigatórias. <b>Faça as contas no caderno.</b> Depois de enviar, as respostas <b>travam</b> e aparece o código <b>MED</b> no topo. Enviar o Quiz destrava o <b>🗺️ Resumo</b>.</p></div><div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+  <div class="progresso"><div id="barra"></div></div><div id="cont"></div>
+  <div id="questoes"></div>
+  <button class="enviar" id="btn-enviar" onclick="enviar()" disabled>📨 Enviar (responda todas)</button>
+  <div class="gab" id="gab"><b>🔑 Gabarito comentado:</b> digite o código que apareceu no topo (ou o código da família).<br><input id="gab-in" placeholder='MED-XX-YY'><button onclick="abrirGab()">Ver gabarito</button><div class="msg" id="gab-msg"></div></div>
+  <div class="fim" id="fim" style="display:none">✅ Equipamento conferido! O <a href="m1-resumo.html">🗺️ Resumo (Caderno de Rota)</a> foi destravado. Use-o para fechar as dúvidas que o Quiz mostrou.</div>
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div><div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m1';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m1-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m1-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m1-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m1-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var ETAPA='quiz', PREF='MED', NOME_ARQ='m1-quiz_escalada-ao-cume.json';
+var Q=[{"tipo": "mc", "cap": "Lados", "p": "Um triângulo retângulo tem lados de 20 cm, 21 cm e 29 cm. Qual é a hipotenusa?", "alts": [{"t": "29 cm", "e": "A hipotenusa é sempre o maior lado (o que fica de frente para o ângulo reto)."}, {"t": "20 cm", "e": "20 cm é o menor lado: é um cateto."}, {"t": "21 cm", "e": "21 cm é um cateto."}, {"t": "41 cm", "e": "41 = 20 + 21; a hipotenusa não é a soma dos catetos."}]}, {"tipo": "mc", "cap": "Lados", "p": "Em um triângulo retângulo, os catetos são:", "alts": [{"t": "os dois lados que formam o ângulo reto", "e": "É a definição do livro: catetos são os lados que formam o ângulo reto."}, {"t": "o maior e o menor lado do triângulo", "e": "O maior lado é a hipotenusa, não um cateto."}, {"t": "o lado oposto ao ângulo reto e a base", "e": "O lado oposto ao ângulo reto é a hipotenusa."}, {"t": "os dois lados de mesma medida", "e": "Catetos podem ter medidas diferentes (ex.: 3 e 4)."}]}, {"tipo": "mc", "cap": "Hipotenusa", "p": "Os catetos de um triângulo retângulo medem 6 cm e 8 cm. A hipotenusa mede:", "alts": [{"t": "10 cm", "e": "x² = 36 + 64 = 100 → x = 10 cm."}, {"t": "14 cm", "e": "14 = 6 + 8: a hipotenusa não é a soma dos catetos."}, {"t": "48 cm", "e": "48 = 6 · 8: não se multiplicam os catetos."}, {"t": "100 cm", "e": "100 é x²; faltou tirar a raiz quadrada."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Uma rampa tem 24 m de comprimento no chão e 7 m de altura. Quanto mede a parte inclinada da rampa?", "alts": [{"t": "25 m", "e": "x² = 24² + 7² = 576 + 49 = 625 → x = 25 m."}, {"t": "31 m", "e": "31 = 24 + 7: não se somam as medidas direto."}, {"t": "17 m", "e": "17 = 24 − 7: a parte inclinada é a hipotenusa (soma dos quadrados)."}, {"t": "625 m", "e": "625 é o quadrado da medida; faltou a raiz."}]}, {"tipo": "mc", "cap": "Cateto", "p": "A hipotenusa de um triângulo retângulo mede 15 cm e um cateto mede 9 cm. O outro cateto mede:", "alts": [{"t": "12 cm", "e": "y² = 225 − 81 = 144 → y = 12 cm."}, {"t": "6 cm", "e": "6 = 15 − 9: é preciso subtrair os QUADRADOS."}, {"t": "24 cm", "e": "24 = 15 + 9; um cateto não pode ser maior que a hipotenusa."}, {"t": "144 cm", "e": "144 é y²; faltou tirar a raiz."}]}, {"tipo": "mc", "cap": "É retângulo?", "p": "Qual trio de medidas NÃO forma um triângulo retângulo?", "alts": [{"t": "4, 6 e 8", "e": "8² = 64, mas 4² + 6² = 16 + 36 = 52. Como 64 ≠ 52, não é retângulo."}, {"t": "6, 8 e 10", "e": "100 = 36 + 64: forma triângulo retângulo."}, {"t": "5, 12 e 13", "e": "169 = 25 + 144: forma triângulo retângulo."}, {"t": "9, 12 e 15", "e": "225 = 81 + 144: forma triângulo retângulo."}]}, {"tipo": "mc", "cap": "Raiz quadrada", "p": "Resolvendo x² = 81 + 144, o valor de x é:", "alts": [{"t": "15", "e": "x² = 225 → x = √225 = 15."}, {"t": "225", "e": "225 é x², não x."}, {"t": "21", "e": "21 = 9 + 12; não se somam as raízes assim."}, {"t": "112,5", "e": "112,5 = 225 ÷ 2; raiz quadrada não é dividir por 2."}]}, {"tipo": "mc", "cap": "Problemas", "p": "A tela retangular de um computador tem 48 cm de largura e 36 cm de altura. Quanto mede a diagonal?", "alts": [{"t": "60 cm", "e": "d² = 2 304 + 1 296 = 3 600 → d = 60 cm."}, {"t": "84 cm", "e": "84 = 48 + 36: a diagonal não é a soma dos lados."}, {"t": "12 cm", "e": "12 = 48 − 36: a diagonal é a hipotenusa, com soma dos quadrados."}, {"t": "3 600 cm", "e": "3 600 é d²; faltou a raiz."}]}, {"tipo": "mc", "cap": "Isósceles", "p": "A frente de uma casa é um triângulo isósceles com base de 14 m e lados iguais de 25 m. A altura dessa frente mede:", "alts": [{"t": "24 m", "e": "Metade da base = 7 m; h² = 625 − 49 = 576 → h = 24 m."}, {"t": "18 m", "e": "18 = 25 − 7: é preciso subtrair os quadrados."}, {"t": "√429 m", "e": "Usou a base inteira (625 − 196); deve ser a metade da base."}, {"t": "32 m", "e": "32 = 25 + 7; a altura é um cateto, menor que 25."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Dois postes de 7 m e 13 m estão a 8 m um do outro. Um fio esticado liga os topos. O fio mede:", "alts": [{"t": "10 m", "e": "Diferença das alturas = 6 m; f² = 64 + 36 = 100 → f = 10 m."}, {"t": "14 m", "e": "14 = 8 + 6: não se somam as medidas direto."}, {"t": "20 m", "e": "20 = 7 + 13: as alturas não se somam."}, {"t": "6 m", "e": "6 m é só a diferença das alturas (um cateto)."}]}, {"tipo": "mc", "cap": "Ternos", "p": "Um pedreiro encostou duas ripas de 0,9 m e 1,2 m nas paredes. Quanto deve medir a terceira ripa para o canto ser reto?", "alts": [{"t": "1,5 m", "e": "0,9; 1,2; 1,5 é 3, 4, 5 vezes 0,3: 1,5² = 2,25 = 0,81 + 1,44."}, {"t": "2,1 m", "e": "2,1 = 0,9 + 1,2: não é a soma das medidas."}, {"t": "0,3 m", "e": "0,3 = 1,2 − 0,9."}, {"t": "1,8 m", "e": "1,8² = 3,24 ≠ 2,25."}]}, {"tipo": "mc", "cap": "Ternos", "p": "Qual destes é um terno pitagórico PRIMITIVO?", "alts": [{"t": "(8, 15, 17)", "e": "Satisfaz o teorema (289 = 64 + 225) e os três números não têm divisor comum."}, {"t": "(6, 8, 10)", "e": "É terno, mas não é primitivo: todos são divisíveis por 2."}, {"t": "(9, 12, 15)", "e": "É terno, mas todos são divisíveis por 3."}, {"t": "(12, 16, 20)", "e": "É terno, mas todos são divisíveis por 4."}]}, {"tipo": "mc", "cap": "Decimais", "p": "Os catetos de um triângulo retângulo medem 0,6 m e 0,8 m. A hipotenusa mede:", "alts": [{"t": "1 m", "e": "x² = 0,36 + 0,64 = 1 → x = 1 m."}, {"t": "1,4 m", "e": "1,4 = 0,6 + 0,8: não é a soma dos catetos."}, {"t": "0,1 m", "e": "Errou o quadrado dos decimais."}, {"t": "0,48 m", "e": "0,48 = 0,6 · 0,8: não se multiplicam os catetos."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Uma escada de 6,5 m está encostada numa parede, com o pé a 2,5 m da parede. A que altura ela toca a parede?", "alts": [{"t": "6 m", "e": "h² = 42,25 − 6,25 = 36 → h = 6 m."}, {"t": "4 m", "e": "4 = 6,5 − 2,5: é preciso subtrair os quadrados."}, {"t": "9 m", "e": "9 = 6,5 + 2,5; o cateto não pode passar da escada."}, {"t": "36 m", "e": "36 é h²; faltou a raiz."}]}, {"tipo": "mc", "cap": "Caminhos", "p": "Um barco navega 6 km para o norte, 5 km para o leste e mais 6 km para o norte. A distância em linha reta entre a partida e a chegada é:", "alts": [{"t": "13 km", "e": "Norte: 6 + 6 = 12 km; leste: 5 km. d² = 144 + 25 = 169 → d = 13 km."}, {"t": "17 km", "e": "17 = 6 + 5 + 6: é o caminho percorrido, não a linha reta."}, {"t": "11 km", "e": "Usou só um dos trechos para o norte (6 + 5)."}, {"t": "√61 km", "e": "Esqueceu de juntar os dois trechos para o norte (36 + 25)."}]}];
+var rnd=mulberry32(21);
+Q.forEach(function(q){ if(q.alts){ q.alts.forEach(function(a,k){ a.id=k; }); q.ordem=embaralhar(q.alts,rnd); } if(q.tipo==='som'){ q.soma=q.itens.filter(function(x){return x.ok;}).reduce(function(s,x){return s+x.v;},0); } });
+var OBJ=Q.filter(function(q){return q.tipo!=='dis';}).length;
+var CHAVE=KIT+'_'+ETAPA+'_v1';
+var estado=lerJSON(CHAVE)||{resp:{},enviado:false};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function respondida(i){ var q=Q[i], r=estado.resp[i]; if(r===undefined||r===null||r==='') return false; if(q.tipo==='dis') return String(r).trim().length>=3; return true; }
+function acertou(i){ var q=Q[i], r=estado.resp[i]; if(q.tipo==='som') return parseInt(r,10)===q.soma; if(q.tipo==='dis') return null; return r===0; }
+function render(){
+  var c=document.getElementById('questoes'); var h=''; var G=!!estado.gabarito;
+  Q.forEach(function(q,i){
+    var tipoTxt={mc:'Múltipla escolha',som:'Somatório',rom:'Números romanos',dis:'Discursiva'}[q.tipo||'mc'];
+    h+='<div class="q" id="q'+i+'"><span class="tipo '+(q.tipo||'mc')+'">'+tipoTxt+'</span> <span class="capq">'+q.cap+'</span><div class="num">Questão '+(i+1)+' de '+Q.length+'</div><h3>'+q.p+'</h3>';
+    if(q.tipo==='som'||q.tipo==='rom'){
+      q.itens.forEach(function(it){ var lab=q.tipo==='som'?('('+(it.v<10?'0':'')+it.v+') '):(it.n+'. '); h+='<div class="afirm'+(G?(it.ok?' ok':' no'):'')+'">'+lab+it.t+(G?'<div class="exp show">'+(it.ok?'✅ Verdadeira: ':'❌ Falsa: ')+it.e+'</div>':'')+'</div>'; });
+    }
+    if(q.tipo==='som'){
+      var r=estado.resp[i];
+      h+='<div class="soma">Soma das corretas: <input type="number" min="0" max="31" id="som'+i+'" value="'+(r!==undefined?esc(r):'')+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)"> '+(G?(acertou(i)?'<span class="ok-t">✅ Correto: '+q.soma+'</span>':'<span class="no-t">❌ Você respondeu '+esc(r)+'; o certo é '+q.soma+'</span>'):'')+'</div>';
+    } else if(q.tipo==='dis'){
+      h+='<textarea id="dis'+i+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)" placeholder="Escreva aqui a resolução, com as contas e a explicação...">'+esc(estado.resp[i]||'')+'</textarea>';
+      if(G) h+='<div class="modelo-d">'+q.modelo+'</div>';
+    } else {
+      q.ordem.forEach(function(a,k){ var sel=estado.resp[i]===a.id; var cls='alt'+(sel?' sel':'');
+        if(G){ if(a.id===0) cls+=' certa'; else if(sel) cls+=' marcada'; else cls+=' errada'; }
+        h+='<label class="'+cls+'"><input type="radio" name="q'+i+'" '+(sel?'checked':'')+' '+(estado.enviado?'disabled':'')+' onchange="marcar('+i+','+a.id+')"> <b>'+'abcd'[k]+')</b> '+a.t+(G?'<div class="exp">'+(a.id===0?'✅ Correta: ':(sel?'❌ Você marcou: ':'✖ '))+a.e+'</div>':'')+'</label>'; });
+    }
+    h+='</div>';
+  });
+  c.innerHTML=h; atualizarBarra(); if(estado.enviado) mostrarEnviado();
+}
+function marcar(i,v){ if(estado.enviado) return; estado.resp[i]=v; salvar(); if(Q[i].tipo==='mc'||Q[i].tipo==='rom'||!Q[i].tipo){ var labs=document.querySelectorAll('#q'+i+' .alt'); var ord=Q[i].ordem; for(var k=0;k<labs.length;k++) labs[k].classList.toggle('sel', ord[k].id===v); } atualizarBarra(); }
+function atualizarBarra(){ var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); document.getElementById('barra').style.width=(n/Q.length*100)+'%'; document.getElementById('cont').textContent=n+' de '+Q.length+' respondidas'; var b=document.getElementById('btn-enviar'); if(!estado.enviado){ b.disabled=n<Q.length; b.textContent=n<Q.length?'📨 Enviar ('+n+' de '+Q.length+' respondidas — responda todas)':'📨 Enviar respostas (não dá para voltar atrás)'; } }
+function enviar(){ if(estado.enviado) return; var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); if(n<Q.length) return;
+  mostrarModal('Enviar agora? Depois de enviar, as respostas ficam <b>travadas</b> e não dá para mudar.',true,function(){
+    var ac=0; Q.forEach(function(q,i){ if(acertou(i)===true) ac++; });
+    estado.acertos=ac; estado.objetivas=OBJ; estado.codigo=gerarCodigo(PREF,ac); estado.enviado=true; estado.enviadoEm=new Date().toISOString(); estado.concluido=true; estado.concluidoEm=estado.enviadoEm;
+    salvar(); render(); window.scrollTo({top:0,behavior:'smooth'}); marcarNav(); });
+  document.getElementById('modal-ok').textContent='Sim, enviar';
+}
+function mostrarEnviado(){
+  var b=document.getElementById('btn-enviar'); b.disabled=true; b.textContent='✅ Enviado — respostas travadas';
+  document.getElementById('codigo').classList.add('show'); document.getElementById('cod').textContent=estado.codigo;
+  document.getElementById('gab').classList.add('show'); var f=document.getElementById('fim'); if(f) f.style.display='block';
+  if(estado.gabarito) document.getElementById('gab-msg').innerHTML='<span style="color:var(--verde)">Gabarito aberto: '+estado.acertos+' acertos de '+OBJ+(OBJ<Q.length?' objetivas (+ discursiva para os pais corrigirem)':'')+'.</span>';
+}
+function abrirGab(){ var v=document.getElementById('gab-in').value.trim().toUpperCase(); var m=document.getElementById('gab-msg'); if(v===estado.codigo||v==='PAIS-77'){ estado.gabarito=true; salvar(); render(); } else { m.innerHTML='<span style="color:#ffb3b3">Código incorreto. Digite o código que apareceu no topo.</span>'; } }
+function exportar(){ baixarJSON(estado,NOME_ARQ); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var novo=JSON.parse(r.result); if(!novo.resp) throw 1; estado=novo; salvar(); render(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ if(estado.enviado){ mostrarModal('Já foi enviado: as respostas ficam travadas (regra da prova). Para refazer do zero, os pais usam “Zerar o kit inteiro” no Início.',false); return; } mostrarModal('Apagar as respostas marcadas até agora?',true,function(){ estado={resp:{},enviado:false}; salvar(); render(); }); }
+marcarNav();
+if(checarTrava(ETAPA)){ render(); }
+</script>
+</body>
+</html>

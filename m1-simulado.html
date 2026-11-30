@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado · M1 Pitágoras · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--bg3:#1b2a40;--borda:#27384f;--borda2:#3a5070;--amarelo:#ff8c42;--verde:#39d98a;--laranja:#ff6b4a;--ceu:#7cc8ff;--texto:#eef4fb;--cinza:#a3b3c6;--vermelho:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#1f3150,#0d1522 60%),var(--bg);color:var(--texto);line-height:1.65;font-size:17px;padding-bottom:60px}
+h1,h2,h3{font-family:'Trebuchet MS','Segoe UI',sans-serif;letter-spacing:.3px}
+.cod-voo{font-family:'Consolas','Lucida Console',monospace;letter-spacing:1px}
+header{padding:28px 18px 22px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header .selo{font-size:.78rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:'Consolas',monospace}
+header h1{font-size:1.75rem;margin:8px 0 4px}
+header p{color:#d6e2ef;font-size:.95rem}
+.pista{height:10px;background:#1b2a40;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.pista:after{content:"";position:absolute;left:0;right:0;top:3px;height:4px;background:repeating-linear-gradient(135deg,var(--amarelo) 0 7px,#eef4fb 7px 11px);border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+.barra-nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.barra-nav a{flex:1 1 auto;text-align:center;text-decoration:none;color:var(--texto);background:var(--bg2);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.barra-nav a.on{border-color:var(--amarelo);color:var(--amarelo);font-weight:bold}
+.barra-nav a.lock{opacity:.5;pointer-events:none;filter:grayscale(.7)}
+.intro{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:16px 18px;margin:14px 0}
+.intro h2{font-size:1.15rem;margin-bottom:8px;color:var(--amarelo)}
+.intro ol,.intro ul{margin:8px 0 0 22px}
+.painel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#122030;border:1px dashed var(--borda2);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:.88rem;color:var(--cinza)}
+.painel .btns{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:inherit}
+.mini{background:var(--bg3);border:1px solid var(--borda2);color:var(--texto);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+.mini:hover{border-color:var(--amarelo)}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:12px 14px;box-shadow:3px 4px 10px rgba(0,0,0,.4);transform:rotate(-.8deg);margin:14px 0;font-size:.95rem}
+.postit b{color:#7a4a00}
+.alerta{background:#3a1712;border-left:5px solid var(--laranja);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.alerta b{color:#ffb39f}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,10,18,.86);z-index:60;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:2px solid var(--amarelo);border-radius:16px;padding:22px;max-width:440px;text-align:center}
+.modal .big{font-size:2.6rem}
+.modal p{margin-bottom:12px}
+.modal a,.modal button.ok{display:inline-block;background:var(--amarelo);color:#2a1d00;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;text-decoration:none;cursor:pointer}
+.modal button.sec{background:transparent;border:1px solid var(--borda2);color:var(--texto);border-radius:10px;padding:10px 16px;margin-left:8px;cursor:pointer}
+.rodape{text-align:center;color:var(--cinza);font-size:.82rem;margin-top:26px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--borda);padding:7px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+th{background:#132233;color:var(--amarelo)}
+.trilha-fim{background:var(--bg2);border:2px solid var(--borda2);border-radius:14px;padding:16px;margin:20px 0;text-align:center}
+.trilha-fim .btn{display:inline-block;margin-top:10px;background:var(--verde);color:#032414;text-decoration:none;font-weight:bold;border-radius:10px;padding:10px 18px}
+.trilha-fim .btn.off{background:#2b3846;color:#7f8fa1;pointer-events:none}
+
+.codigo{display:none;position:sticky;top:0;z-index:20;text-align:center;border-radius:0 0 14px 14px;padding:10px;margin:-16px 0 12px;font-weight:bold}
+.codigo.show{display:block}
+.codigo .cod{font-family:Consolas,monospace;font-size:1.6rem;letter-spacing:3px}
+.progresso{background:#101b28;border:1px solid var(--borda);border-radius:10px;height:14px;overflow:hidden;margin:8px 0 2px}
+.progresso div{height:100%;width:0;transition:width .3s}
+#cont{font-size:.85rem;color:var(--cinza)}
+.q{background:var(--bg2);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .num{font-size:.78rem;color:var(--cinza);margin-top:4px}
+.q h3{font-size:1.04rem;margin:4px 0 10px;font-family:'Segoe UI',sans-serif;font-weight:600;line-height:1.5}
+.tipo{font-size:.7rem;border-radius:20px;padding:2px 9px;font-weight:bold;text-transform:uppercase}
+.tipo.mc{background:#1e4f8a;color:#d7e9ff}.tipo.som{background:#7a5a00;color:#ffe9a6}.tipo.rom{background:#5a2a8a;color:#ecdcff}.tipo.dis{background:#1f6b45;color:#c9f7df}
+.capq{font-size:.72rem;color:var(--cinza);border:1px solid var(--borda2);border-radius:20px;padding:1px 8px}
+.alt{display:block;border:1px solid var(--borda2);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;background:#101b28}
+.alt.sel{border-color:var(--amarelo);background:#1e2a1a}
+.alt.certa{background:#0f3a24;border:2px solid var(--verde)}
+.alt.errada{background:#1d242d;color:#aeb8c4;border-color:#3a4552}
+.alt.marcada{background:#2b2f36;color:#c7ced6;border:2px dashed #8a95a3}
+.alt .exp{font-size:.86rem;margin-top:5px;color:#b8c4cf}
+.alt.certa .exp{color:#b9f5d4}
+.afirm{border-left:3px solid var(--borda2);padding:6px 10px;margin:6px 0;background:#101b28;border-radius:0 8px 8px 0}
+.afirm.ok{border-left-color:var(--verde)}.afirm.no{border-left-color:#7a8592}
+.afirm .exp{font-size:.86rem;color:#b8c4cf;margin-top:4px}
+.soma{margin-top:10px}
+.soma input{width:90px;padding:7px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem}
+.ok-t{color:var(--verde);font-weight:bold}.no-t{color:#c7ced6}
+textarea{width:100%;min-height:120px;background:#0b1520;color:var(--texto);border:1px solid var(--borda2);border-radius:10px;padding:10px;font-family:inherit;font-size:1rem}
+.modelo-d{margin-top:10px;background:#0f2a1e;border:1px solid #2c7a52;border-radius:10px;padding:10px;font-size:.93rem}
+.enviar{display:block;width:100%;margin:18px 0;border:none;border-radius:12px;padding:14px;font-weight:bold;font-size:1.02rem;cursor:pointer}
+.enviar:disabled{background:#2b3846!important;color:#7f8fa1!important;cursor:not-allowed}
+.gab{display:none;background:var(--bg2);border:2px dashed var(--amarelo);border-radius:14px;padding:14px;margin:14px 0}
+.gab.show{display:block}
+.gab input{padding:9px;border-radius:8px;border:1px solid var(--borda2);background:#0b1520;color:var(--texto);font-size:1rem;width:170px;text-transform:uppercase;margin:8px 6px 0 0}
+.gab button{background:var(--amarelo);color:#2a1d00;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.gab .msg{margin-top:8px}
+.fim{background:#0f2a1e;border:1px solid var(--verde);border-radius:14px;padding:14px;margin:14px 0;text-align:center}
+.fim a{color:var(--amarelo);font-weight:bold}
+
+header{background:linear-gradient(120deg,#0a1840,#13235c 55%,#0a1840);border-bottom:6px solid #d62828}
+.barra-vermelha{height:8px;background:#d62828}
+.codigo{background:#d62828;color:#fff}
+.progresso div{background:#d62828}
+.enviar{background:#d62828;color:#fff}
+.intro h2{color:#ff8a8a}
+</style>
+</head>
+<body>
+<header><div class="selo">Colégio Coração Feliz · Matemática · 7º ano · Prova Final</div><h1>📝 Simulado — Subida ao Acampamento 1</h1><p>Teorema de Pitágoras · 25 questões no estilo da prova · múltipla escolha, somatório, números romanos e discursiva · Código SIM</p></header><div class="barra-vermelha"></div><div class="wrap"><nav class="barra-nav" id="nav"><a href="m1-leitura-guiada.html">📖 Leitura Guiada</a><a href="m1-quiz.html" data-etapa="quiz" data-txt="🎯 Quiz">🎯 Quiz</a><a href="m1-resumo.html" data-etapa="resumo" data-txt="🗺️ Resumo">🗺️ Resumo</a><a class="on" href="m1-simulado.html">📝 Simulado</a><a href="index.html">🏔️ Base (início)</a></nav>
+  <div class="codigo" id="codigo"><div>🔑 Seu código de liberação (anote e mostre aos pais)</div><div class="cod" id="cod"></div></div>
+  <div class="intro"><h2>📝 Valendo, como na prova!</h2><p><b>25 questões</b>, todas obrigatórias. <b>Mostre os cálculos no caderno</b>, como a professora pede. Nas de <b>somatório</b>, some os números das afirmativas corretas. Nas de <b>números romanos</b>, leia I, II, III e IV e escolha a alternativa certa. Na <b>discursiva</b>, escreva a resolução (os pais corrigem com a resposta-modelo). Depois de enviar, as respostas travam e sai o código <b>SIM</b>.</p></div><div class="painel"><span id="salvo">💾 Progresso salvo automaticamente neste aparelho.</span><div class="btns"><button class="mini" onclick="exportar()">📥 Exportar progresso</button><button class="mini" onclick="document.getElementById('imp').click()">📤 Importar progresso</button><input type="file" id="imp" accept="application/json" style="display:none" onchange="importar(event)"><button class="mini" onclick="pedirZerar()">🗑️ Zerar tudo</button></div></div>
+  <div class="progresso"><div id="barra"></div></div><div id="cont"></div>
+  <div id="questoes"></div>
+  <button class="enviar" id="btn-enviar" onclick="enviar()" disabled>📨 Enviar (responda todas)</button>
+  <div class="gab" id="gab"><b>🔑 Gabarito comentado:</b> digite o código que apareceu no topo (ou o código da família).<br><input id="gab-in" placeholder='SIM-XX-YY'><button onclick="abrirGab()">Ver gabarito</button><div class="msg" id="gab-msg"></div></div>
+  <div class="fim" id="fim" style="display:none">🏁 <b>Acampamento 1 montado — trilha completa!</b> Agora todos os materiais deste acampamento ficam abertos para revisar até a prova. Não esqueça a <a href="m1-folha-de-problemas.html">✏️ Folha de Problemas</a>. <a href="index.html">🏔️ Voltar à Base</a></div>
+  <div class="rodape">Feito com carinho para o jovem aprendiz. 🏔️ Bons estudos e boa prova final!</div>
+</div><div class="modal-bg" id="lock"><div class="modal"><div class="big">🔒</div><p><b>Esta etapa ainda está trancada.</b></p><p id="lock-txt"></p><a href="index.html">Voltar ao início</a></div></div><div class="modal-bg" id="modal"><div class="modal"><p id="modal-txt"></p><button class="ok" id="modal-ok">Ok</button><button class="sec" id="modal-cancel" style="display:none">Cancelar</button></div></div>
+<script>
+var KIT='cume_pf7_m1';
+var TRILHA=[
+ {id:'leitura', chave:KIT+'_leitura_v1', nome:'Leitura Guiada', arquivo:'m1-leitura-guiada.html', emoji:'📖'},
+ {id:'quiz', chave:KIT+'_quiz_v1', nome:'Quiz', arquivo:'m1-quiz.html', emoji:'🎯'},
+ {id:'resumo', chave:KIT+'_resumo_v1', nome:'Resumo', arquivo:'m1-resumo.html', emoji:'🗺️'},
+ {id:'simulado', chave:KIT+'_simulado_v1', nome:'Simulado', arquivo:'m1-simulado.html', emoji:'📝'}
+];
+var MEM={};
+function lerJSON(k){ try{ var s=localStorage.getItem(k); return s?JSON.parse(s):(MEM[k]?JSON.parse(MEM[k]):null); }catch(e){ return MEM[k]?JSON.parse(MEM[k]):null; } }
+function gravarJSON(k,v){ var s=JSON.stringify(v); try{ localStorage.setItem(k,s); }catch(e){ MEM[k]=s; } }
+function trilhaLiberada(){ var t=lerJSON(KIT+'_trilha_v1'); return !!(t&&t.liberadoPelosPais); }
+function etapa(id){ return TRILHA.filter(function(t){return t.id===id;})[0]; }
+function etapaConcluida(id){ var d=lerJSON(etapa(id).chave); return !!(d&&d.concluido); }
+function idxEtapa(id){ return TRILHA.map(function(t){return t.id;}).indexOf(id); }
+function podeAbrir(id){ var i=idxEtapa(id); if(i<=0||trilhaLiberada()) return true; return etapaConcluida(TRILHA[i-1].id); }
+function marcarNav(){
+  var links=document.querySelectorAll('#nav a[data-etapa]');
+  for(var i=0;i<links.length;i++){ var id=links[i].getAttribute('data-etapa'); var t=links[i].getAttribute('data-txt');
+    if(!podeAbrir(id)){ links[i].classList.add('lock'); links[i].textContent='🔒 '+t; links[i].title='Ainda trancado'; }
+    else { links[i].classList.remove('lock'); links[i].textContent=t; links[i].title=''; } }
+}
+function textoTrava(id){
+  var nomes=[]; var i=idxEtapa(id);
+  for(var k=0;k<i;k++){ if(!etapaConcluida(TRILHA[k].id)) nomes.push(TRILHA[k].nome); }
+  return 'Para abrir '+(id==='quiz'?'o Quiz':id==='resumo'?'o Resumo':'o Simulado')+', conclua antes: '+nomes.join(', ')+'.';
+}
+function checarTrava(id){
+  if(podeAbrir(id)) return true;
+  document.getElementById('lock-txt').textContent=textoTrava(id);
+  document.getElementById('lock').classList.add('show');
+  var w=document.querySelector('.wrap'); w.style.filter='blur(9px)'; w.style.pointerEvents='none'; w.setAttribute('aria-hidden','true');
+  return false;
+}
+
+function mostrarModal(txt,confirmar,fn){ document.getElementById('modal-txt').innerHTML=txt; document.getElementById('modal').classList.add('show'); var c=document.getElementById('modal-cancel'); c.style.display=confirmar?'inline-block':'none'; c.onclick=fecharModal; var ok=document.getElementById('modal-ok'); ok.textContent=confirmar?'Sim, apagar':'Ok'; ok.onclick=function(){ fecharModal(); if(fn) fn(); }; }
+function fecharModal(){ document.getElementById('modal').classList.remove('show'); }
+function carimbo(){ var d=new Date(); var el=document.getElementById('salvo'); if(el) el.textContent='💾 Salvo às '+d.toLocaleTimeString('pt-BR')+' de '+d.toLocaleDateString('pt-BR'); }
+function baixarJSON(obj,nome){ var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function embaralhar(arr,rnd){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var LETRAS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+function gerarCodigo(pref,ac){ var xx=(ac<10?'0':'')+ac; return pref+'-'+xx+'-'+LETRAS[Math.floor(Math.random()*LETRAS.length)]+LETRAS[Math.floor(Math.random()*LETRAS.length)]; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+var ETAPA='simulado', PREF='SIM', NOME_ARQ='m1-simulado_escalada-ao-cume.json';
+var Q=[{"tipo": "mc", "cap": "Lados", "p": "No triângulo retângulo ABC, o ângulo reto está no vértice A. A hipotenusa é o lado:", "alts": [{"t": "BC", "e": "A hipotenusa fica de frente para o ângulo reto; o lado oposto ao vértice A é BC."}, {"t": "AB", "e": "AB toca o vértice A: é um cateto."}, {"t": "AC", "e": "AC toca o vértice A: é um cateto."}, {"t": "a altura relativa a A", "e": "A altura não é um lado do triângulo."}]}, {"tipo": "mc", "cap": "Hipotenusa", "p": "Os catetos de um triângulo retângulo medem 15 cm e 20 cm. A hipotenusa mede:", "alts": [{"t": "25 cm", "e": "x² = 225 + 400 = 625 → x = 25 cm."}, {"t": "35 cm", "e": "35 = 15 + 20: a hipotenusa não é a soma dos catetos."}, {"t": "5 cm", "e": "5 = 20 − 15."}, {"t": "625 cm", "e": "625 é x²; faltou a raiz."}]}, {"tipo": "mc", "cap": "Cateto", "p": "A hipotenusa mede 41 m e um cateto mede 9 m. O outro cateto mede:", "alts": [{"t": "40 m", "e": "y² = 1 681 − 81 = 1 600 → y = 40 m."}, {"t": "50 m", "e": "50 = 41 + 9: cateto não pode ser maior que a hipotenusa."}, {"t": "32 m", "e": "32 = 41 − 9: é preciso subtrair os quadrados."}, {"t": "1 600 m", "e": "1 600 é y²; faltou a raiz."}]}, {"tipo": "rom", "cap": "Conceitos", "p": "Analise as afirmativas sobre o teorema de Pitágoras:", "itens": [{"n": "I", "t": "A hipotenusa é o lado oposto ao ângulo reto.", "ok": true, "e": "É a definição do livro."}, {"n": "II", "t": "Num triângulo retângulo de catetos 3 e 4, a hipotenusa mede 7.", "ok": false, "e": "Mede 5: 25 = 9 + 16."}, {"n": "III", "t": "O teorema de Pitágoras vale para qualquer triângulo.", "ok": false, "e": "Vale só para triângulos retângulos."}, {"n": "IV", "t": "Os catetos são os lados que formam o ângulo reto.", "ok": true, "e": "É a definição do livro."}], "alts": [{"t": "Apenas I e IV.", "e": "I e IV são verdadeiras; II e III são falsas."}, {"t": "Apenas I, II e IV.", "e": "A II é falsa: a hipotenusa mede 5."}, {"t": "Apenas III e IV.", "e": "A III é falsa e faltou a I."}, {"t": "I, II, III e IV.", "e": "II e III são falsas."}]}, {"tipo": "mc", "cap": "Decimais", "p": "A hipotenusa de um triângulo retângulo mede 2,5 cm e um cateto mede 2 cm. O outro cateto mede:", "alts": [{"t": "1,5 cm", "e": "y² = 6,25 − 4 = 2,25 → y = 1,5 cm."}, {"t": "0,5 cm", "e": "0,5 = 2,5 − 2: é preciso subtrair os quadrados."}, {"t": "4,5 cm", "e": "4,5 = 2,5 + 2: cateto não pode passar da hipotenusa."}, {"t": "2,25 cm", "e": "2,25 é y²; faltou a raiz."}]}, {"tipo": "mc", "cap": "Diagonal", "p": "Uma porteira retangular tem 90 cm de altura e 120 cm de comprimento. Uma tábua vai reforçá-la na diagonal. A tábua deve medir:", "alts": [{"t": "150 cm", "e": "d² = 8 100 + 14 400 = 22 500 → d = 150 cm."}, {"t": "210 cm", "e": "210 = 90 + 120: não se somam os lados."}, {"t": "30 cm", "e": "30 = 120 − 90."}, {"t": "108 cm", "e": "Conta sem sentido: a diagonal é maior que os dois lados."}]}, {"tipo": "mc", "cap": "Diagonal", "p": "Um jovem corre na diagonal de uma quadra retangular de 9 m por 12 m. Quantos metros ele corre?", "alts": [{"t": "15 m", "e": "d² = 81 + 144 = 225 → d = 15 m."}, {"t": "21 m", "e": "21 = 9 + 12: esse é o caminho pela borda da quadra."}, {"t": "3 m", "e": "3 = 12 − 9."}, {"t": "225 m", "e": "225 é d²; faltou a raiz."}]}, {"tipo": "mc", "cap": "É retângulo?", "p": "Qual trio de medidas forma um triângulo retângulo?", "alts": [{"t": "10, 24 e 26", "e": "26² = 676 e 10² + 24² = 100 + 576 = 676."}, {"t": "10, 20 e 30", "e": "10 + 20 = 30: com essas medidas nem dá para formar triângulo."}, {"t": "11, 12 e 13", "e": "169 ≠ 121 + 144 = 265. Números seguidos não garantem."}, {"t": "6, 9 e 12", "e": "144 ≠ 36 + 81 = 117."}]}, {"tipo": "som", "cap": "Conceitos e contas", "p": "Some os números das afirmativas CORRETAS:", "itens": [{"v": 1, "t": "Com c = hipotenusa e a, b = catetos, vale c² = a² + b².", "ok": true, "e": "É a fórmula do livro."}, {"v": 2, "t": "5² = 10.", "ok": false, "e": "5² = 5 · 5 = 25."}, {"v": 4, "t": "Se os catetos medem 9 e 12, a hipotenusa mede 15.", "ok": true, "e": "81 + 144 = 225 → 15."}, {"v": 8, "t": "A hipotenusa pode ser menor que um dos catetos.", "ok": false, "e": "A hipotenusa é sempre o maior lado."}, {"v": 16, "t": "√49 = 7.", "ok": true, "e": "7 · 7 = 49."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Um escorregador tem 6 m de altura e a sua base, no chão, mede 8 m. A parte inclinada mede:", "alts": [{"t": "10 m", "e": "x² = 36 + 64 = 100 → x = 10 m."}, {"t": "14 m", "e": "14 = 6 + 8."}, {"t": "2 m", "e": "2 = 8 − 6."}, {"t": "100 m", "e": "100 é x²; faltou a raiz."}]}, {"tipo": "mc", "cap": "Isósceles", "p": "A frente de uma casinha de bonecas é um triângulo isósceles com base de 40 cm e lados iguais de 29 cm. A altura dessa frente mede:", "alts": [{"t": "21 cm", "e": "Metade da base = 20 cm; h² = 841 − 400 = 441 → h = 21 cm."}, {"t": "9 cm", "e": "9 = 29 − 20: é preciso subtrair os quadrados."}, {"t": "49 cm", "e": "49 = 29 + 20: a altura é menor que o lado."}, {"t": "20 cm", "e": "20 cm é a metade da base, não a altura."}]}, {"tipo": "mc", "cap": "Isósceles", "p": "Uma torre tem a frente em forma de triângulo isósceles, com base de 32 m e lados iguais de 34 m. A altura da torre é:", "alts": [{"t": "30 m", "e": "Metade da base = 16 m; h² = 1 156 − 256 = 900 → h = 30 m."}, {"t": "18 m", "e": "18 = 34 − 16."}, {"t": "2 m", "e": "2 = 34 − 32: usou a base inteira e subtraiu direto."}, {"t": "50 m", "e": "50 = 34 + 16."}]}, {"tipo": "mc", "cap": "Postes", "p": "Dois postes, de 9 m e 21 m, estão a 16 m um do outro. Um cabo esticado liga os topos. O cabo mede:", "alts": [{"t": "20 m", "e": "Diferença = 12 m; c² = 256 + 144 = 400 → c = 20 m."}, {"t": "16 m", "e": "16 m é só a distância entre os postes."}, {"t": "37 m", "e": "37 = 21 + 16: somou a altura maior com a distância."}, {"t": "30 m", "e": "30 = 9 + 21: as alturas não se somam."}]}, {"tipo": "rom", "cap": "É retângulo?", "p": "Verifique quais trios formam triângulo retângulo:", "itens": [{"n": "I", "t": "7, 24 e 25", "ok": true, "e": "625 = 49 + 576."}, {"n": "II", "t": "4, 5 e 6", "ok": false, "e": "36 ≠ 16 + 25 = 41."}, {"n": "III", "t": "2,4; 3,2 e 4", "ok": true, "e": "16 = 5,76 + 10,24."}, {"n": "IV", "t": "20, 21 e 29", "ok": true, "e": "841 = 400 + 441."}], "alts": [{"t": "Apenas I, III e IV.", "e": "Só a II não forma triângulo retângulo."}, {"t": "Apenas I e IV.", "e": "A III também forma: vale para decimais."}, {"t": "Apenas II e III.", "e": "A II não forma; faltaram I e IV."}, {"t": "I, II, III e IV.", "e": "A II não forma: 36 ≠ 41."}]}, {"tipo": "mc", "cap": "Tirolesa", "p": "Uma tirolesa liga o topo de uma torre de 50 m ao topo de outra de 26 m. As torres estão a 45 m uma da outra. O cabo esticado mede:", "alts": [{"t": "51 m", "e": "Diferença = 24 m; c² = 2 025 + 576 = 2 601 → c = 51 m."}, {"t": "45 m", "e": "45 m é só a distância entre as torres."}, {"t": "69 m", "e": "69 = 45 + 24: não se somam os catetos."}, {"t": "24 m", "e": "24 m é só a diferença das alturas."}]}, {"tipo": "mc", "cap": "Caminhos", "p": "Uma embarcação navega 3 km para o norte, 15 km para o oeste e mais 5 km para o norte. A distância em linha reta entre a partida e a chegada é:", "alts": [{"t": "17 km", "e": "Norte: 3 + 5 = 8 km; oeste 15 km. d² = 64 + 225 = 289 → d = 17 km."}, {"t": "23 km", "e": "23 = 3 + 15 + 5: é o caminho percorrido."}, {"t": "15 km", "e": "15 km é só o trecho para o oeste."}, {"t": "7 km", "e": "7 = 15 − 8."}]}, {"tipo": "mc", "cap": "Decimais", "p": "Os catetos de um triângulo retângulo medem 0,2 e 0,3. O QUADRADO da hipotenusa é:", "alts": [{"t": "0,13", "e": "0,2² + 0,3² = 0,04 + 0,09 = 0,13."}, {"t": "0,5", "e": "0,5 = 0,2 + 0,3: somou sem elevar ao quadrado."}, {"t": "0,25", "e": "0,25 = 0,5²."}, {"t": "0,013", "e": "Errou as casas decimais: 0,04 + 0,09 = 0,13."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Uma quadra retangular tem área de 48 m² e diagonal de 10 m. As dimensões da quadra são:", "alts": [{"t": "6 m e 8 m", "e": "6 · 8 = 48 m² e 6² + 8² = 100 = 10²."}, {"t": "4 m e 12 m", "e": "A área dá 48, mas 16 + 144 = 160 ≠ 100."}, {"t": "3 m e 16 m", "e": "A área dá 48, mas 9 + 256 = 265 ≠ 100."}, {"t": "5 m e 5 m", "e": "A diagonal até serve, mas a área seria 25 m²."}]}, {"tipo": "som", "cap": "Problema", "p": "Uma escada de 2,6 m está encostada numa parede, com o pé a 1 m da parede. Some os números das afirmativas CORRETAS:", "itens": [{"v": 1, "t": "A escada faz o papel de hipotenusa.", "ok": true, "e": "Ela fica de frente para o ângulo reto entre a parede e o chão."}, {"v": 2, "t": "A escada toca a parede a 2,4 m de altura.", "ok": true, "e": "h² = 6,76 − 1 = 5,76 → h = 2,4 m."}, {"v": 4, "t": "A conta certa para a altura é h² = 2,6² + 1².", "ok": false, "e": "Falta um cateto: é preciso subtrair (2,6² − 1²)."}, {"v": 8, "t": "Se o pé da escada for afastado para 2,4 m da parede, ela passa a tocar a parede a 1 m de altura.", "ok": true, "e": "h² = 6,76 − 5,76 = 1 → h = 1 m."}, {"v": 16, "t": "A parede e o chão formam um ângulo de 90°.", "ok": true, "e": "É o ângulo reto do triângulo."}]}, {"tipo": "mc", "cap": "Problemas", "p": "A estrutura de uma ponte tem parte de cima com 30 m e parte de baixo com 54 m, altura de 5 m e dois triângulos retângulos iguais nas pontas. Quanto mede cada parte inclinada?", "alts": [{"t": "13 m", "e": "Cada triângulo tem base (54 − 30) ÷ 2 = 12 m e altura 5 m: x² = 144 + 25 = 169 → x = 13 m."}, {"t": "12 m", "e": "12 m é a base de cada triângulo, não a parte inclinada."}, {"t": "17 m", "e": "17 = 12 + 5."}, {"t": "24,5 m", "e": "Usou 24 m (sem dividir por 2): √601 ≈ 24,5."}]}, {"tipo": "mc", "cap": "Cateto", "p": "A hipotenusa mede 20 e um cateto mede 12. Um aluno fez x² = 20² + 12² = 544. A resposta certa é:", "alts": [{"t": "x = 16, pois x² = 400 − 144 = 256", "e": "Para achar um cateto, subtrai-se: 400 − 144 = 256 → x = 16."}, {"t": "x ≈ 23, porque a conta do aluno está certa", "e": "Somar dá um “cateto” maior que a hipotenusa — impossível."}, {"t": "x = 8, pois 20 − 12 = 8", "e": "É preciso subtrair os quadrados, não as medidas."}, {"t": "x = 32, pois 20 + 12 = 32", "e": "Cateto nunca é maior que a hipotenusa."}]}, {"tipo": "mc", "cap": "Problemas", "p": "Uma pipa está presa por uma linha esticada de 65 m. A distância, no chão, entre quem segura a linha e o ponto bem embaixo da pipa é de 25 m. A altura da pipa (desconsiderando a altura da pessoa) é:", "alts": [{"t": "60 m", "e": "h² = 4 225 − 625 = 3 600 → h = 60 m."}, {"t": "40 m", "e": "40 = 65 − 25."}, {"t": "90 m", "e": "90 = 65 + 25: a altura não pode passar da linha."}, {"t": "70 m", "e": "70² = 4 900; não confere."}]}, {"tipo": "rom", "cap": "Ternos", "p": "Sobre ternos pitagóricos, analise:", "itens": [{"n": "I", "t": "(6, 8, 10) é um terno pitagórico.", "ok": true, "e": "100 = 36 + 64."}, {"n": "II", "t": "(6, 8, 10) é um terno pitagórico primitivo.", "ok": false, "e": "Não é primitivo: os três são divisíveis por 2."}, {"n": "III", "t": "Multiplicando 3, 4 e 5 por um mesmo número, as novas medidas também formam triângulo retângulo.", "ok": true, "e": "O livro mostra: 3k, 4k e 5k satisfazem 25k² = 9k² + 16k²."}, {"n": "IV", "t": "Três números consecutivos sempre formam um terno pitagórico.", "ok": false, "e": "2, 3, 4 e 5, 6, 7 não formam."}], "alts": [{"t": "Apenas I e III.", "e": "I e III verdadeiras; II e IV falsas."}, {"t": "Apenas I, II e III.", "e": "A II é falsa: (6, 8, 10) não é primitivo."}, {"t": "Apenas III e IV.", "e": "A IV é falsa e faltou a I."}, {"t": "Apenas II e IV.", "e": "As duas são falsas."}]}, {"tipo": "mc", "cap": "É retângulo?", "p": "Os lados de um triângulo medem x, 12 e 13, sendo 13 a hipotenusa. Para o triângulo ser retângulo, x deve ser:", "alts": [{"t": "5", "e": "13² − 12² = 169 − 144 = 25 → x = 5."}, {"t": "1", "e": "1 = 13 − 12."}, {"t": "25", "e": "25 é x²; faltou a raiz."}, {"t": "7", "e": "7² = 49 ≠ 25."}]}, {"tipo": "dis", "cap": "Discursiva", "p": "<b>Mostre os cálculos.</b> A frente de uma casa de colmo é um triângulo isósceles com base de 6 m e lados iguais de 5 m.<br>a) Faça um esboço (ou descreva) mostrando o triângulo retângulo que você vai usar e diga quem é a hipotenusa.<br>b) Calcule a altura da frente da casa.<br>c) As medidas do triângulo retângulo que você usou formam um terno pitagórico? Explique.", "modelo": "<b>Resposta-modelo (para os pais corrigirem):</b> a) A altura divide o isósceles em dois triângulos retângulos iguais; em cada um, a hipotenusa é o lado de 5 m, um cateto é a metade da base (3 m) e o outro cateto é a altura h. b) 5² = h² + 3² → 25 = h² + 9 → h² = 16 → <b>h = 4 m</b>. c) Sim: 3, 4 e 5 são números naturais que satisfazem o teorema (25 = 9 + 16) — é o terno pitagórico mais conhecido.<br><b>Critérios:</b> (1) usou a metade da base (3 m); (2) subtraiu 25 − 9 = 16 e achou 4 m; (3) reconheceu o terno (3, 4, 5) com a conta. Se usou a base inteira (6 m), a conta está errada."}];
+var rnd=mulberry32(105);
+Q.forEach(function(q){ if(q.alts){ q.alts.forEach(function(a,k){ a.id=k; }); q.ordem=embaralhar(q.alts,rnd); } if(q.tipo==='som'){ q.soma=q.itens.filter(function(x){return x.ok;}).reduce(function(s,x){return s+x.v;},0); } });
+var OBJ=Q.filter(function(q){return q.tipo!=='dis';}).length;
+var CHAVE=KIT+'_'+ETAPA+'_v1';
+var estado=lerJSON(CHAVE)||{resp:{},enviado:false};
+function salvar(){ gravarJSON(CHAVE,estado); carimbo(); }
+function respondida(i){ var q=Q[i], r=estado.resp[i]; if(r===undefined||r===null||r==='') return false; if(q.tipo==='dis') return String(r).trim().length>=3; return true; }
+function acertou(i){ var q=Q[i], r=estado.resp[i]; if(q.tipo==='som') return parseInt(r,10)===q.soma; if(q.tipo==='dis') return null; return r===0; }
+function render(){
+  var c=document.getElementById('questoes'); var h=''; var G=!!estado.gabarito;
+  Q.forEach(function(q,i){
+    var tipoTxt={mc:'Múltipla escolha',som:'Somatório',rom:'Números romanos',dis:'Discursiva'}[q.tipo||'mc'];
+    h+='<div class="q" id="q'+i+'"><span class="tipo '+(q.tipo||'mc')+'">'+tipoTxt+'</span> <span class="capq">'+q.cap+'</span><div class="num">Questão '+(i+1)+' de '+Q.length+'</div><h3>'+q.p+'</h3>';
+    if(q.tipo==='som'||q.tipo==='rom'){
+      q.itens.forEach(function(it){ var lab=q.tipo==='som'?('('+(it.v<10?'0':'')+it.v+') '):(it.n+'. '); h+='<div class="afirm'+(G?(it.ok?' ok':' no'):'')+'">'+lab+it.t+(G?'<div class="exp show">'+(it.ok?'✅ Verdadeira: ':'❌ Falsa: ')+it.e+'</div>':'')+'</div>'; });
+    }
+    if(q.tipo==='som'){
+      var r=estado.resp[i];
+      h+='<div class="soma">Soma das corretas: <input type="number" min="0" max="31" id="som'+i+'" value="'+(r!==undefined?esc(r):'')+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)"> '+(G?(acertou(i)?'<span class="ok-t">✅ Correto: '+q.soma+'</span>':'<span class="no-t">❌ Você respondeu '+esc(r)+'; o certo é '+q.soma+'</span>'):'')+'</div>';
+    } else if(q.tipo==='dis'){
+      h+='<textarea id="dis'+i+'" '+(estado.enviado?'disabled':'')+' oninput="marcar('+i+',this.value)" placeholder="Escreva aqui a resolução, com as contas e a explicação...">'+esc(estado.resp[i]||'')+'</textarea>';
+      if(G) h+='<div class="modelo-d">'+q.modelo+'</div>';
+    } else {
+      q.ordem.forEach(function(a,k){ var sel=estado.resp[i]===a.id; var cls='alt'+(sel?' sel':'');
+        if(G){ if(a.id===0) cls+=' certa'; else if(sel) cls+=' marcada'; else cls+=' errada'; }
+        h+='<label class="'+cls+'"><input type="radio" name="q'+i+'" '+(sel?'checked':'')+' '+(estado.enviado?'disabled':'')+' onchange="marcar('+i+','+a.id+')"> <b>'+'abcd'[k]+')</b> '+a.t+(G?'<div class="exp">'+(a.id===0?'✅ Correta: ':(sel?'❌ Você marcou: ':'✖ '))+a.e+'</div>':'')+'</label>'; });
+    }
+    h+='</div>';
+  });
+  c.innerHTML=h; atualizarBarra(); if(estado.enviado) mostrarEnviado();
+}
+function marcar(i,v){ if(estado.enviado) return; estado.resp[i]=v; salvar(); if(Q[i].tipo==='mc'||Q[i].tipo==='rom'||!Q[i].tipo){ var labs=document.querySelectorAll('#q'+i+' .alt'); var ord=Q[i].ordem; for(var k=0;k<labs.length;k++) labs[k].classList.toggle('sel', ord[k].id===v); } atualizarBarra(); }
+function atualizarBarra(){ var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); document.getElementById('barra').style.width=(n/Q.length*100)+'%'; document.getElementById('cont').textContent=n+' de '+Q.length+' respondidas'; var b=document.getElementById('btn-enviar'); if(!estado.enviado){ b.disabled=n<Q.length; b.textContent=n<Q.length?'📨 Enviar ('+n+' de '+Q.length+' respondidas — responda todas)':'📨 Enviar respostas (não dá para voltar atrás)'; } }
+function enviar(){ if(estado.enviado) return; var n=0; Q.forEach(function(q,i){ if(respondida(i)) n++; }); if(n<Q.length) return;
+  mostrarModal('Enviar agora? Depois de enviar, as respostas ficam <b>travadas</b> e não dá para mudar.',true,function(){
+    var ac=0; Q.forEach(function(q,i){ if(acertou(i)===true) ac++; });
+    estado.acertos=ac; estado.objetivas=OBJ; estado.codigo=gerarCodigo(PREF,ac); estado.enviado=true; estado.enviadoEm=new Date().toISOString(); estado.concluido=true; estado.concluidoEm=estado.enviadoEm;
+    salvar(); render(); window.scrollTo({top:0,behavior:'smooth'}); marcarNav(); });
+  document.getElementById('modal-ok').textContent='Sim, enviar';
+}
+function mostrarEnviado(){
+  var b=document.getElementById('btn-enviar'); b.disabled=true; b.textContent='✅ Enviado — respostas travadas';
+  document.getElementById('codigo').classList.add('show'); document.getElementById('cod').textContent=estado.codigo;
+  document.getElementById('gab').classList.add('show'); var f=document.getElementById('fim'); if(f) f.style.display='block';
+  if(estado.gabarito) document.getElementById('gab-msg').innerHTML='<span style="color:var(--verde)">Gabarito aberto: '+estado.acertos+' acertos de '+OBJ+(OBJ<Q.length?' objetivas (+ discursiva para os pais corrigirem)':'')+'.</span>';
+}
+function abrirGab(){ var v=document.getElementById('gab-in').value.trim().toUpperCase(); var m=document.getElementById('gab-msg'); if(v===estado.codigo||v==='PAIS-77'){ estado.gabarito=true; salvar(); render(); } else { m.innerHTML='<span style="color:#ffb3b3">Código incorreto. Digite o código que apareceu no topo.</span>'; } }
+function exportar(){ baixarJSON(estado,NOME_ARQ); }
+function importar(ev){ var f=ev.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var novo=JSON.parse(r.result); if(!novo.resp) throw 1; estado=novo; salvar(); render(); mostrarModal('✅ Progresso importado!',false);}catch(e){ mostrarModal('❌ Arquivo inválido.',false);} }; r.readAsText(f); }
+function pedirZerar(){ if(estado.enviado){ mostrarModal('Já foi enviado: as respostas ficam travadas (regra da prova). Para refazer do zero, os pais usam “Zerar o kit inteiro” no Início.',false); return; } mostrarModal('Apagar as respostas marcadas até agora?',true,function(){ estado={resp:{},enviado:false}; salvar(); render(); }); }
+marcarNav();
+if(checarTrava(ETAPA)){ render(); }
+</script>
+</body>
+</html>
