@@ -13,7 +13,7 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradien
 .topo .selo{font-size:.75rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:Consolas,monospace}
 .palco{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;background:linear-gradient(165deg,#0f1b2e,#1b2f4f 70%,#2b1d18);border:2px solid var(--borda);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .monte{position:absolute;left:0;right:0;bottom:0;height:28%;opacity:.35}
-.cena{position:absolute;inset:0;display:none;padding:3.2% 4% 15%;}
+.cena{position:absolute;inset:0;display:none;padding:3% 4% 19%;}
 .cena.on{display:block;animation:entra .6s ease}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cena h2{font-family:'Trebuchet MS','Segoe UI',sans-serif;font-size:clamp(16px,3.2vw,30px);color:var(--lar);margin-bottom:1.2%}
@@ -28,9 +28,10 @@ body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradien
 .formula{display:inline-block;background:#0b2a1d;border:2px solid var(--verde);color:#b9f5d4;border-radius:12px;padding:.4em .8em;font-weight:bold;font-family:Consolas,monospace;font-size:clamp(12px,2.1vw,21px);opacity:0;animation:aparece .5s ease forwards}
 .postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:.5em .8em;transform:rotate(-1.5deg);box-shadow:3px 4px 10px rgba(0,0,0,.4);font-size:clamp(11px,1.8vw,18px);opacity:0;animation:aparece .5s ease forwards;display:inline-block}
 .alerta{background:#3a1712;border-left:6px solid var(--verm);border-radius:0 10px 10px 0;padding:.5em .8em;font-size:clamp(11px,1.8vw,18px);opacity:0;animation:aparece .5s ease forwards}
-.nimbo{position:absolute;right:2.5%;bottom:15%;width:13%;animation:flutua 3s ease-in-out infinite}
+.nimbo{position:absolute;right:1.5%;bottom:19%;width:10%;animation:flutua 3s ease-in-out infinite;transition:opacity .4s}
+.nimbo.some{opacity:0}
 @keyframes flutua{50%{transform:translateY(-8px)}}
-.legenda{position:absolute;left:0;right:0;bottom:0;min-height:13%;background:rgba(5,10,18,.82);border-top:1px solid var(--borda);padding:1% 4%;font-size:clamp(11px,1.9vw,18px);line-height:1.35;display:flex;align-items:center}
+.legenda{position:absolute;left:0;right:0;bottom:0;min-height:13%;background:rgba(5,10,18,.82);border-top:1px solid var(--borda);padding:1% 4%;font-size:clamp(11px,1.75vw,16px);line-height:1.35;display:flex;align-items:center}
 .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;background:rgba(9,15,26,.6);z-index:5;text-align:center;padding:4%}
 .capa h1{font-family:'Trebuchet MS',sans-serif;font-size:clamp(20px,4.4vw,44px)}
 .capa h1 span{color:var(--lar)}
@@ -171,7 +172,7 @@ var CENAS=[
    '<p class="ponto" '+d(3200)+'>25% → 25 × 3,6 = <b>90°</b> (um quarto do círculo)</p>'+
    '<p class="ponto" '+d(4600)+'>Da tabela para o setor: <b>parte · 360 ÷ total</b>.<br>Exemplo do livro: 50 000 · 360 ÷ 300 000 = <b>60°</b></p></div></div>'; },
   fala:'Agora a pizza! No gráfico de setores, o círculo inteiro é o total: cem por cento é igual a trezentos e sessenta graus. Para achar o ângulo, multiplique a porcentagem por três vírgula seis. Vinte e cinco por cento vira noventa graus, um quarto da pizza. E se vier uma tabela, faça parte vezes trezentos e sessenta, dividido pelo total, como no exemplo do livro, que dá sessenta graus.'},
- {t:'Radar e clima', html:function(){ return '<h2>🧭 Radar e 🌦️ climograma</h2><div class="duas"><div>'+radar()+
+ {t:'Radar e clima', semNimbo:true, html:function(){ return '<h2>🧭 Radar e 🌦️ climograma</h2><div class="duas"><div>'+radar()+
    '<p class="ponto" '+d(800)+'><b class="l">Radar</b>: vários tipos de dado juntos. Mais longe do centro = <b>valor maior</b>.</p></div><div>'+climograma()+
    '<p class="ponto" '+d(2400)+'><b class="l">Climograma</b>: <b style="color:#7cc8ff">colunas = chuva</b> (eixo da esquerda, mm) e <b style="color:#ff8c42">linha = temperatura</b> (eixo da direita, °C).</p></div></div>'; },
   fala:'Dois gráficos especiais. O radar junta vários tipos de dado no mesmo desenho: quanto mais longe do centro, maior o valor. E o climograma, que eu amo, mistura colunas e linha: as colunas são a chuva, lidas no eixo da esquerda, em milímetros, e a linha é a temperatura, lida no eixo da direita, em graus. Não troque os eixos!'},
@@ -201,6 +202,7 @@ function pararFala(){ try{ speechSynthesis.cancel(); }catch(e){} clearTimeout(ti
 function duracao(txt){ return Math.max(7000, txt.split(/\s+/).length*390); }
 function mostrar(i){ atual=i; var box=document.getElementById('cenas'); box.innerHTML='<div class="cena on">'+CENAS[i].html()+'</div>';
   document.getElementById('legenda').textContent='💬 '+CENAS[i].fala;
+  document.getElementById('nimbo').classList.toggle('some', !!CENAS[i].semNimbo);
   CENAS.forEach(function(c,k){ var p=document.getElementById('pt'+k); p.className=k===i?'at':(k<i?'ok':''); });
   falar(); }
 function falar(){ pararFala(); var txt=CENAS[atual].fala; durCena=duracao(txt); inicioCena=Date.now();
