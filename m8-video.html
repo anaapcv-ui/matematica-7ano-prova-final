@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vídeo · Acampamento 8 · Gráficos em 3 minutos · Escalada ao Cume</title>
+<style>
+:root{--bg:#0d1522;--bg2:#152133;--borda:#3a5070;--lar:#ff8c42;--verde:#39d98a;--gelo:#7cc8ff;--roxo:#e3b3ff;--txt:#eef4fb;--cinza:#a3b3c6;--verm:#ff5d6c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1f3150,#0d1522 60%);color:var(--txt);min-height:100vh;padding:14px}
+.topo{max-width:960px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.topo a{color:var(--gelo);text-decoration:none;font-size:.9rem}
+.topo .selo{font-size:.75rem;letter-spacing:2px;color:#ffd2b0;text-transform:uppercase;font-family:Consolas,monospace}
+.palco{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;background:linear-gradient(165deg,#0f1b2e,#1b2f4f 70%,#2b1d18);border:2px solid var(--borda);border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.monte{position:absolute;left:0;right:0;bottom:0;height:28%;opacity:.35}
+.cena{position:absolute;inset:0;display:none;padding:3.2% 4% 15%;}
+.cena.on{display:block;animation:entra .6s ease}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cena h2{font-family:'Trebuchet MS','Segoe UI',sans-serif;font-size:clamp(16px,3.2vw,30px);color:var(--lar);margin-bottom:1.2%}
+.cena .sub{font-size:clamp(11px,1.8vw,17px);color:var(--cinza);margin-bottom:1.5%}
+.duas{display:flex;gap:3%;align-items:center;height:78%}
+.duas>div{flex:1;min-width:0}
+.duas svg{width:100%;height:auto;max-height:100%}
+.ponto{font-size:clamp(11px,1.9vw,19px);line-height:1.45;margin:1.4% 0;opacity:0;animation:aparece .5s ease forwards}
+.ponto b{color:var(--gelo)}
+.ponto .l{color:var(--lar);font-weight:bold}
+@keyframes aparece{to{opacity:1}}
+.formula{display:inline-block;background:#0b2a1d;border:2px solid var(--verde);color:#b9f5d4;border-radius:12px;padding:.4em .8em;font-weight:bold;font-family:Consolas,monospace;font-size:clamp(12px,2.1vw,21px);opacity:0;animation:aparece .5s ease forwards}
+.postit{background:#ffe88a;color:#3a2a00;border-radius:4px;padding:.5em .8em;transform:rotate(-1.5deg);box-shadow:3px 4px 10px rgba(0,0,0,.4);font-size:clamp(11px,1.8vw,18px);opacity:0;animation:aparece .5s ease forwards;display:inline-block}
+.alerta{background:#3a1712;border-left:6px solid var(--verm);border-radius:0 10px 10px 0;padding:.5em .8em;font-size:clamp(11px,1.8vw,18px);opacity:0;animation:aparece .5s ease forwards}
+.nimbo{position:absolute;right:2.5%;bottom:15%;width:13%;animation:flutua 3s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+.legenda{position:absolute;left:0;right:0;bottom:0;min-height:13%;background:rgba(5,10,18,.82);border-top:1px solid var(--borda);padding:1% 4%;font-size:clamp(11px,1.9vw,18px);line-height:1.35;display:flex;align-items:center}
+.capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;background:rgba(9,15,26,.6);z-index:5;text-align:center;padding:4%}
+.capa h1{font-family:'Trebuchet MS',sans-serif;font-size:clamp(20px,4.4vw,44px)}
+.capa h1 span{color:var(--lar)}
+.capa p{color:var(--cinza);font-size:clamp(12px,2vw,19px)}
+.capa button{background:var(--lar);color:#2a1300;border:none;border-radius:40px;padding:.7em 1.6em;font-size:clamp(14px,2.4vw,24px);font-weight:bold;cursor:pointer;box-shadow:0 0 0 6px rgba(255,140,66,.25)}
+.controles{max-width:960px;margin:10px auto 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controles button{background:var(--bg2);border:1px solid var(--borda);color:var(--txt);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.95rem}
+.controles button:hover{border-color:var(--lar)}
+.barra{flex:1;min-width:140px;height:10px;background:#101b28;border:1px solid var(--borda);border-radius:6px;overflow:hidden}
+.barra div{height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--lar));transition:width .3s}
+.pontos{max-width:960px;margin:8px auto 0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pontos span{font-size:.75rem;border:1px solid var(--borda);border-radius:20px;padding:3px 9px;color:var(--cinza);cursor:pointer}
+.pontos span.at{background:var(--lar);color:#2a1300;border-color:var(--lar);font-weight:bold}
+.pontos span.ok{border-color:var(--verde);color:#8fe0b4}
+.nota{max-width:960px;margin:10px auto 0;font-size:.82rem;color:var(--cinza);text-align:center}
+/* animações dos gráficos */
+.cresce{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:cresce .9s ease-out forwards}
+@keyframes cresce{to{transform:scaleY(1)}}
+.risca{stroke-dasharray:1000;stroke-dashoffset:1000;animation:risca 2.4s ease-out forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+.surge{opacity:0;animation:aparece .5s ease forwards}
+.pisca{animation:pisca 1.2s ease-in-out 3}
+@keyframes pisca{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="topo"><span class="selo">Escalada ao Cume · Acampamento 8 · Estação do Tempo</span><a href="index.html">🏔️ Voltar à Base</a></div>
+
+<div class="palco" id="palco">
+  <svg class="monte" viewBox="0 0 800 200" preserveAspectRatio="none"><polygon points="0,200 120,90 210,130 340,30 430,100 560,10 650,80 800,40 800,200" fill="#26405f"/></svg>
+  <div id="cenas"></div>
+  <svg class="nimbo" id="nimbo" viewBox="0 0 120 100" aria-label="Nimbo, a nuvem da estação">
+    <ellipse cx="60" cy="55" rx="48" ry="30" fill="#eef4fb"/><circle cx="38" cy="42" r="22" fill="#eef4fb"/><circle cx="72" cy="34" r="27" fill="#eef4fb"/>
+    <circle cx="48" cy="55" r="5" fill="#0d1522"/><circle cx="74" cy="55" r="5" fill="#0d1522"/><circle cx="50" cy="53" r="1.6" fill="#fff"/><circle cx="76" cy="53" r="1.6" fill="#fff"/>
+    <path d="M52 68 Q61 76 70 68" stroke="#0d1522" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="66" r="5" fill="#ffb3a0" opacity=".7"/><circle cx="82" cy="66" r="5" fill="#ffb3a0" opacity=".7"/>
+    <rect x="96" y="20" width="4" height="40" fill="#a3b3c6"/><polygon points="100,20 116,26 100,32" fill="#ff8c42"/>
+  </svg>
+  <div class="legenda" id="legenda">Toque em ▶️ para começar.</div>
+  <div class="capa" id="capa">
+    <h1>📊 Gráficos em <span>3 minutos</span></h1>
+    <p>Acampamento 8 · Estação do Tempo — com o Nimbo, a nuvem que mora na estação meteorológica do alto da montanha.</p>
+    <button onclick="comecar()">▶️ Assistir</button>
+    <p style="font-size:.8em">Tem narração (ligue o som). As falas também aparecem escritas embaixo.</p>
+  </div>
+</div>
+
+<div class="controles">
+  <button onclick="anterior()" title="Cena anterior">⏮️</button>
+  <button onclick="alternar()" id="btn-play" title="Pausar / continuar">⏸️</button>
+  <button onclick="proxima()" title="Próxima cena">⏭️</button>
+  <div class="barra"><div id="barra"></div></div>
+  <button onclick="trocarVoz()" id="btn-voz" title="Ligar/desligar narração">🔊 Narração</button>
+</div>
+<div class="pontos" id="pontos"></div>
+<p class="nota">Conteúdo do livro Callis Matemática 7 – Livro 2, cap. 22 (pp. 124-149). Vídeo de revisão do kit Escalada ao Cume — depois dele, faça a trilha do Acampamento 8 na Base.</p>
+
+<script>
+/* ===== cenas: cada uma tem título curto (pontos), HTML da tela e a fala do Nimbo ===== */
+var T='#eef4fb', L='#ff8c42', G='#7cc8ff', V='#39d98a', R='#e3b3ff', C='#a3b3c6';
+function d(ms){ return 'style="animation-delay:'+ms+'ms"'; }
+function colunas(dados, opt){ opt=opt||{}; var w=360,h=230,x0=46,y0=190,max=opt.max||16,passo=opt.passo||4,bw=34,gap=(w-x0-20)/dados.length;
+  var s='<svg viewBox="0 0 '+w+' '+h+'" font-family="Segoe UI,Arial" font-size="14">';
+  if(opt.titulo) s+='<text x="'+(w/2)+'" y="18" text-anchor="middle" fill="'+T+'" font-weight="bold" class="surge" '+d(opt.dt||0)+'>'+opt.titulo+'</text>';
+  for(var v=0;v<=max;v+=passo){ var y=y0-(v/max)*150; s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(w-10)+'" y2="'+y+'" stroke="#2c4060"/><text x="'+(x0-8)+'" y="'+(y+5)+'" text-anchor="end" fill="'+C+'">'+v+'</text>'; }
+  s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(w-10)+'" y2="'+y0+'" stroke="'+T+'" stroke-width="2"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="35" stroke="'+T+'" stroke-width="2"/>';
+  if(opt.eixoy) s+='<text x="'+(x0-6)+'" y="30" text-anchor="end" fill="'+C+'" font-size="13">'+opt.eixoy+'</text>';
+  dados.forEach(function(p,i){ var x=x0+gap*i+(gap-bw)/2, hh=(p[1]/max)*150; var cor=(opt.destaque&&opt.destaque.indexOf(i)>=0)?L:G;
+    s+='<rect class="cresce" '+d(300+i*180)+' x="'+x+'" y="'+(y0-hh)+'" width="'+bw+'" height="'+hh+'" fill="'+cor+'" rx="3"/>';
+    s+='<text class="surge" '+d(900+i*180)+' x="'+(x+bw/2)+'" y="'+(y0-hh-6)+'" text-anchor="middle" fill="'+T+'" font-weight="bold">'+p[1]+'</text>';
+    s+='<text x="'+(x+bw/2)+'" y="'+(y0+18)+'" text-anchor="middle" fill="'+T+'">'+p[0]+'</text>'; });
+  return s+'</svg>'; }
+function linha(pts, opt){ opt=opt||{}; var w=360,h=230,x0=46,y0=190,min=opt.min||0,max=opt.max||40,passo=opt.passo||10,gap=(w-x0-30)/(pts.length-1);
+  function Y(v){ return y0-((v-min)/(max-min))*150; }
+  var s='<svg viewBox="0 0 '+w+' '+h+'" font-family="Segoe UI,Arial" font-size="14">';
+  if(opt.titulo) s+='<text x="'+(w/2)+'" y="18" text-anchor="middle" fill="'+T+'" font-weight="bold">'+opt.titulo+'</text>';
+  for(var v=min;v<=max;v+=passo){ s+='<line x1="'+x0+'" y1="'+Y(v)+'" x2="'+(w-10)+'" y2="'+Y(v)+'" stroke="#2c4060"/><text x="'+(x0-8)+'" y="'+(Y(v)+5)+'" text-anchor="end" fill="'+C+'">'+v+'</text>'; }
+  s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+(w-10)+'" y2="'+y0+'" stroke="'+T+'" stroke-width="2"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="35" stroke="'+T+'" stroke-width="2"/>';
+  var poly=pts.map(function(p,i){ return (x0+15+gap*i)+','+Y(p[1]); }).join(' ');
+  s+='<polyline class="risca" '+d(300)+' points="'+poly+'" fill="none" stroke="'+L+'" stroke-width="4" stroke-linejoin="round"/>';
+  pts.forEach(function(p,i){ var x=x0+15+gap*i; s+='<circle class="surge" '+d(400+i*350)+' cx="'+x+'" cy="'+Y(p[1])+'" r="5" fill="'+L+'"/><text class="surge" '+d(400+i*350)+' x="'+x+'" y="'+(Y(p[1])-10)+'" text-anchor="middle" fill="'+T+'" font-weight="bold">'+p[1]+'</text><text x="'+x+'" y="'+(y0+18)+'" text-anchor="middle" fill="'+T+'">'+p[0]+'</text>'; });
+  return s+'</svg>'; }
+function setores(fatias, opt){ opt=opt||{}; var r=72, rr=36, cx=110, cy=122, circ=2*Math.PI*rr, acum=0;
+  var s='<svg viewBox="0 0 360 230" font-family="Segoe UI,Arial" font-size="14">';
+  if(opt.titulo) s+='<text x="180" y="18" text-anchor="middle" fill="'+T+'" font-weight="bold">'+opt.titulo+'</text>';
+  s+='<g transform="rotate(-90 '+cx+' '+cy+')">';
+  fatias.forEach(function(f,i){ var len=circ*f[1]/100; s+='<circle class="surge" '+d(300+i*500)+' cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+f[2]+'" stroke-width="'+r+'" stroke-dasharray="'+len+' '+circ+'" stroke-dashoffset="'+(-acum)+'"/>'; acum+=len; });
+  s+='</g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#0d1522" stroke-width="2"/>';
+  fatias.forEach(function(f,i){ var y=70+i*34; s+='<g class="surge" '+d(300+i*500)+'><rect x="215" y="'+(y-12)+'" width="16" height="16" fill="'+f[2]+'" rx="3"/><text x="238" y="'+(y+1)+'" fill="'+T+'">'+f[0]+': <tspan font-weight="bold">'+f[1]+'%</tspan> = '+(f[1]*3.6).toFixed(0)+'°</text></g>'; });
+  return s+'</svg>'; }
+function climograma(){ var meses=['J','F','M','A','M','J'], chuva=[180,150,120,60,40,30], temp=[26,25,24,21,18,16];
+  var s='<svg viewBox="0 0 360 230" font-family="Segoe UI,Arial" font-size="13"><text x="180" y="16" text-anchor="middle" fill="'+T+'" font-weight="bold" font-size="14">Climograma da estação</text>';
+  var x0=50,x1=310,y0=195; s+='<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'" stroke="'+T+'" stroke-width="2"/><line x1="'+x0+'" y1="'+y0+'" x2="'+x0+'" y2="35" stroke="'+G+'" stroke-width="2"/><line x1="'+x1+'" y1="'+y0+'" x2="'+x1+'" y2="35" stroke="'+L+'" stroke-width="2"/>';
+  [0,100,200].forEach(function(v){ var y=y0-v*0.75; s+='<text x="'+(x0-6)+'" y="'+(y+4)+'" text-anchor="end" fill="'+G+'">'+v+'</text>'; });
+  [0,15,30].forEach(function(v){ var y=y0-v*5; s+='<text x="'+(x1+6)+'" y="'+(y+4)+'" fill="'+L+'">'+v+'</text>'; });
+  s+='<text x="'+(x0-6)+'" y="30" text-anchor="end" fill="'+G+'">mm</text><text x="'+(x1+4)+'" y="30" fill="'+L+'">°C</text>';
+  var gap=(x1-x0)/6, pts=[];
+  meses.forEach(function(m,i){ var x=x0+gap*i+8, h=chuva[i]*0.75; s+='<rect class="cresce" '+d(300+i*150)+' x="'+x+'" y="'+(y0-h)+'" width="26" height="'+h+'" fill="'+G+'" opacity=".85"/><text x="'+(x+13)+'" y="'+(y0+16)+'" text-anchor="middle" fill="'+T+'">'+m+'</text>'; pts.push((x+13)+','+(y0-temp[i]*5)); });
+  s+='<polyline class="risca" '+d(1400)+' points="'+pts.join(' ')+'" fill="none" stroke="'+L+'" stroke-width="3.5"/>';
+  return s+'</svg>'; }
+function radar(){ var cx=180,cy=122,R=82,vals=[4,3,5,2,4],nomes=['Força','Fôlego','Técnica','Velocidade','Equilíbrio'],s='<svg viewBox="0 0 360 230" font-family="Segoe UI,Arial" font-size="13">';
+  function P(i,f){ var a=-Math.PI/2+i*2*Math.PI/5; return [cx+Math.cos(a)*R*f, cy+Math.sin(a)*R*f]; }
+  [0.2,0.4,0.6,0.8,1].forEach(function(f){ s+='<polygon points="'+[0,1,2,3,4].map(function(i){return P(i,f).join(',');}).join(' ')+'" fill="none" stroke="#2c4060"/>'; });
+  nomes.forEach(function(n,i){ var p=P(i,1.22); s+='<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" fill="'+T+'">'+n+'</text>'; });
+  s+='<polygon class="surge" '+d(400)+' points="'+vals.map(function(v,i){return P(i,v/5).join(',');}).join(' ')+'" fill="rgba(255,140,66,.35)" stroke="'+L+'" stroke-width="3"/>';
+  return s+'</svg>'; }
+
+var CENAS=[
+ {t:'Começo', html:function(){ return '<h2>👋 Bem-vindo à Estação do Tempo!</h2><div class="duas"><div>'+
+   '<p class="ponto" '+d(200)+'>Aqui no alto da montanha, a gente <b>mede o tempo</b> todo dia: chuva, temperatura, vento…</p>'+
+   '<p class="ponto" '+d(1500)+'>E para não se perder nos números, usamos <b class="l">gráficos</b>!</p>'+
+   '<p class="ponto" '+d(3000)+'>Neste vídeo: <b>colunas</b>, <b>linha</b>, <b>setores</b>, radar, climograma e o <b>cálculo que confere</b>.</p></div><div>'+colunas([['Seg',3],['Ter',7],['Qua',12],['Qui',9],['Sex',5]],{titulo:'Chuva da semana (mm)',max:14,passo:2})+'</div></div>'; },
+  fala:'Oi, jovem aprendiz! Eu sou o Nimbo, a nuvem da Estação do Tempo, aqui no alto da montanha. Todo dia a gente mede chuva, temperatura e vento. São tantos números que, sem gráfico, ninguém entende nada! Neste vídeo rapidinho, vamos ver os gráficos de colunas, de linha e de setores, o radar, o climograma, e o cálculo que confere. Bora subir?'},
+ {t:'O que é', html:function(){ return '<h2>📐 O que é um gráfico?</h2><div class="duas"><div>'+
+   '<p class="ponto" '+d(200)+'>Um jeito de <b>mostrar visualmente</b> a relação entre duas ou mais grandezas.</p>'+
+   '<p class="ponto" '+d(1600)+'>Todo gráfico precisa de: <b class="l">título</b> · <b class="l">escalas</b> · <b class="l">legenda</b> · <b class="l">fonte</b>.</p>'+
+   '<p class="ponto" '+d(3200)+'><b>Escala certa</b>: espaços iguais → 0, 10, 20, 30, 40 ✔<br><b>Escala errada</b>: 0, 10, 20, 40 ✘</p>'+
+   '<div class="alerta" '+d(4800)+'>⚠️ Se o eixo <b>não começa no zero</b>, uma subida pequena parece enorme. Leia os <b>números</b>, não a altura do desenho!</div></div><div>'+
+   colunas([['A',30],['B',20],['C',40],['D',10]],{titulo:'Título: o que o gráfico mostra',max:40,passo:10,eixoy:'escala'})+'</div></div>'; },
+  fala:'Mas afinal, o que é um gráfico? É um jeito de mostrar, com desenho, a relação entre grandezas. Todo gráfico precisa de título, escalas, legenda e fonte. E atenção na escala: os espaços têm que ser iguais, de dez em dez, por exemplo. E se o eixo não começar no zero, cuidado: uma subidinha pode parecer enorme! Leia sempre os números, e não só a altura do desenho.'},
+ {t:'Colunas', html:function(){ return '<h2>📊 Gráfico de colunas: para comparar</h2><div class="duas"><div>'+
+   colunas([['Mai',6],['Jun',9],['Jul',14],['Ago',11],['Set',5]],{titulo:'Dias de neblina na estação',max:16,passo:4,destaque:[0,2]})+'</div><div>'+
+   '<p class="ponto" '+d(400)+'>Quantos dias de neblina julho teve <b>a mais</b> que maio?</p>'+
+   '<p class="formula" '+d(2200)+'>14 − 6 = 8 dias</p>'+
+   '<p class="ponto" '+d(3600)+'><b class="l">“a mais”</b> → subtração<br><b class="l">“no total”</b> → soma<br><b class="l">“quantas vezes”</b> → divisão</p></div></div>'; },
+  fala:'O gráfico de colunas serve para comparar. Olha só: em maio tivemos seis dias de neblina e, em julho, catorze. Quantos dias julho teve a mais que maio? A mais é subtração: catorze menos seis, oito dias. Guarde as palavras mágicas: a mais é subtração, no total é soma, e quantas vezes é divisão.'},
+ {t:'Linha', html:function(){ return '<h2>📈 Gráfico de linha: o que muda com o tempo</h2><div class="duas"><div>'+
+   linha([['6h',8],['9h',14],['12h',22],['15h',22],['18h',15]],{titulo:'Temperatura na estação (°C)',min:0,max:25,passo:5})+'</div><div>'+
+   '<p class="ponto" '+d(400)+'>Valores ao longo do <b>tempo</b> (série temporal) → gráfico de <b class="l">linha</b>.</p>'+
+   '<p class="ponto" '+d(2200)+'>⬈ subindo = <b>aumento</b> · ⬊ descendo = <b>diminuição</b> · ➡ reta deitada = <b>não mudou</b></p>'+
+   '<p class="ponto" '+d(3800)+'>Trecho <b>mais inclinado</b> = maior mudança. Das 9h às 12h subiu <b>8 °C</b> (22 − 14).</p>'+
+   '<div class="postit" '+d(5400)+'>📌 Aumento ≠ valor final: de 14 para 22, o aumento é 8, não 22.</div></div></div>'; },
+  fala:'Quando os valores mudam ao longo do tempo, o melhor é o gráfico de linha. Linha subindo é aumento, descendo é diminuição, e deitadinha quer dizer que não mudou. O trecho mais inclinado mostra a maior mudança: das nove ao meio-dia, a temperatura subiu de catorze para vinte e dois, ou seja, oito graus. E cuidado: o aumento é oito, e não vinte e dois!'},
+ {t:'Setores', html:function(){ return '<h2>🥧 Gráfico de setores: a pizza das partes</h2><div class="duas"><div>'+
+   setores([['Sol',50,L],['Nuvens',25,G],['Chuva',15,V],['Neve',10,R]],{titulo:'Tempo nos dias de novembro'})+'</div><div>'+
+   '<p class="ponto" '+d(400)+'>O círculo inteiro é o <b>total</b>: <b class="l">100% = 360°</b>.</p>'+
+   '<p class="formula" '+d(2000)+'>ângulo = % × 3,6</p>'+
+   '<p class="ponto" '+d(3200)+'>25% → 25 × 3,6 = <b>90°</b> (um quarto do círculo)</p>'+
+   '<p class="ponto" '+d(4600)+'>Da tabela para o setor: <b>parte · 360 ÷ total</b>.<br>Exemplo do livro: 50 000 · 360 ÷ 300 000 = <b>60°</b></p></div></div>'; },
+  fala:'Agora a pizza! No gráfico de setores, o círculo inteiro é o total: cem por cento é igual a trezentos e sessenta graus. Para achar o ângulo, multiplique a porcentagem por três vírgula seis. Vinte e cinco por cento vira noventa graus, um quarto da pizza. E se vier uma tabela, faça parte vezes trezentos e sessenta, dividido pelo total, como no exemplo do livro, que dá sessenta graus.'},
+ {t:'Radar e clima', html:function(){ return '<h2>🧭 Radar e 🌦️ climograma</h2><div class="duas"><div>'+radar()+
+   '<p class="ponto" '+d(800)+'><b class="l">Radar</b>: vários tipos de dado juntos. Mais longe do centro = <b>valor maior</b>.</p></div><div>'+climograma()+
+   '<p class="ponto" '+d(2400)+'><b class="l">Climograma</b>: <b style="color:#7cc8ff">colunas = chuva</b> (eixo da esquerda, mm) e <b style="color:#ff8c42">linha = temperatura</b> (eixo da direita, °C).</p></div></div>'; },
+  fala:'Dois gráficos especiais. O radar junta vários tipos de dado no mesmo desenho: quanto mais longe do centro, maior o valor. E o climograma, que eu amo, mistura colunas e linha: as colunas são a chuva, lidas no eixo da esquerda, em milímetros, e a linha é a temperatura, lida no eixo da direita, em graus. Não troque os eixos!'},
+ {t:'Confere', html:function(){ return '<h2>✅ O cálculo que confere</h2><div class="duas"><div>'+
+   '<p class="ponto" '+d(200)+'>1) Qual gráfico? Qual eixo?  2) Monte a conta.  3) Resolva no caderno.</p>'+
+   '<p class="ponto" '+d(1600)+'>4) <b class="l">Volte com o resultado</b> e confira.  5) Só então marque a letra!</p>'+
+   '<p class="formula" '+d(3000)+'>40% × 3,6 = 144° → 144 ÷ 3,6 = 40 ✔</p></div><div>'+
+   '<div class="alerta" '+d(4200)+'>⚠️ Pegadinha: no setor é <b>360</b>, não 100 — 25% não é 25°!</div><br>'+
+   '<div class="alerta" '+d(5400)+'>⚠️ Ângulos somam <b>360°</b>; porcentagens somam <b>100%</b>.</div><br>'+
+   '<div class="postit" '+d(6600)+'>📌 Na prova: (MOSTRE OS CÁLCULOS) e a conta tem que chegar na letra!</div></div></div>'; },
+  fala:'E o segredo do escalador: o cálculo que confere. Descubra qual gráfico e qual eixo, monte a conta, resolva no caderno, e depois volte com o resultado para conferir. Quarenta por cento vezes três vírgula seis dá cento e quarenta e quatro graus; e cento e quarenta e quatro dividido por três vírgula seis volta para quarenta. Conferiu? Agora sim, marque a letra! E lembre: na pizza é trezentos e sessenta, não cem.'},
+ {t:'Fim', html:function(){ return '<h2>🏁 Missão cumprida, jovem aprendiz!</h2><div class="duas"><div>'+
+   '<p class="ponto" '+d(200)+'>📊 <b>Colunas</b> comparam · 📈 <b>Linha</b> mostra o tempo · 🥧 <b>Setores</b> mostram partes do total</p>'+
+   '<p class="ponto" '+d(1600)+'>🧭 <b>Radar</b> junta dados · 🌦️ <b>Climograma</b>: colunas = chuva, linha = temperatura</p>'+
+   '<p class="ponto" '+d(3000)+'>✅ Sempre o <b class="l">cálculo que confere</b>.</p>'+
+   '<p class="ponto" '+d(4400)+'>Agora suba até o <b>Acampamento 8</b>: Leitura Guiada → Quiz → Resumo → Simulado. <a href="index.html" style="color:#7cc8ff">🏔️ Ir para a Base</a></p></div><div>'+
+   colunas([['Col.',5],['Linha',5],['Setor',5],['Radar',5]],{titulo:'Você já domina!',max:5,passo:1,destaque:[0,1,2,3]})+'</div></div>'; },
+  fala:'Missão cumprida! Recapitulando: colunas comparam, linha mostra o que muda com o tempo, setores mostram as partes de um total, o radar junta vários dados e, no climograma, coluna é chuva e linha é temperatura. E sempre, sempre, o cálculo que confere. Agora suba até o Acampamento oito e faça a sua trilha. Boa escalada, e boa prova!'}
+];
+
+/* ===== player ===== */
+var atual=-1, tocando=false, vozOn=true, timer=null, vozPt=null, inicioCena=0, durCena=0, prog=null;
+function escolherVoz(){ try{ var vs=speechSynthesis.getVoices(); vozPt=vs.filter(function(v){return /pt[-_]BR/i.test(v.lang);})[0]||vs.filter(function(v){return /^pt/i.test(v.lang);})[0]||null; }catch(e){ vozPt=null; } }
+try{ speechSynthesis.onvoiceschanged=escolherVoz; escolherVoz(); }catch(e){}
+function montarPontos(){ document.getElementById('pontos').innerHTML=CENAS.map(function(c,i){ return '<span id="pt'+i+'" onclick="irPara('+i+')">'+(i+1)+'. '+c.t+'</span>'; }).join(''); }
+function pararFala(){ try{ speechSynthesis.cancel(); }catch(e){} clearTimeout(timer); }
+function duracao(txt){ return Math.max(7000, txt.split(/\s+/).length*390); }
+function mostrar(i){ atual=i; var box=document.getElementById('cenas'); box.innerHTML='<div class="cena on">'+CENAS[i].html()+'</div>';
+  document.getElementById('legenda').textContent='💬 '+CENAS[i].fala;
+  CENAS.forEach(function(c,k){ var p=document.getElementById('pt'+k); p.className=k===i?'at':(k<i?'ok':''); });
+  falar(); }
+function falar(){ pararFala(); var txt=CENAS[atual].fala; durCena=duracao(txt); inicioCena=Date.now();
+  if(!tocando) return;
+  var avancar=function(){ if(tocando){ if(atual<CENAS.length-1) mostrar(atual+1); else { tocando=false; atualizarBotao(); } } };
+  if(vozOn && window.speechSynthesis){ try{ var u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; if(vozPt) u.voice=vozPt; u.rate=1; u.pitch=1.1;
+      var acabou=false; u.onend=function(){ if(acabou) return; acabou=true; timer=setTimeout(avancar,900); };
+      u.onerror=function(){ if(acabou) return; acabou=true; timer=setTimeout(avancar,durCena); };
+      speechSynthesis.speak(u); timer=setTimeout(function(){ if(!acabou){ acabou=true; avancar(); } }, durCena*2.2); return; }catch(e){} }
+  timer=setTimeout(avancar,durCena); }
+function atualizarBotao(){ document.getElementById('btn-play').textContent=tocando?'⏸️':'▶️'; }
+function atualizarBarra(){ if(atual<0) return; var frac=Math.min(1,(Date.now()-inicioCena)/durCena); if(!tocando) frac=1; document.getElementById('barra').style.width=((atual+frac)/CENAS.length*100)+'%'; }
+function comecar(){ document.getElementById('capa').style.display='none'; tocando=true; atualizarBotao(); mostrar(0); if(!prog) prog=setInterval(atualizarBarra,250); }
+function alternar(){ if(atual<0){ comecar(); return; } tocando=!tocando; atualizarBotao(); if(tocando){ if(atual>=CENAS.length-1 && !speaking()) mostrar(0); else mostrar(atual); } else pararFala(); }
+function speaking(){ try{ return speechSynthesis.speaking; }catch(e){ return false; } }
+function proxima(){ if(atual<0){ comecar(); return; } if(atual<CENAS.length-1) mostrar(atual+1); }
+function anterior(){ if(atual>0) mostrar(atual-1); }
+function irPara(i){ document.getElementById('capa').style.display='none'; if(!prog) prog=setInterval(atualizarBarra,250); mostrar(i); }
+function trocarVoz(){ vozOn=!vozOn; document.getElementById('btn-voz').textContent=vozOn?'🔊 Narração':'🔇 Sem narração'; if(atual>=0) falar(); }
+document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') proxima(); else if(e.key==='ArrowLeft') anterior(); else if(e.key===' '){ e.preventDefault(); alternar(); } });
+montarPontos();
+</script>
+</body>
+</html>
